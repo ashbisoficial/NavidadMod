@@ -34,6 +34,9 @@ def rgb(name):
     if name.endswith('_d'):
         r, g, b = rgb(name[:-2])[:3]
         return (int(r * .72), int(g * .72), int(b * .72), 255)
+    if name.endswith('_l'):
+        r, g, b = rgb(name[:-2])[:3]
+        return (min(255, int(r * 1.2 + 25)), min(255, int(g * 1.2 + 25)), min(255, int(b * 1.2 + 25)), 255)
     h = BASE[name]
     a = 120 if name == 'glass' else 255
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
@@ -169,32 +172,56 @@ def star_model():
 
 
 # ----------------------------------------------------------------- regalos
-GIFTS = [('red', 'red', 'gold', 'Rojo', 'Red'), ('green', 'green', 'red', 'Verde', 'Green'),
-         ('blue', 'blue', 'silver', 'Azul', 'Blue'), ('gold', 'gold', 'red', 'Dorado', 'Golden'),
-         ('purple', 'purple', 'gold', 'Morado', 'Purple'), ('pink', 'pink', 'white', 'Rosa', 'Pink')]
+GIFTS = [('red', 'red', 'gold', 'white', 'Rojo', 'Red'), ('green', 'green', 'red', 'gold', 'Verde', 'Green'),
+         ('blue', 'blue', 'silver', 'white', 'Azul', 'Blue'), ('gold', 'gold', 'red', 'white', 'Dorado', 'Golden'),
+         ('purple', 'purple', 'gold', 'pink', 'Morado', 'Purple'), ('pink', 'pink', 'white', 'purple', 'Rosa', 'Pink')]
 
 
-def gift_model(wrap, rib, opened):
+def gift_model(wrap, rib, acc, opened):
     m = M()
-    m.b(2, 0, 2, 14, 9, 14, wrap)
-    m.b(6.9, 0, 1.95, 9.1, 9, 14.05, rib)
-    m.b(1.95, 0, 6.9, 14.05, 9, 9.1, rib)
+    # --- base
+    m.b(2, 0, 2, 14, 8.5, 14, wrap)
+    m.b(1.9, 8.5, 1.9, 14.1, 9.1, 14.1, wrap + '_d')          # borde / costura
+    m.b(1.8, 0, 1.8, 14.2, 0.6, 14.2, wrap + '_d')             # zocalo
+    # puntos de adorno en las 4 caras
+    for (u, v) in ((3.6, 2.4), (11.4, 2.4), (3.6, 5.8), (11.4, 5.8)):
+        m.b(u - .6, v - .6, 1.93, u + .6, v + .6, 2.0, acc)    # norte
+        m.b(u - .6, v - .6, 14.0, u + .6, v + .6, 14.07, acc)  # sur
+        m.b(1.93, v - .6, u - .6, 2.0, v + .6, u + .6, acc)    # oeste
+        m.b(14.0, v - .6, u - .6, 14.07, v + .6, u + .6, acc)  # este
+    # cinta de la base
+    m.b(6.9, 0, 1.85, 9.1, 8.5, 14.15, rib)
+    m.b(1.85, 0, 6.9, 14.15, 8.5, 9.1, rib)
     if not opened:
-        m.b(1, 9, 1, 15, 12, 15, wrap + '_d')
-        m.b(6.9, 9, 0.95, 9.1, 12, 15.05, rib)
-        m.b(0.95, 9, 6.9, 15.05, 12, 9.1, rib)
-        m.b(4.5, 12, 6, 8, 14.5, 10, rib)
-        m.b(8, 12, 6, 11.5, 14.5, 10, rib)
-        m.b(7, 12, 7, 9, 13.5, 9, rib + '_d')
+        m.b(1, 9.1, 1, 15, 12, 15, wrap)
+        m.b(0.9, 9.1, 0.9, 15.1, 9.7, 15.1, wrap + '_d')
+        m.b(6.9, 9.1, 0.8, 9.1, 12.05, 15.2, rib)
+        m.b(0.8, 9.1, 6.9, 15.2, 12.1, 9.1, rib)
+        m.b(1.8, 11.95, 1.8, 6.4, 12.02, 6.4, wrap + '_l')      # brillo de la tapa
+        # lazo con bucles
+        m.b(6.3, 12.1, 6.3, 9.7, 13.6, 9.7, rib + '_d')
+        m.b(3.2, 12.1, 6.9, 7.1, 15.4, 9.1, rib, rot=((7, 12.1, 8), 'z', 22.5))
+        m.b(8.9, 12.1, 6.9, 12.8, 15.4, 9.1, rib, rot=((9, 12.1, 8), 'z', -22.5))
+        m.b(4.4, 13.1, 7.05, 6.2, 14.6, 8.95, rib + '_d', rot=((7, 12.1, 8), 'z', 22.5))
+        m.b(9.8, 13.1, 7.05, 11.6, 14.6, 8.95, rib + '_d', rot=((9, 12.1, 8), 'z', -22.5))
+        # colas
+        m.b(6.2, 9.1, 0.5, 7.6, 12, 1.0, rib + '_d')
+        m.b(8.4, 9.1, 0.5, 9.8, 12, 1.0, rib + '_d')
     else:
-        # interior + tapa levantada y ladeada + destello
-        m.b(2.5, 9, 2.5, 13.5, 9.2, 13.5, 'yellow')
-        m.b(3, 9.2, 3, 13, 11, 13, 'white')
+        m.b(2.5, 8.6, 2.5, 13.5, 8.8, 13.5, 'yellow')
+        m.b(3, 8.8, 3, 13, 10, 13, 'white')
+        # tapa levantada y ladeada con su lazo
         rot = ((8, 16, 8), 'z', 22.5)
-        m.b(1, 14, 1, 15, 17, 15, wrap + '_d', rot=rot)
-        m.b(6.9, 14, 0.95, 9.1, 17, 15.05, rib, rot=rot)
-        m.b(4.5, 17, 6, 8, 19.5, 10, rib, rot=rot)
-        m.b(8, 17, 6, 11.5, 19.5, 10, rib, rot=rot)
+        m.b(1, 14, 1, 15, 17, 15, wrap, rot=rot)
+        m.b(0.9, 13.6, 0.9, 15.1, 14.2, 15.1, wrap + '_d', rot=rot)
+        m.b(6.9, 14, 0.8, 9.1, 17.05, 15.2, rib, rot=rot)
+        m.b(0.8, 14, 6.9, 15.2, 17.1, 9.1, rib, rot=rot)
+        m.b(6.3, 17.1, 6.3, 9.7, 18.6, 9.7, rib + '_d', rot=rot)
+        m.b(3.2, 17.1, 6.9, 7.1, 20.4, 9.1, rib, rot=rot)
+        m.b(8.9, 17.1, 6.9, 12.8, 20.4, 9.1, rib, rot=rot)
+        # destellos
+        for (x, y, z) in ((3, 12, 3), (12, 13, 4), (8, 14, 12), (5, 15, 8)):
+            m.b(x, y, z, x + 1, y + 1, z + 1, 'yellow')
     return m
 
 
@@ -711,11 +738,6 @@ def main():
     bs = os.path.join(ASSETS, 'blockstates'); bm = os.path.join(ASSETS, 'models/block'); im = os.path.join(ASSETS, 'models/item')
     tdir = os.path.join(ASSETS, 'textures')
 
-    # colores
-    for c in sorted(USED):
-        os.makedirs(os.path.join(tdir, 'block/c'), exist_ok=True)
-        Image.new('RGBA', (16, 16), rgb(c)).save(os.path.join(tdir, 'block/c', c + '.png'))
-
     # --- arbol
     empty = {"elements": [], "textures": {"particle": "navidadmod:block/c/leaf"}}
     wj(os.path.join(bm, 'empty.json'), empty)
@@ -733,9 +755,9 @@ def main():
     wj(os.path.join(bs, 'christmas_star.json'), {'variants': {'': {'model': f'{MOD}:block/christmas_star'}}})
     wj(os.path.join(im, 'christmas_star.json'), {'parent': f'{MOD}:block/christmas_star'})
     # --- regalos
-    for (t, wrap, rib, es, en) in GIFTS:
-        wj(os.path.join(bm, f'gift_{t}.json'), gift_model(wrap, rib, False).js())
-        wj(os.path.join(bm, f'gift_{t}_open.json'), gift_model(wrap, rib, True).js())
+    for (t, wrap, rib, acc, es, en) in GIFTS:
+        wj(os.path.join(bm, f'gift_{t}.json'), gift_model(wrap, rib, acc, False).js())
+        wj(os.path.join(bm, f'gift_{t}_open.json'), gift_model(wrap, rib, acc, True).js())
         v = {}
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             v[f'facing={f},opening=false'] = {'model': f'{MOD}:block/gift_{t}', 'y': y}
@@ -805,6 +827,10 @@ def main():
        shaped(f'{MOD}:christmas_tree', 1, ['LLL', 'LLL', ' S '], {'L': mc('spruce_leaves'), 'S': mc('spruce_log')}))
     wj(os.path.join(DATA, 'recipes', 'christmas_star.json'),
        shaped(f'{MOD}:christmas_star', 1, [' N ', 'NGN', ' N '], {'N': mc('gold_nugget'), 'G': mc('glowstone_dust')}))
+    # colores (al final: ya se registraron todos los usados)
+    for c in sorted(USED):
+        os.makedirs(os.path.join(tdir, 'block/c'), exist_ok=True)
+        Image.new('RGBA', (16, 16), rgb(c)).save(os.path.join(tdir, 'block/c', c + '.png'))
     # --- lang
     wj(os.path.join(ASSETS, 'lang/es_es.json'), lang_es)
     wj(os.path.join(ASSETS, 'lang/en_us.json'), lang_en)
