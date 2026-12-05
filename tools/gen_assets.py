@@ -198,11 +198,11 @@ def cell_model(size, kind, l, ox, oz):
         if l == 0:
             sr = min(8, tr + 2)
             els.append({'from': [8 - sr, 0, 8 - sr], 'to': [8 + sr, 1.5, 8 + sr], 'faces': {
-                d: _f('minecraft:block/dark_oak_planks', [0, 0, 2 * sr, 1.5 if d not in ('up', 'down') else 2 * sr])
+                d: _f('#planks', [0, 0, 2 * sr, 1.5 if d not in ('up', 'down') else 2 * sr])
                 for d in ('north', 'south', 'east', 'west', 'up', 'down')}})
     if not els:
         return None
-    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX[kind], 'elements': els}
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': {**TREE_TEX[kind], 'planks': 'minecraft:block/dark_oak_planks'}, 'elements': els}
 
 
 def tree_item_model(size, kind):

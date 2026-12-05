@@ -6,7 +6,8 @@
   "snow": "minecraft:block/snow",
   "log": "minecraft:block/spruce_log",
   "log_top": "minecraft:block/spruce_log_top",
-  "particle": "minecraft:block/spruce_log"
+  "particle": "minecraft:block/spruce_log",
+  "planks": "minecraft:block/dark_oak_planks"
  },
  "elements": [
   {
@@ -171,7 +172,7 @@
    ],
    "faces": {
     "north": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,
@@ -180,7 +181,7 @@
      ]
     },
     "south": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,
@@ -189,7 +190,7 @@
      ]
     },
     "east": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,
@@ -198,7 +199,7 @@
      ]
     },
     "west": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,
@@ -207,7 +208,7 @@
      ]
     },
     "up": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,
@@ -216,7 +217,7 @@
      ]
     },
     "down": {
-     "texture": "minecraft:block/dark_oak_planks",
+     "texture": "#planks",
      "uv": [
       0,
       0,

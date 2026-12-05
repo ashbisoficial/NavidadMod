@@ -5,7 +5,8 @@
   "leaves": "navidadmod:block/tree_leaves_w",
   "log": "minecraft:block/spruce_log",
   "log_top": "minecraft:block/spruce_log_top",
-  "particle": "minecraft:block/spruce_log"
+  "particle": "minecraft:block/spruce_log",
+  "planks": "minecraft:block/dark_oak_planks"
  },
  "elements": [
   {
