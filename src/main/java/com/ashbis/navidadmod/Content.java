@@ -6,7 +6,7 @@ public final class Content {
     private Content() {}
 
     public static final String[] GIFTS = {"red", "green", "blue", "gold", "purple", "pink"};
-    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot", "custom_1", "custom_2", "custom_3"};
+    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot"};
 
     public static final DecoSpec[] DECOS = {
         new DecoSpec("snowman", false, 0, false, 0.5, 0.0, 2.5, 15.5, 16.0, 13),
@@ -24,9 +24,6 @@ public final class Content {
         new DecoSpec("robot_plush", false, 0, false, 1.5, 0.0, 4.8, 14.5, 16.0, 11),
         new DecoSpec("bat_figure", false, 0, false, 0.0, 0.0, 6.1, 16.0, 15, 9.8),
         new DecoSpec("capsule", false, 0, false, 1, 0.0, 1, 15, 15.5, 15),
-        new DecoSpec("custom_1", false, 0, false, 2, 0.0, 6, 14, 15, 10),
-        new DecoSpec("custom_2", false, 0, false, 2, 0.0, 6, 14, 15, 10),
-        new DecoSpec("custom_3", false, 0, false, 2, 0.0, 6, 14, 15, 10),
         new DecoSpec("gingerbread_house", false, 6, false, 1, 0.0, 1.8, 15, 14.8, 14),
         new DecoSpec("candy_cane_big", false, 0, false, 6, 0.0, 6.5, 15, 14, 9.5),
         new DecoSpec("sleigh", false, 0, false, 1.5, 0.0, 1.2, 14.5, 8.6, 14),

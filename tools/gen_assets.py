@@ -392,16 +392,6 @@ SPRITES['robot'] = sprite([
     {'g': C('silver'), 'R': C('red'), 'C': C('cyan'), 'K': C('dark_gray')})
 
 
-def custom_sprite(n):
-    pal = {'g': C('gold'), 'w': (250, 245, 255, 255), 'p': C('purple')}
-    rows = ['gggggggggggg', 'gwwwwwwwwwwg', 'gwwwppppwwwg', 'gwwpppppppwg', 'gwwwwwwppwwg', 'gwwwwwpppwwg',
-            'gwwwwppwwwwg', 'gwwwwppwwwwg', 'gwwwwwwwwwwg', 'gwwwwppwwwwg', 'gwwwwwwwwwwg', 'gggggggggggg']
-    return sprite(rows, pal)
-
-
-for n in (1, 2, 3):
-    SPRITES[f'custom_{n}'] = custom_sprite(n)
-
 def light_ornament(cols):
     m = M()
     pts = [(2, 9), (5, 6.5), (8, 9), (11, 6.5), (14, 9)]
@@ -425,10 +415,7 @@ ORN_TRAD = [('candy_cane', 'Bastón de Caramelo', 'Candy Cane'), ('bell', 'Campa
             ('holly', 'Acebo', 'Holly')]
 ORN_CARTOON = [('cat', 'Gatito Naranja', 'Orange Kitten'), ('capsule', 'Bola de Caramelo', 'Candy Ball'),
                ('bat', 'Murciélago', 'Little Bat'), ('monster', 'Monstruito Verde', 'Green Monster'),
-               ('robot', 'Robotito', 'Little Robot'),
-               ('custom_1', 'Adorno Personalizado 1', 'Custom Ornament 1'),
-               ('custom_2', 'Adorno Personalizado 2', 'Custom Ornament 2'),
-               ('custom_3', 'Adorno Personalizado 3', 'Custom Ornament 3')]
+               ('robot', 'Robotito', 'Little Robot')]
 
 # ----------------------------------------------------------------- decoraciones (bloques)
 DECOS = []  # (name, wall, light, es, en, model, recipe)
@@ -609,19 +596,6 @@ m.b(6.5, 13.5, 6.5, 9.5, 14.5, 9.5, 'green'); m.b(5, 14, 7.3, 11, 15, 8.7, 'gree
 deco('capsule', False, 0, 'Bola de Caramelo Gigante', 'Giant Candy Ball', m,
      shaped('navidadmod:capsule', 1, ['GGG', 'WWW'], {'G': mc('green_wool'), 'W': mc('white_wool')}))
 
-
-# --- Marcos personalizados (la textura block/custom_N.png se puede reemplazar con un resource pack)
-def custom_frame(n):
-    m = M()
-    m.b(4, 0, 6, 12, 1.5, 10, 'wood_dark'); m.b(7.5, 1.5, 7.5, 8.5, 3, 8.5, 'wood_dark')
-    m.b(2, 3, 7, 14, 15, 9, 'wood')
-    return m
-
-
-CUSTOM_RECIPES = {1: 'red_dye', 2: 'blue_dye', 3: 'yellow_dye'}
-for n in (1, 2, 3):
-    deco(f'custom_{n}', False, 0, f'Marco Personalizado {n}', f'Custom Frame {n}', custom_frame(n),
-         shapeless(f'navidadmod:custom_{n}', 1, [mc('item_frame'), mc('paper'), mc(CUSTOM_RECIPES[n])]))
 
 # ================================================================= MAS DECORACION NAVIDEÑA
 # --- Casita de jengibre
@@ -1232,16 +1206,6 @@ def main():
     wj(os.path.join(bs, 'stocking.json'), {'variants': {
         f'facing={f},hang={h}': {'model': f'{MOD}:block/stocking' + ('_hang' if h == 'true' else ''), 'y': y}
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)) for h in ('false', 'true')}})
-    # modelos de marcos con textura reemplazable
-    for n in (1, 2, 3):
-        name = f'custom_{n}'
-        j = json.load(open(os.path.join(bm, f'{name}.json'), encoding='utf-8'))
-        j['textures']['pic'] = f'{MOD}:block/{name}'
-        j['elements'].append({'from': [3, 4, 6.9], 'to': [13, 14, 7], 'faces': {'north': {'texture': '#pic', 'uv': [0, 0, 16, 16]}}})
-        j['elements'].append({'from': [3, 4, 9], 'to': [13, 14, 9.1], 'faces': {'south': {'texture': '#pic', 'uv': [0, 0, 16, 16]}}})
-        wj(os.path.join(bm, f'{name}.json'), j)
-        os.makedirs(os.path.join(tdir, 'block'), exist_ok=True)
-        SPRITES[f'custom_{n}'].save(os.path.join(tdir, 'block', f'{name}.png'))
     # loot de bloques simples
     simple = ['christmas_star'] + [d[0] for d in DECOS]
     for name in simple:
@@ -1267,8 +1231,7 @@ def main():
         SPRITES[n].save(os.path.join(tdir, 'item', f'ornament_{n}.png'))
         wj(os.path.join(im, f'ornament_{n}.json'), {'parent': 'minecraft:item/generated',
                                                      'textures': {'layer0': f'{MOD}:item/ornament_{n}'}})
-        both(f'item.{MOD}.ornament_{n}', f'Adorno: {es}' if not n.startswith('custom') else es,
-             f'Ornament: {en}' if not n.startswith('custom') else en)
+        both(f'item.{MOD}.ornament_{n}', f'Adorno: {es}', f'Ornament: {en}')
     orn_rec = {
         'candy_cane': (1, ['sugar', 'red_dye', 'stick']), 'bell': (1, ['gold_nugget', 'gold_nugget', 'string']),
         'snowflake': (1, ['snowball', 'snowball', 'string']), 'gingerbread': (2, ['wheat', 'cocoa_beans', 'sugar']),
@@ -1276,8 +1239,6 @@ def main():
         'cat': (1, ['paper', 'orange_dye', 'string']), 'capsule': (1, ['paper', 'lime_dye', 'snowball']),
         'bat': (1, ['paper', 'black_dye', 'coal']), 'monster': (1, ['paper', 'lime_dye', 'slime_ball']),
         'robot': (1, ['paper', 'light_gray_dye', 'iron_nugget']),
-        'custom_1': (1, ['paper', 'paper', 'white_dye']), 'custom_2': (1, ['paper', 'paper', 'black_dye']),
-        'custom_3': (1, ['paper', 'paper', 'glowstone_dust']),
     }
     for n, (cnt, ings) in orn_rec.items():
         wj(os.path.join(DATA, 'recipes', f'ornament_{n}.json'), shapeless(f'{MOD}:ornament_{n}', cnt, [mc(i) for i in ings]))

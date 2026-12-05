@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "navidadmod:item/ornament_custom_1"
- }
-}

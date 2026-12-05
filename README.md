@@ -23,11 +23,6 @@ Mod de Navidad con árbol personalizable, regalos "blind box" y decoraciones.
 3. `GiveAll:1b` en el NBT del block entity entrega todo el contenido en vez de uno.
    Ej: `/data merge block ~ ~ ~ {GiveAll:1b}`
 
-## Personajes / arte propio
-Los marcos y adornos `custom_1..3` usan estas texturas, reemplázalas con un resource pack:
-- `assets/navidadmod/textures/block/custom_N.png`  (marco)
-- `assets/navidadmod/textures/item/ornament_custom_N.png`  (adorno)
-
 ## Compilar
 `./gradlew build` → `build/libs/navidadmod-<version>.jar`. GitHub Actions lo compila y lo publica en Releases.
 Los assets se regeneran con `python3 tools/gen_assets.py` (requiere Pillow).
