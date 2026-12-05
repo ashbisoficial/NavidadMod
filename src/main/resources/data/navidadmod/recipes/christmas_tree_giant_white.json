@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "LDL",
+  "SSS"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:spruce_leaves"
+  },
+  "S": {
+   "item": "minecraft:spruce_log"
+  },
+  "D": {
+   "item": "minecraft:white_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:christmas_tree_giant_white",
+  "count": 1
+ }
+}

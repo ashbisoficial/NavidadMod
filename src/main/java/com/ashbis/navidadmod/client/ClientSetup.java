@@ -1,5 +1,6 @@
 package com.ashbis.navidadmod.client;
 
+import com.ashbis.navidadmod.Content;
 import com.ashbis.navidadmod.NavidadMod;
 import com.ashbis.navidadmod.registry.ModBlockEntities;
 import com.ashbis.navidadmod.registry.ModBlocks;
@@ -22,6 +23,17 @@ public final class ClientSetup {
     private ClientSetup() {
     }
 
+    /** -1 = verde de abeto vanilla; el resto son colores para el follaje blanco. */
+    private static int treeTint(String color) {
+        return switch (color) {
+            case "white" -> 0xFFFFFF;
+            case "pink" -> 0xFFA8D0;
+            case "light_blue" -> 0x9ADBFF;
+            case "black" -> 0x2B2B30;
+            default -> -1;
+        };
+    }
+
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.TREE.get(), TreeRenderer::new);
@@ -30,7 +42,13 @@ public final class ClientSetup {
     /** Las hojas del arbol usan la textura del abeto vanilla, con su mismo tinte verde. */
     @SubscribeEvent
     public static void blockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tint) -> FoliageColor.getEvergreenColor(), ModBlocks.TREE.get());
+        for (int si = 0; si < Content.TREE_SIZES.length; si++) {
+            for (String color : Content.TREE_COLORS) {
+                int rgb = treeTint(color);
+                event.register((state, level, pos, tint) -> rgb < 0 ? FoliageColor.getEvergreenColor() : rgb,
+                        ModBlocks.TREES.get(ModBlocks.treeName(si, color)).get());
+            }
+        }
         Block[] tinted = ModBlocks.TINT_BLOCKS.stream().map(RegistryObject::get).toArray(Block[]::new);
         event.register((state, level, pos, tint) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof TintBlockEntity t ? t.getColor() : 0xFFFFFF,
@@ -39,7 +57,13 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void itemColors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, tint) -> FoliageColor.getEvergreenColor(), ModItems.TREE.get());
+        for (int si = 0; si < Content.TREE_SIZES.length; si++) {
+            for (String color : Content.TREE_COLORS) {
+                int rgb = treeTint(color);
+                event.register((stack, tint) -> rgb < 0 ? FoliageColor.getEvergreenColor() : rgb,
+                        ModBlocks.TREES.get(ModBlocks.treeName(si, color)).get().asItem());
+            }
+        }
         Item[] items = ModBlocks.TINT_BLOCKS.stream().map(b -> b.get().asItem()).toArray(Item[]::new);
         event.register((stack, tint) -> {
             CompoundTag tag = stack.getTagElement("BlockEntityTag");

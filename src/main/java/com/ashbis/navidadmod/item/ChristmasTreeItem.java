@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Coloca el arbol completo: 3x3 de base y 4 de alto (36 bloques). */
+/** Coloca el arbol completo (segun su tamaño) con un solo item. */
 public class ChristmasTreeItem extends BlockItem {
     public ChristmasTreeItem(Block block, Properties properties) {
         super(block, properties);
@@ -23,13 +23,18 @@ public class ChristmasTreeItem extends BlockItem {
         Level level = ctx.getLevel();
         BlockPos origin = ctx.getClickedPos();
         Player player = ctx.getPlayer();
+        ChristmasTreeBlock tree = (ChristmasTreeBlock) this.getBlock();
+        int c = tree.center();
         if (!ctx.canPlace()) {
             return InteractionResult.FAIL;
         }
-        for (int l = 0; l < 4; l++) {
-            for (int dx = 0; dx < 3; dx++) {
-                for (int dz = 0; dz < 3; dz++) {
-                    BlockPos p = origin.offset(dx - 1, l, dz - 1);
+        for (int l = 0; l < tree.treeHeight(); l++) {
+            for (int dx = 0; dx < tree.treeWidth(); dx++) {
+                for (int dz = 0; dz < tree.treeWidth(); dz++) {
+                    if (!tree.hasCell(l, dx, dz)) {
+                        continue;
+                    }
+                    BlockPos p = origin.offset(dx - c, l, dz - c);
                     if (level.isOutsideBuildHeight(p) || !level.getBlockState(p).canBeReplaced()) {
                         return InteractionResult.FAIL;
                     }
@@ -37,14 +42,17 @@ public class ChristmasTreeItem extends BlockItem {
             }
         }
         if (!level.isClientSide) {
-            for (int l = 0; l < 4; l++) {
-                for (int dx = 0; dx < 3; dx++) {
-                    for (int dz = 0; dz < 3; dz++) {
-                        BlockState st = this.getBlock().defaultBlockState()
+            for (int l = 0; l < tree.treeHeight(); l++) {
+                for (int dx = 0; dx < tree.treeWidth(); dx++) {
+                    for (int dz = 0; dz < tree.treeWidth(); dz++) {
+                        if (!tree.hasCell(l, dx, dz)) {
+                            continue;
+                        }
+                        BlockState st = tree.defaultBlockState()
                                 .setValue(ChristmasTreeBlock.LAYER, l)
                                 .setValue(ChristmasTreeBlock.DX, dx)
                                 .setValue(ChristmasTreeBlock.DZ, dz);
-                        level.setBlock(origin.offset(dx - 1, l, dz - 1), st, Block.UPDATE_ALL);
+                        level.setBlock(origin.offset(dx - c, l, dz - c), st, Block.UPDATE_ALL);
                     }
                 }
             }

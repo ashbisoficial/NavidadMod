@@ -3,6 +3,7 @@ package com.ashbis.navidadmod.client;
 import com.ashbis.navidadmod.block.TreeBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -33,7 +34,7 @@ public class TreeRenderer implements BlockEntityRenderer<TreeBlockEntity> {
             ps.mulPose(Axis.XP.rotationDegrees(d.getStepY() * -90.0F));
             ps.mulPose(Axis.YP.rotationDegrees(180.0F - d.toYRot()));
             ps.scale(0.6F, 0.6F, 0.6F);
-            itemRenderer.renderStatic(o.stack(), ItemDisplayContext.FIXED, light, overlay, ps, buffer, level, 0);
+            itemRenderer.renderStatic(o.stack(), ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, overlay, ps, buffer, level, 0);
             ps.popPose();
         }
     }

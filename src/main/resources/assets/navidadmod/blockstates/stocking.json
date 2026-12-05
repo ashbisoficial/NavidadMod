@@ -1,19 +1,35 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,hang=false": {
    "model": "navidadmod:block/stocking",
    "y": 0
   },
-  "facing=east": {
+  "facing=north,hang=true": {
+   "model": "navidadmod:block/stocking_hang",
+   "y": 0
+  },
+  "facing=east,hang=false": {
    "model": "navidadmod:block/stocking",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,hang=true": {
+   "model": "navidadmod:block/stocking_hang",
+   "y": 90
+  },
+  "facing=south,hang=false": {
    "model": "navidadmod:block/stocking",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,hang=true": {
+   "model": "navidadmod:block/stocking_hang",
+   "y": 180
+  },
+  "facing=west,hang=false": {
    "model": "navidadmod:block/stocking",
+   "y": 270
+  },
+  "facing=west,hang=true": {
+   "model": "navidadmod:block/stocking_hang",
    "y": 270
   }
  }

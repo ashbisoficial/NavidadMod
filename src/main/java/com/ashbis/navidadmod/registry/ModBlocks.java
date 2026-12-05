@@ -7,6 +7,7 @@ import com.ashbis.navidadmod.block.ChristmasTreeBlock;
 import com.ashbis.navidadmod.block.DecoBlock;
 import com.ashbis.navidadmod.block.GiftBlock;
 import com.ashbis.navidadmod.block.StarBlock;
+import com.ashbis.navidadmod.block.StockingBlock;
 import com.ashbis.navidadmod.block.TintDecoBlock;
 import com.ashbis.navidadmod.block.WreathDoorBlock;
 import java.util.ArrayList;
@@ -26,10 +27,33 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NavidadMod.MODID);
 
-    public static final RegistryObject<Block> TREE = BLOCKS.register("christmas_tree",
-            () -> new ChristmasTreeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-                    .strength(1.0F).sound(SoundType.GRASS).noOcclusion()
-                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
+    /** Todos los arboles (3 tamaños x 6 acabados). TREE = pequeño verde. */
+    public static final Map<String, RegistryObject<Block>> TREES = new LinkedHashMap<>();
+    public static RegistryObject<Block> TREE;
+
+    public static String treeName(int size, String color) {
+        return (size == 0 && color.equals("green")) ? "christmas_tree" : "christmas_tree_" + Content.TREE_SIZES[size] + "_" + color;
+    }
+
+    static {
+        for (int si = 0; si < Content.TREE_SIZES.length; si++) {
+            final int size = si;
+            final int center = Content.TREE_W[si] / 2;
+            for (String color : Content.TREE_COLORS) {
+                String name = treeName(si, color);
+                RegistryObject<Block> ro = BLOCKS.register(name,
+                        () -> new ChristmasTreeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
+                                .strength(1.0F).sound(SoundType.GRASS).noOcclusion()
+                                .lightLevel(s -> (s.getValue(ChristmasTreeBlock.DX) == center
+                                        && s.getValue(ChristmasTreeBlock.DZ) == center) ? 10 : 0)
+                                .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false), size));
+                TREES.put(name, ro);
+                if (name.equals("christmas_tree")) {
+                    TREE = ro;
+                }
+            }
+        }
+    }
 
     public static final RegistryObject<Block> STAR = BLOCKS.register("christmas_star",
             () -> new StarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD)
@@ -75,6 +99,9 @@ public final class ModBlocks {
                     () -> {
                         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
                                 .strength(0.5F).sound(SoundType.WOOL).noOcclusion().lightLevel(s -> spec.light());
+                        if (spec.name().equals("stocking")) {
+                            return new StockingBlock(props, spec);
+                        }
                         return spec.tint() ? new TintDecoBlock(props, spec) : new DecoBlock(props, spec);
                     });
             DECOS.put(spec.name(), ro);

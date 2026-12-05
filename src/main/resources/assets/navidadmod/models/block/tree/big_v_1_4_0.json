@@ -1,0 +1,110 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout_mipped",
+ "textures": {
+  "leaves": "minecraft:block/spruce_leaves",
+  "log": "minecraft:block/spruce_log",
+  "log_top": "minecraft:block/spruce_log_top",
+  "particle": "minecraft:block/spruce_log"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      14
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      14
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      9
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      9
+     ],
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    8
+   ],
+   "to": [
+    8,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      8,
+      2
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      8,
+      2
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

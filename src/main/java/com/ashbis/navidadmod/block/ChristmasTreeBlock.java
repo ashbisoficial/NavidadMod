@@ -16,6 +16,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,41 +30,73 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Arbol de navidad multibloque: 3x3 de base x 4 de alto. Cada celda es este mismo bloque con
- * las propiedades LAYER (0-3, altura), DX y DZ (0-2, posicion). La celda central (dx=1, dz=1)
- * dibuja el modelo; las demas son invisibles. Cada celda guarda los adornos que se cuelgan en ella.
+ * Arbol de navidad multibloque de 3 tamaños (3x3x4, 5x5x7 y 7x7x10). Cada celda que toca el follaje es este mismo
+ * bloque con LAYER (altura), DX y DZ (posicion). Cada celda dibuja su parte del arbol y guarda los adornos colgados
+ * en ella. Las celdas vacias (esquinas de arriba) no existen.
  */
 public class ChristmasTreeBlock extends BaseEntityBlock {
-    public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, 3);
-    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 2);
-    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 2);
+    public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, 9);
+    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 6);
+    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 6);
 
-    private static final VoxelShape[][][] SHAPES = new VoxelShape[4][3][3];
     private static boolean suppressItemDrop = false;
 
-    static {
-        for (int l = 0; l < 4; l++) {
-            for (int dx = 0; dx < 3; dx++) {
-                for (int dz = 0; dz < 3; dz++) {
+    private final int w;
+    private final int h;
+    private final int c;
+    private final VoxelShape[][][] shapes;
+
+    public ChristmasTreeBlock(Properties props, int size) {
+        super(props);
+        this.w = Content.TREE_W[size];
+        this.h = Content.TREE_H[size];
+        this.c = w / 2;
+        this.shapes = new VoxelShape[h][w][w];
+        int[][] tiers = Content.TREE_TIERS[size];
+        int[] trunk = Content.TREE_TRUNK[size];
+        for (int l = 0; l < h; l++) {
+            for (int dx = 0; dx < w; dx++) {
+                for (int dz = 0; dz < w; dz++) {
+                    int ox = dx - c;
+                    int oz = dz - c;
                     VoxelShape s = Shapes.empty();
-                    for (int[] t : Content.TIERS[l]) {
-                        double x0 = Math.max(0, 8 - t[2] - 16 * (dx - 1));
-                        double x1 = Math.min(16, 8 + t[2] - 16 * (dx - 1));
-                        double z0 = Math.max(0, 8 - t[2] - 16 * (dz - 1));
-                        double z1 = Math.min(16, 8 + t[2] - 16 * (dz - 1));
+                    for (int i = 0; i <= tiers.length; i++) {
+                        int[] t = i < tiers.length ? tiers[i] : new int[]{0, trunk[0], trunk[1]};
+                        int lo = Math.max(t[0], 16 * l);
+                        int hi = Math.min(t[1], 16 * l + 16);
+                        if (lo >= hi) {
+                            continue;
+                        }
+                        double x0 = Math.max(0, 8 - t[2] - 16 * ox);
+                        double x1 = Math.min(16, 8 + t[2] - 16 * ox);
+                        double z0 = Math.max(0, 8 - t[2] - 16 * oz);
+                        double z1 = Math.min(16, 8 + t[2] - 16 * oz);
                         if (x0 < x1 && z0 < z1) {
-                            s = Shapes.or(s, Shapes.box(x0 / 16, t[0] / 16.0, z0 / 16, x1 / 16, t[1] / 16.0, z1 / 16));
+                            s = Shapes.or(s, Shapes.box(x0 / 16, (lo - 16 * l) / 16.0, z0 / 16, x1 / 16,
+                                    (hi - 16 * l) / 16.0, z1 / 16));
                         }
                     }
-                    SHAPES[l][dx][dz] = s;
+                    shapes[l][dx][dz] = s;
                 }
             }
         }
+        registerDefaultState(stateDefinition.any().setValue(LAYER, 0).setValue(DX, c).setValue(DZ, c));
     }
 
-    public ChristmasTreeBlock(Properties props) {
-        super(props);
-        registerDefaultState(stateDefinition.any().setValue(LAYER, 0).setValue(DX, 1).setValue(DZ, 1));
+    public int treeWidth() {
+        return w;
+    }
+
+    public int treeHeight() {
+        return h;
+    }
+
+    public int center() {
+        return c;
+    }
+
+    public boolean hasCell(int l, int dx, int dz) {
+        return !shapes[l][dx][dz].isEmpty();
     }
 
     @Override
@@ -71,18 +104,24 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
         builder.add(LAYER, DX, DZ);
     }
 
-    public static BlockPos originOf(BlockPos pos, BlockState s) {
-        return pos.offset(1 - s.getValue(DX), -s.getValue(LAYER), 1 - s.getValue(DZ));
+    public BlockPos originOf(BlockPos pos, BlockState s) {
+        return pos.offset(c - s.getValue(DX), -s.getValue(LAYER), c - s.getValue(DZ));
     }
 
     @Override
-    public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) {
-        return SHAPES[s.getValue(LAYER)][s.getValue(DX)][s.getValue(DZ)];
+    public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext ctx) {
+        int l = s.getValue(LAYER);
+        int dx = s.getValue(DX);
+        int dz = s.getValue(DZ);
+        if (l >= h || dx >= w || dz >= w) {
+            return Shapes.empty();
+        }
+        return shapes[l][dx][dz];
     }
 
     @Override
     public RenderShape getRenderShape(BlockState s) {
-        return (s.getValue(DX) == 1 && s.getValue(DZ) == 1) ? RenderShape.MODEL : RenderShape.INVISIBLE;
+        return RenderShape.MODEL;
     }
 
     @Override
@@ -102,7 +141,7 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
 
         // Estrella en la punta
         if (held.is(ModItems.STAR.get())) {
-            BlockPos top = originOf(pos, state).above(4);
+            BlockPos top = originOf(pos, state).above(h);
             if (!level.getBlockState(top).canBeReplaced()) {
                 if (!level.isClientSide) {
                     player.displayClientMessage(Component.translatable("message.navidadmod.tree_star_full"), true);
@@ -168,10 +207,10 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && !player.isCreative()) {
-            Block.popResource(level, pos, new ItemStack(ModItems.TREE.get()));
-        }
         if (!level.isClientSide) {
+            if (!player.isCreative()) {
+                Block.popResource(level, pos, new ItemStack(this.asItem()));
+            }
             suppressItemDrop = true;
             try {
                 removeAll(level, pos, state);
@@ -189,21 +228,24 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
                 t.dropAll(level, pos);
             }
             if (!suppressItemDrop && isIntact(level, pos, state)) {
-                Block.popResource(level, pos, new ItemStack(ModItems.TREE.get()));
+                Block.popResource(level, pos, new ItemStack(this.asItem()));
             }
             removeAll(level, pos, state);
         }
         super.onRemove(state, level, pos, newState, moving);
     }
 
-    /** True si las otras 35 celdas siguen presentes (primera celda en romperse, p.ej. por una explosion). */
-    private static boolean isIntact(Level level, BlockPos pos, BlockState state) {
+    /** True si las demas celdas siguen presentes (primera en romperse, p.ej. por una explosion). */
+    private boolean isIntact(Level level, BlockPos pos, BlockState state) {
         BlockPos o = originOf(pos, state);
-        for (int l = 0; l < 4; l++) {
-            for (int dx = 0; dx < 3; dx++) {
-                for (int dz = 0; dz < 3; dz++) {
-                    BlockPos p = o.offset(dx - 1, l, dz - 1);
-                    if (!p.equals(pos) && !level.getBlockState(p).is(ModBlocks.TREE.get())) {
+        for (int l = 0; l < h; l++) {
+            for (int dx = 0; dx < w; dx++) {
+                for (int dz = 0; dz < w; dz++) {
+                    if (!hasCell(l, dx, dz)) {
+                        continue;
+                    }
+                    BlockPos p = o.offset(dx - c, l, dz - c);
+                    if (!p.equals(pos) && !level.getBlockState(p).is(this)) {
                         return false;
                     }
                 }
@@ -212,14 +254,17 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
         return true;
     }
 
-    private static void removeAll(Level level, BlockPos pos, BlockState state) {
+    private void removeAll(Level level, BlockPos pos, BlockState state) {
         BlockPos o = originOf(pos, state);
-        for (int l = 0; l < 4; l++) {
-            for (int dx = 0; dx < 3; dx++) {
-                for (int dz = 0; dz < 3; dz++) {
-                    BlockPos p = o.offset(dx - 1, l, dz - 1);
-                    if (!p.equals(pos) && level.getBlockState(p).is(ModBlocks.TREE.get())) {
-                        level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        for (int l = 0; l < h; l++) {
+            for (int dx = 0; dx < w; dx++) {
+                for (int dz = 0; dz < w; dz++) {
+                    if (!hasCell(l, dx, dz)) {
+                        continue;
+                    }
+                    BlockPos p = o.offset(dx - c, l, dz - c);
+                    if (!p.equals(pos) && level.getBlockState(p).is(this)) {
+                        level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                     }
                 }
             }

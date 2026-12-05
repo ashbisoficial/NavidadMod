@@ -15,7 +15,8 @@ public final class ModBlockEntities {
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, NavidadMod.MODID);
 
     public static final RegistryObject<BlockEntityType<TreeBlockEntity>> TREE = BLOCK_ENTITIES.register("tree",
-            () -> BlockEntityType.Builder.of(TreeBlockEntity::new, ModBlocks.TREE.get()).build(null));
+            () -> BlockEntityType.Builder.of(TreeBlockEntity::new,
+                    ModBlocks.TREES.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
     public static final RegistryObject<BlockEntityType<GiftBlockEntity>> GIFT = BLOCK_ENTITIES.register("gift",
             () -> BlockEntityType.Builder.of(GiftBlockEntity::new,

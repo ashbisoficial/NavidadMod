@@ -14,14 +14,19 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NavidadMod.MODID);
 
-    public static final RegistryObject<Item> TREE = ITEMS.register("christmas_tree",
-            () -> new ChristmasTreeItem(ModBlocks.TREE.get(), new Item.Properties()));
+    public static RegistryObject<Item> TREE;
     public static final RegistryObject<Item> STAR = ITEMS.register("christmas_star",
             () -> new BlockItem(ModBlocks.STAR.get(), new Item.Properties()));
 
     public static RegistryObject<Item> WREATH;
 
     static {
+        ModBlocks.TREES.forEach((name, block) -> {
+            RegistryObject<Item> ro = ITEMS.register(name, () -> new ChristmasTreeItem(block.get(), new Item.Properties()));
+            if (name.equals("christmas_tree")) {
+                TREE = ro;
+            }
+        });
         for (String name : Content.ORNAMENTS) {
             ITEMS.register("ornament_" + name, () -> new OrnamentItem(new Item.Properties()));
         }

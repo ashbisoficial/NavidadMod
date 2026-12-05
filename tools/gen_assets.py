@@ -95,80 +95,124 @@ class M:
 
 
 # ----------------------------------------------------------------- arbol
-# Perfil global del arbol (y0, y1, radio en px) sobre 64 px de alto: faldas finas y anchas + cuerpos mas angostos
+# Perfil base del arbol (y0, y1, radio en px) sobre 64 px de alto: faldas finas y anchas + cuerpos mas angostos
 GT = [(6, 9, 24), (9, 17, 20), (17, 20, 19), (20, 29, 15), (29, 32, 14), (32, 42, 11),
       (42, 45, 10), (45, 54, 7), (54, 57, 7), (57, 64, 3)]
-TIERS = []
-for _l in range(4):
-    _t = [(0, 6, 3)] if _l == 0 else []  # tronco visible
-    for (a_, b_, r_) in GT:
-        lo, hi = max(a_, 16 * _l), min(b_, 16 * _l + 16)
-        if lo < hi:
-            _t.append((lo - 16 * _l, hi - 16 * _l, r_))
-    TIERS.append(_t)
+SIZES = [('small', 3, 4, 'Pequeño', 'Small'), ('big', 5, 7, 'Grande', 'Big'), ('giant', 7, 10, 'Gigante', 'Giant')]
+TREE_COLORS = [('green', 'Verde', 'Green', 'v'), ('snow', 'Nevado', 'Snowy', 'vs'), ('white', 'Blanco', 'White', 'w'),
+               ('pink', 'Rosa', 'Pink', 'w'), ('light_blue', 'Celeste', 'Light Blue', 'w'), ('black', 'Negro', 'Black', 'w')]
+TREE_DYE = {'snow': 'snow_block', 'white': 'white_dye', 'pink': 'pink_dye', 'light_blue': 'light_blue_dye', 'black': 'black_dye'}
 
 
-def _chunks(r):
-    n = -(-2 * r // 16)
-    return n, 2.0 * r / n
+def tree_name(size, color):
+    return 'christmas_tree' if (size == 'small' and color == 'green') else f'christmas_tree_{size}_{color}'
 
 
-def leaf_elements(x_off, y0, y1, r, k=1.0, yb=0.0):
-    """Hojas de abeto vanilla (tintadas) en cajas <=16 px para que el UV no se salga de la textura."""
+def profile(W, H):
+    rf, yf = 8 * W / 24.0, H / 4.0
+    tiers = [(round(a_ * yf), round(b_ * yf), max(1, round(r_ * rf))) for (a_, b_, r_) in GT]
+    trunk = (round(6 * yf), max(2, round(3 * rf)))  # altura visible, radio
+    return tiers, trunk
+
+
+PROFILES = {sz[0]: profile(sz[1], sz[2]) for sz in SIZES}
+TREE_TEX = {
+    'v': {'leaves': 'minecraft:block/spruce_leaves'},
+    'vs': {'leaves': 'minecraft:block/spruce_leaves', 'snow': 'minecraft:block/snow'},
+    'w': {'leaves': 'navidadmod:block/tree_leaves_w'},
+}
+for _k in TREE_TEX.values():
+    _k.update({'log': 'minecraft:block/spruce_log', 'log_top': 'minecraft:block/spruce_log_top',
+               'particle': 'minecraft:block/spruce_log'})
+
+
+def _f(tex, uv, tint=False):
+    d = {'texture': tex, 'uv': [round(v, 3) for v in uv]}
+    if tint:
+        d['tintindex'] = 0
+    return d
+
+
+def cell_model(size, kind, l, ox, oz):
+    """Modelo de UNA celda del arbol: la parte del follaje que cae dentro de ese bloque (todo cabe en 0..16)."""
+    W, Hh = next((s_[1], s_[2]) for s_ in SIZES if s_[0] == size)
+    tiers, (th, tr) = PROFILES[size]
     els = []
-    n, w = _chunks(r) if k == 1.0 else (1, 2.0 * r)
-    for i in range(n):
-        for j in range(n):
-            x1 = 8 - r + i * w; x2 = x1 + w
-            z1 = 8 - r + j * w; z2 = z1 + w
-            h = (y1 - y0)
-            faces = {'up': [0, 0, round(w, 3), round(w, 3)], 'down': [0, 0, round(w, 3), round(w, 3)]}
-            if j == 0: faces['north'] = [0, 0, round(w, 3), h]
-            if j == n - 1: faces['south'] = [0, 0, round(w, 3), h]
-            if i == 0: faces['west'] = [0, 0, round(w, 3), h]
-            if i == n - 1: faces['east'] = [0, 0, round(w, 3), h]
-            els.append({'from': [x1, y0 * k + yb, z1], 'to': [x2, y1 * k + yb, z2],
-                        'faces': {f: {'texture': '#leaves', 'uv': uv, 'tintindex': 0} for f, uv in faces.items()}})
-    return els
-
-
-def log_box(x1, y0, z1, x2, y1, z2):
-    w, d, h = x2 - x1, z2 - z1, y1 - y0
-    f = lambda t, uv: {'texture': t, 'uv': uv}
-    return {'from': [x1, y0, z1], 'to': [x2, y1, z2], 'faces': {
-        'north': f('#log', [5, 0, 5 + w, h]), 'south': f('#log', [5, 0, 5 + w, h]),
-        'east': f('#log', [5, 0, 5 + d, h]), 'west': f('#log', [5, 0, 5 + d, h]),
-        'up': f('#log_top', [5, 5, 5 + w, 5 + d]), 'down': f('#log_top', [5, 5, 5 + w, 5 + d])}}
-
-
-TREE_TEX = {'leaves': 'minecraft:block/spruce_leaves', 'log': 'minecraft:block/spruce_log',
-            'log_top': 'minecraft:block/spruce_log_top', 'planks': 'minecraft:block/dark_oak_planks',
-            'particle': 'minecraft:block/spruce_log'}
-
-
-def tree_layer(l):
-    els = [log_box(5, 0, 5, 11, 16, 11)]
-    if l == 0:
-        els.append({'from': [3.5, 0, 3.5], 'to': [12.5, 1.5, 12.5], 'faces': {
-            d: {'texture': '#planks', 'uv': [0, 0, 9, 1.5] if d not in ('up', 'down') else [0, 0, 9, 9]}
-            for d in ('north', 'south', 'east', 'west', 'up', 'down')}})
-    for (y0, y1, r) in TIERS[l]:
-        if r == 3 and y0 == 0 and l == 0:
+    for (a_, b_, r_) in tiers:
+        lo, hi = max(a_, 16 * l), min(b_, 16 * l + 16)
+        if lo >= hi:
             continue
-        els += leaf_elements(0, y0, y1, r)
-    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX, 'elements': els}
+        x0, x1, z0, z1 = 8 - r_ - 16 * ox, 8 + r_ - 16 * ox, 8 - r_ - 16 * oz, 8 + r_ - 16 * oz
+        cx0, cx1, cz0, cz1 = max(0, x0), min(16, x1), max(0, z0), min(16, z1)
+        if cx0 >= cx1 or cz0 >= cz1:
+            continue
+        y0, y1 = lo - 16 * l, hi - 16 * l
+        w_, d_, h_ = cx1 - cx0, cz1 - cz0, y1 - y0
+        faces = {}
+        if z0 >= 0: faces['north'] = _f('#leaves', [0, 0, w_, h_], True)
+        if z1 <= 16: faces['south'] = _f('#leaves', [0, 0, w_, h_], True)
+        if x0 >= 0: faces['west'] = _f('#leaves', [0, 0, d_, h_], True)
+        if x1 <= 16: faces['east'] = _f('#leaves', [0, 0, d_, h_], True)
+        if b_ <= 16 * l + 16: faces['up'] = _f('#leaves', [0, 0, w_, d_], True)
+        if a_ >= 16 * l: faces['down'] = _f('#leaves', [0, 0, w_, d_], True)
+        els.append({'from': [cx0, y0, cz0], 'to': [cx1, y1, cz1], 'faces': faces})
+        if kind == 'vs' and b_ < 16 * l + 16:  # nieve sobre la parte alta
+            sy1 = min(16, y1 + 1.3)
+            sf = {'up': _f('#snow', [0, 0, w_, d_])}
+            if z0 >= 0: sf['north'] = _f('#snow', [0, 0, w_, sy1 - y1])
+            if z1 <= 16: sf['south'] = _f('#snow', [0, 0, w_, sy1 - y1])
+            if x0 >= 0: sf['west'] = _f('#snow', [0, 0, d_, sy1 - y1])
+            if x1 <= 16: sf['east'] = _f('#snow', [0, 0, d_, sy1 - y1])
+            els.append({'from': [cx0, y1, cz0], 'to': [cx1, sy1, cz1], 'faces': sf})
+    if ox == 0 and oz == 0:  # tronco
+        top = min(16, 16 * Hh - 4 - 16 * l)
+        if top > 0:
+            w_ = 2 * tr
+            els.insert(0, {'from': [8 - tr, 0, 8 - tr], 'to': [8 + tr, top, 8 + tr], 'faces': {
+                **{d: _f('#log', [0, 0, w_, top]) for d in ('north', 'south', 'east', 'west')},
+                **{d: _f('#log_top', [0, 0, w_, w_]) for d in ('up', 'down')}}})
+        if l == 0:
+            sr = min(8, tr + 2)
+            els.append({'from': [8 - sr, 0, 8 - sr], 'to': [8 + sr, 1.5, 8 + sr], 'faces': {
+                d: _f('minecraft:block/dark_oak_planks', [0, 0, 2 * sr, 1.5 if d not in ('up', 'down') else 2 * sr])
+                for d in ('north', 'south', 'east', 'west', 'up', 'down')}})
+    if not els:
+        return None
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX[kind], 'elements': els}
 
 
-def tree_item_model():
-    k = 0.25
-    els = [log_box(6.5, 0, 6.5, 9.5, 14, 9.5)]
-    # tronco a escala: reutiliza log_box con uv pequeño
-    for e in els:
-        for f in e['faces'].values():
-            f['uv'] = [6, 0, 9, 3] if f['texture'] == '#log_top' else [6, 0, 9, 14]
-    for (a_, b_, r_) in GT:
-        els += leaf_elements(0, a_, b_, r_ * k, k=k)
-    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX, 'elements': els}
+def tree_item_model(size, kind):
+    W, Hh = next((s_[1], s_[2]) for s_ in SIZES if s_[0] == size)
+    tiers, (th, tr) = PROFILES[size]
+    k = 1.0 / Hh
+    els = [{'from': [8 - tr * k, 0, 8 - tr * k], 'to': [8 + tr * k, 14, 8 + tr * k],
+            'faces': {d: _f('#log', [0, 0, 2 * tr * k, 14]) for d in ('north', 'south', 'east', 'west')}}]
+    for (a_, b_, r_) in tiers:
+        rr = r_ * k
+        h_ = (b_ - a_) * k
+        els.append({'from': [8 - rr, a_ * k, 8 - rr], 'to': [8 + rr, b_ * k, 8 + rr], 'faces': {
+            **{d: _f('#leaves', [0, 0, 2 * rr, h_], True) for d in ('north', 'south', 'east', 'west')},
+            **{d: _f('#leaves', [0, 0, 2 * rr, 2 * rr], True) for d in ('up', 'down')}}})
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX[kind], 'elements': els}
+
+
+def make_leaf_texture():
+    import random
+    rnd = random.Random(42)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            if rnd.random() < 0.2:
+                continue
+            v = rnd.randint(200, 255)
+            if (x + y) % 5 == 0:
+                v = max(150, v - 60)
+            img.putpixel((x, y), (v, v, v, 255))
+    os.makedirs(os.path.join(ASSETS, 'textures/block'), exist_ok=True)
+    img.save(os.path.join(ASSETS, 'textures/block/tree_leaves_w.png'))
+
+
+make_leaf_texture()
 
 
 def star_model():
@@ -334,6 +378,24 @@ def custom_sprite(n):
 for n in (1, 2, 3):
     SPRITES[f'custom_{n}'] = custom_sprite(n)
 
+def light_ornament(cols):
+    m = M()
+    pts = [(2, 9), (5, 6.5), (8, 9), (11, 6.5), (14, 9)]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        m.b(min(x1, x2), min(y1, y2), 7.7, max(x1, x2) + .4, max(y1, y2) + .4, 8.3, 'black')
+    for (x, y), c in zip(pts, cols):
+        m.b(x - 1.2, y - 3.2, 6.8, x + 1.2, y - .4, 9.2, c)
+        m.b(x - .5, y - .4, 7.4, x + .5, y + .6, 8.6, 'dark_gray')
+    return m
+
+
+LIGHT_ORN = [('lights_warm', 'Luces para Árbol Cálidas', 'Warm Tree Lights', ['flame', 'yellow', 'flame', 'yellow', 'flame'],
+              ['string', 'glowstone_dust', 'orange_dye', 'gold_nugget']),
+             ('lights_cool', 'Luces para Árbol Frías', 'Cool Tree Lights', ['white', 'light_blue', 'white', 'cyan', 'light_blue'],
+              ['string', 'glowstone_dust', 'light_blue_dye', 'iron_nugget']),
+             ('lights_multi', 'Luces para Árbol de Colores', 'Multicolor Tree Lights', ['red', 'lime', 'light_blue', 'yellow', 'pink'],
+              ['string', 'glowstone_dust', 'red_dye', 'green_dye', 'blue_dye'])]
+
 ORN_TRAD = [('candy_cane', 'Bastón de Caramelo', 'Candy Cane'), ('bell', 'Campanita', 'Little Bell'),
             ('snowflake', 'Copo de Nieve', 'Snowflake'), ('gingerbread', 'Galleta de Jengibre', 'Gingerbread Man'),
             ('holly', 'Acebo', 'Holly')]
@@ -441,6 +503,11 @@ m.b(5.5, 12, 12.8, 10.5, 14.5, 15.2, 'white'); m.b(7.5, 14.5, 13.5, 8.5, 15.5, 1
 m.b(6, 9, 12.95, 10, 10, 15.05, 'white'); m.b(6, 3, 12.95, 9, 4, 15.05, 'red_d')
 deco('stocking', True, 0, 'Calcetín Navideño', 'Christmas Stocking', m,
      shaped('navidadmod:stocking', 1, ['RR', ' R', 'WW'], {'R': mc('red_wool'), 'W': mc('white_wool')}))
+# --- Calcetin colgando de una guirnalda (cuerda hasta la guirnalda de la celda de arriba)
+STOCKING_HANG = M()
+STOCKING_HANG.e = list(m.e)
+STOCKING_HANG.b(7.6, 15.5, 14, 8.4, 26.5, 14.8, 'gold')
+STOCKING_HANG.b(7.2, 25, 13.6, 8.8, 27, 15.2, 'gold_d')
 # --- Fairy lights (pared)
 m = M()
 for (x1, y1, x2, y2) in ((0, 13, 4, 13.5), (4, 12, 8, 12.5), (8, 12, 12, 12.5), (12, 13, 16, 13.5)):
@@ -1068,18 +1135,43 @@ def main():
     bs = os.path.join(ASSETS, 'blockstates'); bm = os.path.join(ASSETS, 'models/block'); im = os.path.join(ASSETS, 'models/item')
     tdir = os.path.join(ASSETS, 'textures')
 
-    # --- arbol
+    # --- arbol (3 tamaños x 6 acabados)
     empty = {"elements": [], "textures": {"particle": "navidadmod:block/c/leaf"}}
     wj(os.path.join(bm, 'empty.json'), empty)
-    variants = {}
-    for l in range(4):
-        wj(os.path.join(bm, f'christmas_tree_{l}.json'), tree_layer(l))
-        for dx in range(3):
-            for dz in range(3):
-                key = f'dx={dx},dz={dz},layer={l}'
-                variants[key] = {'model': f'{MOD}:block/christmas_tree_{l}' if (dx == 1 and dz == 1) else f'{MOD}:block/empty'}
-    wj(os.path.join(bs, 'christmas_tree.json'), {'variants': variants})
-    wj(os.path.join(im, 'christmas_tree.json'), tree_item_model())
+    import shutil
+    shutil.rmtree(os.path.join(bm, 'tree'), ignore_errors=True)
+    for (size, W, Hh, es_s, en_s) in SIZES:
+        c = W // 2
+        cells = {}
+        for kind in ('v', 'vs', 'w'):
+            for l in range(Hh):
+                for dx in range(W):
+                    for dz in range(W):
+                        mdl = cell_model(size, kind, l, dx - c, dz - c)
+                        if mdl is not None:
+                            wj(os.path.join(bm, 'tree', f'{size}_{kind}_{l}_{dx}_{dz}.json'), mdl)
+                            cells.setdefault(kind, set()).add((l, dx, dz))
+        for (color, es_c, en_c, kind) in TREE_COLORS:
+            name = tree_name(size, color)
+            variants = {}
+            for l in range(10):
+                for dx in range(7):
+                    for dz in range(7):
+                        ok = (l, dx, dz) in cells[kind]
+                        variants[f'dx={dx},dz={dz},layer={l}'] = {
+                            'model': f'{MOD}:block/tree/{size}_{kind}_{l}_{dx}_{dz}' if ok else f'{MOD}:block/empty'}
+            os.makedirs(bs, exist_ok=True)
+            with open(os.path.join(bs, name + '.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'variants': variants}, fh, separators=(',', ':'))
+            wj(os.path.join(im, name + '.json'), tree_item_model(size, kind))
+            both(f'block.{MOD}.{name}', f'Árbol de Navidad {es_s} {es_c}', f'{en_s} {en_c} Christmas Tree')
+            ings = {'L': mc('spruce_leaves'), 'S': mc('spruce_log')}
+            pat = {'small': ['LLL', 'LLL', ' S '], 'big': ['LLL', 'LLL', 'LSL'], 'giant': ['LLL', 'LLL', 'SSS']}[size]
+            if color != 'green':
+                pat = [r_.replace('LLL', 'LDL', 1) if i == 1 else r_ for i, r_ in enumerate(pat)] if False else pat
+                pat = {'small': ['LLL', 'LDL', ' S '], 'big': ['LLL', 'LDL', 'LSL'], 'giant': ['LLL', 'LDL', 'SSS']}[size]
+                ings['D'] = mc(TREE_DYE[color])
+            wj(os.path.join(DATA, 'recipes', name + '.json'), shaped(f'{MOD}:{name}', 1, pat, ings))
     # --- estrella
     wj(os.path.join(bm, 'christmas_star.json'), star_model().js())
     wj(os.path.join(bs, 'christmas_star.json'), {'variants': {'': {'model': f'{MOD}:block/christmas_star'}}})
@@ -1111,6 +1203,11 @@ def main():
         wj(os.path.join(im, f'{name}.json'), {'parent': f'{MOD}:block/{name}'})
         both(f'block.{MOD}.{name}', es, en)
         wj(os.path.join(DATA, 'recipes', f'{name}.json'), recipe)
+    # calcetin: variante colgada de guirnalda
+    wj(os.path.join(bm, 'stocking_hang.json'), STOCKING_HANG.js())
+    wj(os.path.join(bs, 'stocking.json'), {'variants': {
+        f'facing={f},hang={h}': {'model': f'{MOD}:block/stocking' + ('_hang' if h == 'true' else ''), 'y': y}
+        for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)) for h in ('false', 'true')}})
     # modelos de marcos con textura reemplazable
     for n in (1, 2, 3):
         name = f'custom_{n}'
@@ -1138,6 +1235,10 @@ def main():
         both(f'item.{MOD}.ornament_ball_{c}', f'Bola Navideña {es}', f'{en} Bauble')
         wj(os.path.join(DATA, 'recipes', f'ornament_ball_{c}.json'),
            shapeless(f'{MOD}:ornament_ball_{c}', 2, [mc('glass_pane'), mc(BALL_DYE[c])]))
+    for (n, es, en, cols, ings) in LIGHT_ORN:
+        wj(os.path.join(im, f'ornament_{n}.json'), light_ornament(cols).js())
+        both(f'item.{MOD}.ornament_{n}', es, en)
+        wj(os.path.join(DATA, 'recipes', f'ornament_{n}.json'), shapeless(f'{MOD}:ornament_{n}', 2, [mc(i) for i in ings]))
     for (n, es, en) in ORN_TRAD + ORN_CARTOON:
         SPRITES[n].save(os.path.join(tdir, 'item', f'ornament_{n}.png'))
         wj(os.path.join(im, f'ornament_{n}.json'), {'parent': 'minecraft:item/generated',
@@ -1156,9 +1257,7 @@ def main():
     }
     for n, (cnt, ings) in orn_rec.items():
         wj(os.path.join(DATA, 'recipes', f'ornament_{n}.json'), shapeless(f'{MOD}:ornament_{n}', cnt, [mc(i) for i in ings]))
-    # --- recetas arbol/estrella
-    wj(os.path.join(DATA, 'recipes', 'christmas_tree.json'),
-       shaped(f'{MOD}:christmas_tree', 1, ['LLL', 'LLL', ' S '], {'L': mc('spruce_leaves'), 'S': mc('spruce_log')}))
+    # --- receta estrella
     wj(os.path.join(DATA, 'recipes', 'christmas_star.json'),
        shaped(f'{MOD}:christmas_star', 1, [' N ', 'NGN', ' N '], {'N': mc('gold_nugget'), 'G': mc('glowstone_dust')}))
     # --- puertas con corona
@@ -1210,17 +1309,26 @@ def main():
              'public final class Content {', '    private Content() {}', '',
              '    public static final String[] GIFTS = {' + ', '.join(f'"{g[0]}"' for g in GIFTS) + '};',
              '    public static final String[] ORNAMENTS = {' +
-             ', '.join([f'"ball_{b[0]}"' for b in BALLS] + [f'"{o[0]}"' for o in ORN_TRAD + ORN_CARTOON]) + '};', '',
+             ', '.join([f'"ball_{b[0]}"' for b in BALLS] + [f'"{o[0]}"' for o in LIGHT_ORN] + [f'"{o[0]}"' for o in ORN_TRAD + ORN_CARTOON]) + '};', '',
              '    public static final DecoSpec[] DECOS = {']
     for (name, wall, light, es, en, model, recipe) in DECOS:
         b = model.bounds()
         if b[3] - b[0] < 0.5: b[3] = b[0] + 0.5
         if b[5] - b[2] < 0.5: b[5] = b[2] + 0.5
         lines.append(f'        new DecoSpec("{name}", {str(wall).lower()}, {light}, {str(name in TINTS).lower()}, {b[0]}, {b[1]}, {b[2]}, {b[3]}, {b[4]}, {b[5]}),')
-    lines += ['    };', '', '    public static final int[][][] TIERS = {']
-    for t in TIERS:
-        lines.append('        {' + ', '.join('{%d, %d, %d}' % x for x in t) + '},')
-    lines += ['    };', '}', '']
+    lines += ['    };', '']
+    lines.append('    public static final String[] TREE_SIZES = {' + ', '.join(f'"{z[0]}"' for z in SIZES) + '};')
+    lines.append('    public static final int[] TREE_W = {' + ', '.join(str(z[1]) for z in SIZES) + '};')
+    lines.append('    public static final int[] TREE_H = {' + ', '.join(str(z[2]) for z in SIZES) + '};')
+    lines.append('    public static final String[] TREE_COLORS = {' + ', '.join(f'"{c[0]}"' for c in TREE_COLORS) + '};')
+    lines.append('    /** por tamaño: {y0, y1, radio} en pixeles (64*H/4 de alto). */')
+    lines.append('    public static final int[][][] TREE_TIERS = {')
+    for z in SIZES:
+        lines.append('        {' + ', '.join('{%d, %d, %d}' % t for t in PROFILES[z[0]][0]) + '},')
+    lines.append('    };')
+    lines.append('    /** por tamaño: {altura visible del tronco, radio}. */')
+    lines.append('    public static final int[][] TREE_TRUNK = {' + ', '.join('{%d, %d}' % PROFILES[z[0]][1] for z in SIZES) + '};')
+    lines += ['}', '']
     os.makedirs(os.path.dirname(JAVA), exist_ok=True)
     open(JAVA, 'w', encoding='utf-8').write('\n'.join(lines))
     # tags: adornos

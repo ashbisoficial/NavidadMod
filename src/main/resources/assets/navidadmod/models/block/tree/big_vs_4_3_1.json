@@ -1,0 +1,237 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout_mipped",
+ "textures": {
+  "leaves": "minecraft:block/spruce_leaves",
+  "snow": "minecraft:block/snow",
+  "log": "minecraft:block/spruce_log",
+  "log_top": "minecraft:block/spruce_log_top",
+  "particle": "minecraft:block/spruce_log"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    10,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    6
+   ],
+   "to": [
+    10,
+    11.3,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ]
+    },
+    "north": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      10,
+      1.3
+     ]
+    },
+    "east": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      10,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    7
+   ],
+   "to": [
+    9,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      5
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      5
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      9
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      9,
+      9
+     ],
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      9,
+      9
+     ]
+    },
+    "north": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      9,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#snow",
+     "uv": [
+      0,
+      0,
+      9,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    12
+   ],
+   "to": [
+    4,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      4,
+      1
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      4,
+      1
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#leaves",
+     "uv": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

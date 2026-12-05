@@ -6,7 +6,7 @@ public final class Content {
     private Content() {}
 
     public static final String[] GIFTS = {"red", "green", "blue", "gold", "purple", "pink"};
-    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot", "custom_1", "custom_2", "custom_3"};
+    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot", "custom_1", "custom_2", "custom_3"};
 
     public static final DecoSpec[] DECOS = {
         new DecoSpec("snowman", false, 0, false, 0.5, 0.0, 2.5, 15.5, 16.0, 13),
@@ -83,10 +83,16 @@ public final class Content {
         new DecoSpec("fox_plush", false, 0, false, 4.5, 0.0, 0.2, 11.5, 13.5, 16.0),
     };
 
-    public static final int[][][] TIERS = {
-        {{0, 6, 3}, {6, 9, 24}, {9, 16, 20}},
-        {{0, 1, 20}, {1, 4, 19}, {4, 13, 15}, {13, 16, 14}},
-        {{0, 10, 11}, {10, 13, 10}, {13, 16, 7}},
-        {{0, 6, 7}, {6, 9, 7}, {9, 16, 3}},
+    public static final String[] TREE_SIZES = {"small", "big", "giant"};
+    public static final int[] TREE_W = {3, 5, 7};
+    public static final int[] TREE_H = {4, 7, 10};
+    public static final String[] TREE_COLORS = {"green", "snow", "white", "pink", "light_blue", "black"};
+    /** por tamaño: {y0, y1, radio} en pixeles (64*H/4 de alto). */
+    public static final int[][][] TREE_TIERS = {
+        {{6, 9, 24}, {9, 17, 20}, {17, 20, 19}, {20, 29, 15}, {29, 32, 14}, {32, 42, 11}, {42, 45, 10}, {45, 54, 7}, {54, 57, 7}, {57, 64, 3}},
+        {{10, 16, 40}, {16, 30, 33}, {30, 35, 32}, {35, 51, 25}, {51, 56, 23}, {56, 74, 18}, {74, 79, 17}, {79, 94, 12}, {94, 100, 12}, {100, 112, 5}},
+        {{15, 22, 56}, {22, 42, 47}, {42, 50, 44}, {50, 72, 35}, {72, 80, 33}, {80, 105, 26}, {105, 112, 23}, {112, 135, 16}, {135, 142, 16}, {142, 160, 7}},
     };
+    /** por tamaño: {altura visible del tronco, radio}. */
+    public static final int[][] TREE_TRUNK = {{6, 3}, {10, 5}, {15, 7}};
 }

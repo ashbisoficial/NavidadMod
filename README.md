@@ -31,3 +31,7 @@ Los marcos y adornos `custom_1..3` usan estas texturas, reemplázalas con un res
 ## Compilar
 `./gradlew build` → `build/libs/navidadmod-<version>.jar`. GitHub Actions lo compila y lo publica en Releases.
 Los assets se regeneran con `python3 tools/gen_assets.py` (requiere Pillow).
+
+## Árboles
+3 tamaños (3x3x4, 5x5x7, 7x7x10) en 6 acabados: verde, nevado, blanco, rosa, celeste y negro.
+Las celdas vacías de las esquinas altas no se generan. Los adornos brillan y el árbol emite luz.
