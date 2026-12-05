@@ -148,6 +148,71 @@
      "type": "minecraft:item",
      "name": "navidadmod:wall_snowflake",
      "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_black",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_gray",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_white",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_siamese",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_santa",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:sheep_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:cow_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:pig_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:chicken_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wolf_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:panda_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:rabbit_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:fox_plush",
+     "weight": 2
     }
    ]
   }

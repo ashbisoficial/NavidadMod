@@ -188,6 +188,26 @@
      "type": "minecraft:item",
      "name": "navidadmod:bells_wall",
      "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:lights_warm",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:icicles_warm",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_santa",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_kitten",
+     "weight": 2
     }
    ]
   }

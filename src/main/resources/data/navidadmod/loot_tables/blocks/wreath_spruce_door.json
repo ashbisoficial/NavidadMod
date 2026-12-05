@@ -1,0 +1,51 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_spruce_door",
+       "properties": {
+        "half": "lower"
+       }
+      }
+     ],
+     "name": "minecraft:spruce_door"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_spruce_door",
+       "properties": {
+        "half": "lower"
+       }
+      }
+     ],
+     "name": "navidadmod:wreath"
+    }
+   ]
+  }
+ ]
+}

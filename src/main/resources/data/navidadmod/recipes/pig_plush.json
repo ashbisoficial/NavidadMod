@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:pink_wool"
+  },
+  {
+   "item": "minecraft:pink_wool"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:porkchop"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:pig_plush",
+  "count": 1
+ }
+}

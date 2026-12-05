@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:glass"
+  },
+  {
+   "item": "minecraft:snow_block"
+  },
+  {
+   "item": "minecraft:cod"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:globe_kitten",
+  "count": 1
+ }
+}

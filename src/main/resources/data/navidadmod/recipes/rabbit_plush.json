@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:brown_wool"
+  },
+  {
+   "item": "minecraft:brown_wool"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:rabbit_plush",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  "navidadmod:wreath_oak_door",
+  "navidadmod:wreath_spruce_door",
+  "navidadmod:wreath_birch_door",
+  "navidadmod:wreath_jungle_door",
+  "navidadmod:wreath_acacia_door",
+  "navidadmod:wreath_dark_oak_door",
+  "navidadmod:wreath_mangrove_door",
+  "navidadmod:wreath_cherry_door",
+  "navidadmod:wreath_bamboo_door",
+  "navidadmod:wreath_crimson_door",
+  "navidadmod:wreath_warped_door",
+  "navidadmod:wreath_iron_door"
+ ]
+}

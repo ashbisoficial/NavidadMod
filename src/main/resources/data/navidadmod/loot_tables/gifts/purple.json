@@ -108,6 +108,41 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_black",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_siamese",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:fox_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:panda_plush",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_santa",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_reindeer",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_tree",
+     "weight": 2
     }
    ]
   }

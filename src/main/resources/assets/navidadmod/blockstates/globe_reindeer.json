@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "navidadmod:block/globe_reindeer",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "navidadmod:block/globe_reindeer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "navidadmod:block/globe_reindeer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "navidadmod:block/globe_reindeer",
+   "y": 270
+  }
+ }
+}

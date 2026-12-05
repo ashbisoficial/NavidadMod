@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:orange_wool"
+  },
+  {
+   "item": "minecraft:orange_wool"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:sweet_berries"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:fox_plush",
+  "count": 1
+ }
+}

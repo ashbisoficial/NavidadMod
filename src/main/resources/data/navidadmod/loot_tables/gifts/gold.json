@@ -113,6 +113,36 @@
      "type": "minecraft:item",
      "name": "navidadmod:nutcracker",
      "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_elf",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_angel",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_gingerbread",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_santa",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:icicles_tint",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:glow_stake",
+     "weight": 2
     }
    ]
   }

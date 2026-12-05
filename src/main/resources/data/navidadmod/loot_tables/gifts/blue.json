@@ -163,6 +163,36 @@
      "type": "minecraft:item",
      "name": "navidadmod:angel",
      "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_penguin",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_polar_bear",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_snowman",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_wolf",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:lights_cool",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:glow_orb",
+     "weight": 2
     }
    ]
   }

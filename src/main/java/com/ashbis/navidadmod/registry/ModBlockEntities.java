@@ -2,6 +2,7 @@ package com.ashbis.navidadmod.registry;
 
 import com.ashbis.navidadmod.NavidadMod;
 import com.ashbis.navidadmod.block.GiftBlockEntity;
+import com.ashbis.navidadmod.block.TintBlockEntity;
 import com.ashbis.navidadmod.block.TreeBlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,6 +20,10 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<GiftBlockEntity>> GIFT = BLOCK_ENTITIES.register("gift",
             () -> BlockEntityType.Builder.of(GiftBlockEntity::new,
                     ModBlocks.GIFTS.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+    public static final RegistryObject<BlockEntityType<TintBlockEntity>> TINT = BLOCK_ENTITIES.register("tint",
+            () -> BlockEntityType.Builder.of(TintBlockEntity::new,
+                    ModBlocks.TINT_BLOCKS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
     private ModBlockEntities() {
     }

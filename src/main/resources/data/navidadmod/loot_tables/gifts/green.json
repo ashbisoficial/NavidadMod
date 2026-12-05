@@ -163,6 +163,36 @@
      "type": "minecraft:item",
      "name": "navidadmod:mistletoe",
      "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_sheep",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_pig",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_cow",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:globe_chicken",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:kitten_gray",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:sheep_plush",
+     "weight": 2
     }
    ]
   }

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:gray_wool"
+  },
+  {
+   "item": "minecraft:gray_wool"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:cod"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:kitten_gray",
+  "count": 1
+ }
+}
