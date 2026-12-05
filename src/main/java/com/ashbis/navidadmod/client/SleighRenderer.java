@@ -24,7 +24,7 @@ public class SleighRenderer extends EntityRenderer<SantaSleighEntity> {
     public SleighRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
         this.items = ctx.getItemRenderer();
-        this.shadowRadius = 1.0F;
+        this.shadowRadius = 1.4F;
     }
 
     @Override
@@ -41,11 +41,11 @@ public class SleighRenderer extends EntityRenderer<SantaSleighEntity> {
         float t = e.tickCount + partial;
         ps.translate(0, Mth.sin(t * 0.12F) * 0.05F, 0);
 
-        part(sleigh, 0, 0, 0, 1.0F, e, ps, buf, light);
+        part(sleigh, 0, 0, 0, 1.5F, e, ps, buf, light);
         for (int row = 0; row < 2; row++) {
             for (int side = -1; side <= 1; side += 2) {
                 double flap = Mth.sin(t * 0.3F + row * 1.3F + side) * 0.1;
-                part(reindeer, side * 0.62, 0.15 + flap, -1.9 - row * 1.6, 1.0F, e, ps, buf, light);
+                part(reindeer, side * 0.8, 0.2 + flap, -2.5 - row * 2.0, 1.25F, e, ps, buf, light);
             }
         }
         ps.popPose();

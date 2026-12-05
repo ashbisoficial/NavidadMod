@@ -63,7 +63,7 @@ public class SantaSleighEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().size() < 2;
+        return getPassengers().size() < 4;
     }
 
     @Override
@@ -160,10 +160,12 @@ public class SantaSleighEntity extends Entity {
             return;
         }
         int idx = getPassengers().indexOf(passenger);
-        double fwd = idx == 0 ? 0.2 : -0.45;
+        // 0 = conductor al frente; 1 y 2 = fila del medio; 3 = atras
+        double[][] seats = {{0.0, 0.55}, {-0.42, -0.15}, {0.42, -0.15}, {0.0, -0.8}};
+        double[] st = seats[Math.min(Math.max(idx, 0), 3)];
         float yaw = getYRot() * ((float) Math.PI / 180F);
-        double dx = -Mth.sin(yaw) * fwd;
-        double dz = Mth.cos(yaw) * fwd;
-        f.accept(passenger, getX() + dx, getY() + 0.37 + passenger.getMyRidingOffset(), getZ() + dz);
+        double dx = -Mth.sin(yaw) * st[1] - Mth.cos(yaw) * st[0];
+        double dz = Mth.cos(yaw) * st[1] - Mth.sin(yaw) * st[0];
+        f.accept(passenger, getX() + dx, getY() + 0.66 + passenger.getMyRidingOffset(), getZ() + dz);
     }
 }

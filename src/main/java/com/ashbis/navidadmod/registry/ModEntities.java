@@ -14,7 +14,7 @@ public final class ModEntities {
 
     public static final RegistryObject<EntityType<SantaSleighEntity>> SANTA_SLEIGH = ENTITIES.register("santa_sleigh",
             () -> EntityType.Builder.<SantaSleighEntity>of(SantaSleighEntity::new, MobCategory.MISC)
-                    .sized(1.6F, 1.0F).clientTrackingRange(10).updateInterval(1).fireImmune()
+                    .sized(2.4F, 1.2F).clientTrackingRange(10).updateInterval(1).fireImmune()
                     .build("santa_sleigh"));
 
     private ModEntities() {
