@@ -1,0 +1,22 @@
+package com.ashbis.navidadmod;
+
+import com.ashbis.navidadmod.registry.ModBlockEntities;
+import com.ashbis.navidadmod.registry.ModBlocks;
+import com.ashbis.navidadmod.registry.ModCreativeTabs;
+import com.ashbis.navidadmod.registry.ModItems;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+@Mod(NavidadMod.MODID)
+public class NavidadMod {
+    public static final String MODID = "navidadmod";
+
+    public NavidadMod() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModBlocks.BLOCKS.register(bus);
+        ModItems.ITEMS.register(bus);
+        ModBlockEntities.BLOCK_ENTITIES.register(bus);
+        ModCreativeTabs.TABS.register(bus);
+    }
+}

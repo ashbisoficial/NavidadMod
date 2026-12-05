@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L L",
+  "LLL",
+  " L "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lime_wool"
+  }
+ },
+ "result": {
+  "item": "navidadmod:monster_plush",
+  "count": 1
+ }
+}

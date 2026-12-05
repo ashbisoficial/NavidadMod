@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RR",
+  " R",
+  "WW"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:red_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  }
+ },
+ "result": {
+  "item": "navidadmod:stocking",
+  "count": 1
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "variants": {
+  "facing=north,opening=false": {
+   "model": "navidadmod:block/gift_pink",
+   "y": 0
+  },
+  "facing=north,opening=true": {
+   "model": "navidadmod:block/gift_pink_open",
+   "y": 0
+  },
+  "facing=east,opening=false": {
+   "model": "navidadmod:block/gift_pink",
+   "y": 90
+  },
+  "facing=east,opening=true": {
+   "model": "navidadmod:block/gift_pink_open",
+   "y": 90
+  },
+  "facing=south,opening=false": {
+   "model": "navidadmod:block/gift_pink",
+   "y": 180
+  },
+  "facing=south,opening=true": {
+   "model": "navidadmod:block/gift_pink_open",
+   "y": 180
+  },
+  "facing=west,opening=false": {
+   "model": "navidadmod:block/gift_pink",
+   "y": 270
+  },
+  "facing=west,opening=true": {
+   "model": "navidadmod:block/gift_pink_open",
+   "y": 270
+  }
+ }
+}

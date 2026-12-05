@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "WWW"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:green_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  }
+ },
+ "result": {
+  "item": "navidadmod:capsule",
+  "count": 1
+ }
+}

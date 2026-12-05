@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  "BCB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:black_wool"
+  },
+  "C": {
+   "item": "minecraft:coal"
+  }
+ },
+ "result": {
+  "item": "navidadmod:bat_figure",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S S",
+  "WWW",
+  "W W"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "item": "minecraft:brown_wool"
+  }
+ },
+ "result": {
+  "item": "navidadmod:reindeer",
+  "count": 1
+ }
+}

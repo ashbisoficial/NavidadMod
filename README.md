@@ -1,0 +1,33 @@
+# Navidad Mod (Forge 1.20.1)
+
+Mod de Navidad con árbol personalizable, regalos "blind box" y decoraciones.
+
+## Contenido
+- **Árbol de Navidad**: multibloque de 3x3 de base y 4 de alto (se coloca con un solo item).
+  Cada parte del árbol admite adornos: click derecho con un adorno lo cuelga justo donde apuntas.
+  Agachado + mano vacía quita el adorno más cercano. Romper el árbol suelta todo.
+- **Estrella de Navidad**: item aparte; click derecho en el árbol la pone en la punta.
+- **Adornos**: 8 bolas de colores, bastón de caramelo, campanita, copo, galleta, acebo, personajes originales
+  (gatito, cápsula, murciélago, monstruito, robotito) y 3 adornos personalizados.
+- **Regalos blind box** (6 colores): se abren con click derecho (la tapa salta, sale un premio sorpresa).
+  *No tienen receta*: los reparte el staff (creativo / `/give`).
+- **Decoraciones**: muñeco de nieve, Santa, reno, cascanueces, corona, guirnalda, calcetín, luces, globo de nieve,
+  vela, peluches/figuras y 3 marcos personalizados.
+
+## Staff: qué sale de los regalos
+1. **Por color (global)**: datapack que sobreescriba `data/navidadmod/loot_tables/gifts/<color>.json`
+   (`red, green, blue, gold, purple, pink`). Es una loot table normal de tipo `minecraft:chest`.
+2. **Regalo individual**: agachado + mano vacía + click derecho (permiso nivel 2) abre un cofre de 27 slots.
+   Lo que pongas ahí es el premio; al abrirse sale **un** objeto al azar de los puestos.
+   Si rompes el regalo con *pico/mano* conserva el contenido al recogerlo.
+3. `GiveAll:1b` en el NBT del block entity entrega todo el contenido en vez de uno.
+   Ej: `/data merge block ~ ~ ~ {GiveAll:1b}`
+
+## Personajes / arte propio
+Los marcos y adornos `custom_1..3` usan estas texturas, reemplázalas con un resource pack:
+- `assets/navidadmod/textures/block/custom_N.png`  (marco)
+- `assets/navidadmod/textures/item/ornament_custom_N.png`  (adorno)
+
+## Compilar
+`./gradlew build` → `build/libs/navidadmod-<version>.jar`. GitHub Actions lo compila y lo publica en Releases.
+Los assets se regeneran con `python3 tools/gen_assets.py` (requiere Pillow).

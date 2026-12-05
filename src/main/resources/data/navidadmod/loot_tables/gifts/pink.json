@@ -1,0 +1,130 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:cake",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:pumpkin_pie",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:cookie",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:honey_bottle",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_apple",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:cat_plush",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:monster_plush",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:robot_plush",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:bat_figure",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:capsule",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_cat",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_monster",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_robot",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_bat",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_capsule",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:ornament_ball_pink",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

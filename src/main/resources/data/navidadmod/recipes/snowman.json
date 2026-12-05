@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "K",
+  "B",
+  "B"
+ ],
+ "key": {
+  "K": {
+   "item": "minecraft:carrot"
+  },
+  "B": {
+   "item": "minecraft:snow_block"
+  }
+ },
+ "result": {
+  "item": "navidadmod:snowman",
+  "count": 1
+ }
+}

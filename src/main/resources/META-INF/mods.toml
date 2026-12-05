@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="navidadmod"
+version="${mod_version}"
+displayName="Navidad Mod"
+description='''
+Mod de Navidad: arbol 3x3x4 personalizable con adornos, estrella, regalos blind box
+(el staff define que sale) y muchas decoraciones.
+'''
+
+[[dependencies.navidadmod]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.navidadmod]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

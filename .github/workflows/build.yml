@@ -1,0 +1,35 @@
+name: Build y Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar
+        run: chmod +x gradlew && ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: navidadmod-jar
+          path: build/libs/*.jar
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^mod_version' gradle.properties | cut -d= -f2)
+          JAR="build/libs/navidadmod-${VERSION}.jar"
+          gh release delete "v${VERSION}" --yes --cleanup-tag || true
+          gh release create "v${VERSION}" "$JAR" --title "Navidad Mod v${VERSION}" \
+            --notes "Forge 1.20.1 (47.x). Descarga el .jar y ponlo en la carpeta mods."

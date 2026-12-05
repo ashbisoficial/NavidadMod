@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:gift_blue",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "Items",
+         "target": "BlockEntityTag.Items",
+         "op": "replace"
+        },
+        {
+         "source": "LootTable",
+         "target": "BlockEntityTag.LootTable",
+         "op": "replace"
+        },
+        {
+         "source": "LootTableSeed",
+         "target": "BlockEntityTag.LootTableSeed",
+         "op": "replace"
+        },
+        {
+         "source": "GiveAll",
+         "target": "BlockEntityTag.GiveAll",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
