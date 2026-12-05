@@ -79,36 +79,80 @@ class M:
 
 
 # ----------------------------------------------------------------- arbol
-TIERS = [[(0, 4, 3), (4, 10, 24), (10, 16, 21)], [(0, 8, 19), (8, 16, 16)],
-         [(0, 8, 14), (8, 16, 11)], [(0, 8, 9), (8, 16, 5)]]
+# Perfil global del arbol (y0, y1, radio en px) sobre 64 px de alto: faldas finas y anchas + cuerpos mas angostos
+GT = [(6, 9, 24), (9, 17, 20), (17, 20, 19), (20, 29, 15), (29, 32, 14), (32, 42, 11),
+      (42, 45, 10), (45, 54, 7), (54, 57, 7), (57, 64, 3)]
+TIERS = []
+for _l in range(4):
+    _t = [(0, 6, 3)] if _l == 0 else []  # tronco visible
+    for (a_, b_, r_) in GT:
+        lo, hi = max(a_, 16 * _l), min(b_, 16 * _l + 16)
+        if lo < hi:
+            _t.append((lo - 16 * _l, hi - 16 * _l, r_))
+    TIERS.append(_t)
+
+
+def _chunks(r):
+    n = -(-2 * r // 16)
+    return n, 2.0 * r / n
+
+
+def leaf_elements(x_off, y0, y1, r, k=1.0, yb=0.0):
+    """Hojas de abeto vanilla (tintadas) en cajas <=16 px para que el UV no se salga de la textura."""
+    els = []
+    n, w = _chunks(r) if k == 1.0 else (1, 2.0 * r)
+    for i in range(n):
+        for j in range(n):
+            x1 = 8 - r + i * w; x2 = x1 + w
+            z1 = 8 - r + j * w; z2 = z1 + w
+            h = (y1 - y0)
+            faces = {'up': [0, 0, round(w, 3), round(w, 3)], 'down': [0, 0, round(w, 3), round(w, 3)]}
+            if j == 0: faces['north'] = [0, 0, round(w, 3), h]
+            if j == n - 1: faces['south'] = [0, 0, round(w, 3), h]
+            if i == 0: faces['west'] = [0, 0, round(w, 3), h]
+            if i == n - 1: faces['east'] = [0, 0, round(w, 3), h]
+            els.append({'from': [x1, y0 * k + yb, z1], 'to': [x2, y1 * k + yb, z2],
+                        'faces': {f: {'texture': '#leaves', 'uv': uv, 'tintindex': 0} for f, uv in faces.items()}})
+    return els
+
+
+def log_box(x1, y0, z1, x2, y1, z2):
+    w, d, h = x2 - x1, z2 - z1, y1 - y0
+    f = lambda t, uv: {'texture': t, 'uv': uv}
+    return {'from': [x1, y0, z1], 'to': [x2, y1, z2], 'faces': {
+        'north': f('#log', [5, 0, 5 + w, h]), 'south': f('#log', [5, 0, 5 + w, h]),
+        'east': f('#log', [5, 0, 5 + d, h]), 'west': f('#log', [5, 0, 5 + d, h]),
+        'up': f('#log_top', [5, 5, 5 + w, 5 + d]), 'down': f('#log_top', [5, 5, 5 + w, 5 + d])}}
+
+
+TREE_TEX = {'leaves': 'minecraft:block/spruce_leaves', 'log': 'minecraft:block/spruce_log',
+            'log_top': 'minecraft:block/spruce_log_top', 'planks': 'minecraft:block/dark_oak_planks',
+            'particle': 'minecraft:block/spruce_log'}
 
 
 def tree_layer(l):
-    m = M()
+    els = [log_box(5, 0, 5, 11, 16, 11)]
+    if l == 0:
+        els.append({'from': [3.5, 0, 3.5], 'to': [12.5, 1.5, 12.5], 'faces': {
+            d: {'texture': '#planks', 'uv': [0, 0, 9, 1.5] if d not in ('up', 'down') else [0, 0, 9, 9]}
+            for d in ('north', 'south', 'east', 'west', 'up', 'down')}})
     for (y0, y1, r) in TIERS[l]:
-        if r == 3:
-            m.b(4, 0, 4, 12, 3, 12, 'red')
-            m.b(5, 3, 5, 11, 4, 11, 'red_d')
-            m.b(6.5, 3, 6.5, 9.5, 5, 9.5, 'wood')
+        if r == 3 and y0 == 0 and l == 0:
             continue
-        mid = y0 + (y1 - y0) * 0.4
-        m.b(8 - r, y0, 8 - r, 8 + r, mid, 8 + r, 'leaf_dark')
-        m.b(8 - r, mid, 8 - r, 8 + r, y1, 8 + r, 'leaf')
-    return m
+        els += leaf_elements(0, y0, y1, r)
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX, 'elements': els}
 
 
 def tree_item_model():
-    m = M()
-    for l in range(4):
-        for (y0, y1, r) in TIERS[l]:
-            yy0, yy1 = (l * 16 + y0) / 4, (l * 16 + y1) / 4
-            rr = r / 4
-            if r == 3:
-                m.b(5, 0, 5, 11, 1, 11, 'red')
-                continue
-            m.b(8 - rr, yy0, 8 - rr, 8 + rr, yy1, 8 + rr, 'leaf' if l % 2 else 'leaf_dark')
-    m.b(7, 15.5, 7, 9, 16, 9, 'gold')
-    return m
+    k = 0.25
+    els = [log_box(6.5, 0, 6.5, 9.5, 14, 9.5)]
+    # tronco a escala: reutiliza log_box con uv pequeño
+    for e in els:
+        for f in e['faces'].values():
+            f['uv'] = [6, 0, 9, 3] if f['texture'] == '#log_top' else [6, 0, 9, 14]
+    for (a_, b_, r_) in GT:
+        els += leaf_elements(0, a_, b_, r_ * k, k=k)
+    return {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout_mipped', 'textures': TREE_TEX, 'elements': els}
 
 
 def star_model():
@@ -677,13 +721,13 @@ def main():
     wj(os.path.join(bm, 'empty.json'), empty)
     variants = {}
     for l in range(4):
-        wj(os.path.join(bm, f'christmas_tree_{l}.json'), tree_layer(l).js(particle=None))
+        wj(os.path.join(bm, f'christmas_tree_{l}.json'), tree_layer(l))
         for dx in range(3):
             for dz in range(3):
                 key = f'dx={dx},dz={dz},layer={l}'
                 variants[key] = {'model': f'{MOD}:block/christmas_tree_{l}' if (dx == 1 and dz == 1) else f'{MOD}:block/empty'}
     wj(os.path.join(bs, 'christmas_tree.json'), {'variants': variants})
-    wj(os.path.join(im, 'christmas_tree.json'), tree_item_model().js())
+    wj(os.path.join(im, 'christmas_tree.json'), tree_item_model())
     # --- estrella
     wj(os.path.join(bm, 'christmas_star.json'), star_model().js())
     wj(os.path.join(bs, 'christmas_star.json'), {'variants': {'': {'model': f'{MOD}:block/christmas_star'}}})
