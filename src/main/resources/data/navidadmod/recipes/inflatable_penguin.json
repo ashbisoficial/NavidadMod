@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KKK",
+  "KWK",
+  "KOK"
+ ],
+ "key": {
+  "K": {
+   "item": "minecraft:black_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "O": {
+   "item": "minecraft:orange_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:inflatable_penguin",
+  "count": 1
+ }
+}

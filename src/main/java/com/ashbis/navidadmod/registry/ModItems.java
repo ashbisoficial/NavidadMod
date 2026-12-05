@@ -4,6 +4,8 @@ import com.ashbis.navidadmod.Content;
 import com.ashbis.navidadmod.NavidadMod;
 import com.ashbis.navidadmod.item.ChristmasTreeItem;
 import com.ashbis.navidadmod.item.OrnamentItem;
+import com.ashbis.navidadmod.item.SantaSleighItem;
+import com.ashbis.navidadmod.item.TallItem;
 import com.ashbis.navidadmod.item.WreathItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -19,6 +21,8 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.STAR.get(), new Item.Properties()));
 
     public static RegistryObject<Item> WREATH;
+    public static final RegistryObject<Item> SANTA_SLEIGH = ITEMS.register("santa_sleigh",
+            () -> new SantaSleighItem(new Item.Properties()));
 
     static {
         ModBlocks.TREES.forEach((name, block) -> {
@@ -37,6 +41,7 @@ public final class ModItems {
                 ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
             }
         });
+        ModBlocks.TALLS.forEach((name, block) -> ITEMS.register(name, () -> new TallItem(block.get(), new Item.Properties())));
         ModBlocks.GIFTS.forEach((tier, block) ->
                 ITEMS.register("gift_" + tier, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(16))));
     }

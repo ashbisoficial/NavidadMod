@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GNG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:green_wool"
+  },
+  "N": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "item": "navidadmod:inflatable_tree",
+  "count": 1
+ }
+}

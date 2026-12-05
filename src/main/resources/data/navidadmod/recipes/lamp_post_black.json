@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "I",
+  "I"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lantern"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "navidadmod:lamp_post_black",
+  "count": 1
+ }
+}

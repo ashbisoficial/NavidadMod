@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "I",
+  "R"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lantern"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:red_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:lamp_post_candy",
+  "count": 1
+ }
+}

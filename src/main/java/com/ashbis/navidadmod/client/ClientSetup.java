@@ -37,6 +37,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.TREE.get(), TreeRenderer::new);
+        event.registerEntityRenderer(com.ashbis.navidadmod.registry.ModEntities.SANTA_SLEIGH.get(), SleighRenderer::new);
     }
 
     /** Las hojas del arbol usan la textura del abeto vanilla, con su mismo tinte verde. */

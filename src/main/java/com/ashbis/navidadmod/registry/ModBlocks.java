@@ -3,6 +3,8 @@ package com.ashbis.navidadmod.registry;
 import com.ashbis.navidadmod.Content;
 import com.ashbis.navidadmod.DecoSpec;
 import com.ashbis.navidadmod.NavidadMod;
+import com.ashbis.navidadmod.TallSpec;
+import com.ashbis.navidadmod.block.TallBlock;
 import com.ashbis.navidadmod.block.ChristmasTreeBlock;
 import com.ashbis.navidadmod.block.DecoBlock;
 import com.ashbis.navidadmod.block.GiftBlock;
@@ -61,6 +63,7 @@ public final class ModBlocks {
 
     public static final Map<String, RegistryObject<Block>> GIFTS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Block>> DECOS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Block>> TALLS = new LinkedHashMap<>();
     public static final List<RegistryObject<Block>> TINT_BLOCKS = new ArrayList<>();
     /** puerta vanilla -> puerta con corona */
     public static final Map<Block, RegistryObject<Block>> WREATH_DOORS = new LinkedHashMap<>();
@@ -108,6 +111,12 @@ public final class ModBlocks {
             if (spec.tint()) {
                 TINT_BLOCKS.add(ro);
             }
+        }
+        for (TallSpec spec : Content.TALLS) {
+            TALLS.put(spec.name(), BLOCKS.register(spec.name(),
+                    () -> new TallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                            .strength(0.8F).sound(SoundType.WOOL).noOcclusion()
+                            .lightLevel(s -> s.getValue(TallBlock.PART) == spec.parts() - 1 ? spec.light() : 0), spec)));
         }
         for (DoorDef d : DOOR_DEFS) {
             WREATH_DOORS.put(d.vanilla(), BLOCKS.register("wreath_" + d.name() + "_door",

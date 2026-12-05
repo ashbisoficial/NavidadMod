@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SPS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:snow_block"
+  },
+  "P": {
+   "item": "minecraft:carved_pumpkin"
+  }
+ },
+ "result": {
+  "item": "navidadmod:inflatable_snowman",
+  "count": 1
+ }
+}

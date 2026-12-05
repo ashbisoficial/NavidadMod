@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "I",
+  "G"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lantern"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:lamp_post_green",
+  "count": 1
+ }
+}

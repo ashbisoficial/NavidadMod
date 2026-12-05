@@ -1118,6 +1118,187 @@ for _t, _l in EXTRA_PRIZES.items():
     LOOT[_t] += [(_n(a_), 2) for a_ in _l]
 
 # ----------------------------------------------------------------- ESCRIBIR TODO
+# ================================================================= DECORACION GRANDE (multibloque vertical)
+TALLS = []  # (name, es, en, model, recipe, light)
+
+
+def tall(name, es, en, model, recipe, light=0):
+    TALLS.append((name, es, en, model, recipe, light))
+
+
+def blob(m, cx, cy, cz, r, c, ry=None):
+    """Bola 'inflada': tres cajas cruzadas que simulan una esfera."""
+    ry = ry or r
+    k = .72
+    m.b(cx - r, cy - ry * k, cz - r * k, cx + r, cy + ry * k, cz + r * k, c)
+    m.b(cx - r * k, cy - ry, cz - r * k, cx + r * k, cy + ry, cz + r * k, c)
+    m.b(cx - r * k, cy - ry * k, cz - r, cx + r * k, cy + ry * k, cz + r, c)
+
+
+def mirror_x(m, boxes, c):
+    for (x1, y1, z1, x2, y2, z2) in boxes:
+        m.b(x1, y1, z1, x2, y2, z2, c)
+        m.b(16 - x2, y1, z1, 16 - x1, y2, z2, c)
+
+
+# --- Inflable: muñeco de nieve
+m = M()
+m.b(3, 0, 3, 13, 1, 13, 'gray')
+blob(m, 8, 9, 8, 8, 'snow'); blob(m, 8, 24, 8, 6.2, 'snow'); blob(m, 8, 35, 8, 4.8, 'snow')
+m.b(3.2, 30, 3.2, 12.8, 32.5, 12.8, 'red'); m.b(3.1, 31, 3.1, 12.9, 31.6, 12.9, 'white'); m.b(9, 24.5, 1.3, 11.5, 31, 2.3, 'red')
+m.b(4, 39.5, 4, 12, 40.5, 12, 'black'); m.b(5.2, 40.5, 5.2, 10.8, 45.5, 10.8, 'black'); m.b(5.1, 40.5, 5.1, 10.9, 42, 10.9, 'red')
+m.b(5.7, 36.5, 2.9, 7, 37.8, 3.3, 'black'); m.b(9, 36.5, 2.9, 10.3, 37.8, 3.3, 'black'); m.b(7.3, 34.5, 0.8, 8.7, 35.8, 3.3, 'carrot')
+m.b(5.7, 33, 3, 6.5, 33.8, 3.3, 'black'); m.b(9.5, 33, 3, 10.3, 33.8, 3.3, 'black'); m.b(6.5, 32.5, 3, 9.5, 33.3, 3.3, 'black')
+for y in (20.5, 23.5, 26.5):
+    m.b(7.2, y, 1.4, 8.8, y + 1.6, 2.0, 'black')
+m.b(-3, 23.5, 7, 2.5, 25.5, 9, 'wood_dark'); m.b(13.5, 23.5, 7, 19, 25.5, 9, 'wood_dark')
+tall('inflatable_snowman', 'Inflable Muñeco de Nieve', 'Inflatable Snowman', m,
+     shaped('navidadmod:inflatable_snowman', 1, ['SSS', 'SPS', 'SSS'], {'S': mc('snow_block'), 'P': mc('carved_pumpkin')}))
+# --- Inflable: Santa
+m = M()
+m.b(3, 0, 3, 13, 1, 13, 'gray')
+m.b(2.5, 1, 2, 7.5, 5, 8, 'black'); m.b(8.5, 1, 2, 13.5, 5, 8, 'black')
+blob(m, 8, 11, 8, 8, 'red')
+m.b(-0.3, 9.5, 1.9, 16.3, 12.5, 14.1, 'black'); m.b(1.9, 9.5, -0.3, 14.1, 12.5, 16.3, 'black')
+m.b(6, 9.2, -0.7, 10, 12.8, -0.3, 'gold'); m.b(7, 10, -0.8, 9, 12, -0.7, 'black')
+m.b(6.8, 3.5, -0.2, 9.2, 9.2, 0.4, 'white'); m.b(6.8, 12.8, -0.2, 9.2, 16.5, 0.4, 'white'); m.b(2, 2.6, 2, 14, 3.8, 14, 'white')
+blob(m, 8, 21, 8, 6.5, 'red', 6.5)
+blob(m, 0.8, 19.5, 8, 3.8, 'red', 4.5); blob(m, 15.2, 19.5, 8, 3.8, 'red', 4.5)
+blob(m, -0.5, 14.5, 8, 2.8, 'white'); blob(m, 16.5, 14.5, 8, 2.8, 'white')
+blob(m, 8, 32.5, 8, 4.8, 'skin')
+m.b(3.6, 27.6, 2.4, 12.4, 32, 4.6, 'white'); m.b(4.8, 31.8, 2.2, 11.2, 33.2, 3.6, 'white'); m.b(7.2, 31.2, 1.8, 8.8, 32.6, 3.2, 'pink')
+m.b(5.6, 34, 2.9, 6.8, 35.2, 3.4, 'black'); m.b(9.2, 34, 2.9, 10.4, 35.2, 3.4, 'black')
+m.b(5.2, 35.4, 2.8, 7.2, 36.2, 3.4, 'white'); m.b(8.8, 35.4, 2.8, 10.8, 36.2, 3.4, 'white')
+m.b(4, 36.8, 4, 12, 40.5, 12, 'red'); m.b(5.2, 40.5, 5.2, 10.8, 43, 10.8, 'red'); m.b(6.5, 43, 6.5, 9.5, 46, 9.5, 'white')
+m.b(3.3, 36, 3.3, 12.7, 37.6, 12.7, 'white')
+tall('inflatable_santa', 'Inflable Santa Claus', 'Inflatable Santa Claus', m,
+     shaped('navidadmod:inflatable_santa', 1, ['RRR', 'WRW', 'RBR'], {'R': mc('red_wool'), 'W': mc('white_wool'), 'B': mc('black_wool')}))
+# --- Inflable: pingüino
+m = M()
+m.b(3, 0, 3, 13, 1, 13, 'gray')
+blob(m, 8, 10, 8, 8, 'black', 9)
+m.b(3.4, 3.5, -0.4, 12.6, 16.5, 0.6, 'white')
+blob(m, 8, 26, 8, 5.8, 'black')
+m.b(4.6, 23.5, 1.7, 11.4, 28.5, 2.3, 'white'); m.b(5.8, 25.5, 1.5, 7, 27, 1.9, 'black'); m.b(9, 25.5, 1.5, 10.2, 27, 1.9, 'black')
+m.b(6.8, 23.8, -0.8, 9.2, 25.2, 1.8, 'orange')
+m.b(-3, 7, 5.5, 1.5, 17, 10.5, 'black'); m.b(14.5, 7, 5.5, 19, 17, 10.5, 'black')
+m.b(3, 0, -1.5, 7.2, 1.2, 4, 'orange'); m.b(8.8, 0, -1.5, 13, 1.2, 4, 'orange')
+m.b(3.5, 19.5, 3.5, 12.5, 21.5, 12.5, 'red'); m.b(3.4, 20.3, 3.4, 12.6, 20.8, 12.6, 'white')
+m.b(4.5, 31.5, 4.5, 11.5, 35.5, 11.5, 'red'); m.b(5.5, 35.5, 5.5, 10.5, 37.5, 10.5, 'red'); m.b(6.5, 37.5, 6.5, 9.5, 40, 9.5, 'white')
+m.b(4.2, 31, 4.2, 11.8, 32.5, 11.8, 'white')
+tall('inflatable_penguin', 'Inflable Pingüino', 'Inflatable Penguin', m,
+     shaped('navidadmod:inflatable_penguin', 1, ['KKK', 'KWK', 'KOK'], {'K': mc('black_wool'), 'W': mc('white_wool'), 'O': mc('orange_dye')}))
+# --- Inflable: reno
+m = M()
+m.b(3, 0, 3, 13, 1, 13, 'gray')
+m.b(4.3, 0.8, 3, 7.5, 2.5, 7, 'black'); m.b(8.5, 0.8, 3, 11.7, 2.5, 7, 'black')
+blob(m, 8, 10, 8, 8, 'brown')
+m.b(3.5, 4, -0.3, 12.5, 14, 0.7, 'tan')
+blob(m, 0.5, 12, 8, 3.2, 'brown', 4); blob(m, 15.5, 12, 8, 3.2, 'brown', 4)
+blob(m, 8, 25, 6, 5.5, 'brown')
+m.b(6, 22.5, -1.5, 10, 26.5, 1, 'tan'); m.b(7, 23.5, -2.5, 9, 25.5, -1.5, 'red')
+m.b(5.5, 26, 0.3, 6.8, 27.3, 0.8, 'black'); m.b(9.2, 26, 0.3, 10.5, 27.3, 0.8, 'black')
+m.b(2.2, 27.5, 4.5, 4.6, 30.5, 7.5, 'brown'); m.b(11.4, 27.5, 4.5, 13.8, 30.5, 7.5, 'brown')
+mirror_x(m, [(4.5, 30.5, 5, 6, 35, 6.5), (2.5, 33, 5, 5, 34.5, 6.5), (2, 35, 5, 3.5, 38.5, 6.5), (4, 35, 5, 5.5, 37.5, 6.5)], 'tan')
+m.b(3.2, 17.8, 3, 12.8, 20, 13, 'green'); m.b(3.1, 18.6, 2.9, 12.9, 19.2, 13.1, 'red')
+tall('inflatable_reindeer', 'Inflable Reno', 'Inflatable Reindeer', m,
+     shaped('navidadmod:inflatable_reindeer', 1, ['SBS', 'BRB', 'BBB'], {'S': mc('stick'), 'B': mc('brown_wool'), 'R': mc('red_dye')}))
+# --- Inflable: arbol
+m = M()
+m.b(6, 0, 6, 10, 1, 10, 'wood_dark')
+for (y1, y2, h) in ((1, 9, 8), (9, 16, 6.6), (16, 22.5, 5.2), (22.5, 28.5, 3.8), (28.5, 33, 2.4)):
+    m.b(8 - h, y1, 8 - h, 8 + h, y2, 8 + h, 'leaf'); m.b(8 - h - .4, y1, 8 - h - .4, 8 + h + .4, y1 + 1.6, 8 + h + .4, 'leaf_dark')
+m.b(6.5, 33, 6.5, 9.5, 36, 9.5, 'gold'); m.b(5.3, 34, 7.2, 10.7, 35, 8.8, 'gold'); m.b(7.2, 34, 5.3, 8.8, 35, 10.7, 'gold')
+for (x, y, c) in ((3, 4, 'red'), (8, 6, 'gold'), (12.5, 3.5, 'blue'), (5.5, 11, 'yellow'), (10.5, 12, 'red'), (8, 18, 'blue'),
+                  (6, 24.5, 'gold'), (10, 20, 'red'), (8, 30, 'yellow'), (3.5, 8, 'yellow'), (12, 8.2, 'gold')):
+    m.b(x - .8, y - .8, -.4 + (8 - (8 if y < 9 else 6.6 if y < 16 else 5.2 if y < 22.5 else 3.8 if y < 28.5 else 2.4)) - .2,
+        x + .8, y + .8, 0.6 + (8 - (8 if y < 9 else 6.6 if y < 16 else 5.2 if y < 22.5 else 3.8 if y < 28.5 else 2.4)), c)
+tall('inflatable_tree', 'Inflable Árbol de Navidad', 'Inflatable Christmas Tree', m,
+     shaped('navidadmod:inflatable_tree', 1, ['GGG', 'GNG', 'GGG'], {'G': mc('green_wool'), 'N': mc('gold_nugget')}))
+
+
+# --- Faroles de 3 bloques
+def lamp(pole, dark, pole2=None):
+    m = M()
+    m.b(4, 0, 4, 12, 2, 12, dark); m.b(5, 2, 5, 11, 4, 11, pole); m.b(6, 4, 6, 10, 8, 10, pole)
+    for i, y in enumerate(range(8, 36, 4)):
+        m.b(6.8, y, 6.8, 9.2, y + 4, 9.2, pole2 if (pole2 and i % 2) else pole)
+    m.b(6, 36, 6, 10, 37.5, 10, dark)
+    m.b(5, 37.5, 5, 11, 38.5, 11, pole); m.b(5.5, 38.5, 5.5, 10.5, 44.5, 10.5, 'flame'); m.b(6.3, 39.3, 6.3, 9.7, 43.7, 9.7, 'yellow')
+    for (x, z) in ((5, 5), (10, 5), (5, 10), (10, 10)):
+        m.b(x, 38.5, z, x + 1, 44.5, z + 1, dark)
+    m.b(4.5, 44.5, 4.5, 11.5, 46, 11.5, pole); m.b(5.8, 46, 5.8, 10.2, 47.5, 10.2, pole)
+    m.b(5.2, 22, 5.2, 10.8, 25, 10.8, 'leaf'); m.b(5.1, 22, 5.1, 10.9, 22.8, 10.9, 'leaf_dark'); m.b(7, 23, 4.6, 9, 24.5, 5.2, 'red')
+    m.b(9.2, 33.5, 7.2, 13.5, 34.7, 8.8, dark); m.b(12.2, 29.8, 7, 14.2, 33.5, 9, 'red'); m.b(12.6, 33.5, 7.6, 13.8, 34.3, 8.4, 'gold')
+    return m
+
+
+tall('lamp_post_black', 'Farol Navideño Negro', 'Black Christmas Lamp Post', lamp('black', 'dark_gray'),
+     shaped('navidadmod:lamp_post_black', 1, ['L', 'I', 'I'], {'L': mc('lantern'), 'I': mc('iron_ingot')}), 15)
+tall('lamp_post_green', 'Farol Navideño Verde', 'Green Christmas Lamp Post', lamp('leaf_dark', 'green'),
+     shaped('navidadmod:lamp_post_green', 1, ['L', 'I', 'G'], {'L': mc('lantern'), 'I': mc('iron_ingot'), 'G': mc('green_dye')}), 15)
+tall('lamp_post_candy', 'Farol Navideño de Caramelo', 'Candy Christmas Lamp Post', lamp('red', 'red_d', 'white'),
+     shaped('navidadmod:lamp_post_candy', 1, ['L', 'I', 'R'], {'L': mc('lantern'), 'I': mc('iron_ingot'), 'R': mc('red_dye')}), 15)
+
+
+# --- Bastones gigantes de 3 bloques
+def cane(c):
+    m = M()
+    cols = [c, 'white']
+    for i, y in enumerate(range(0, 36, 4)):
+        m.b(4, y, 6, 8, y + 4, 10, cols[i % 2])
+    m.b(4, 36, 6, 8, 40, 10, cols[1]); m.b(4, 40, 6, 10, 44, 10, cols[0]); m.b(10, 40, 6, 16, 44, 10, cols[1])
+    m.b(12, 36, 6, 16, 40, 10, cols[0]); m.b(12, 32, 6, 16, 36, 10, cols[1])
+    return m
+
+
+for (c, es, en, dye) in (('red', 'Rojo', 'Red', 'red_dye'), ('green', 'Verde', 'Green', 'green_dye'), ('blue', 'Azul', 'Blue', 'blue_dye')):
+    tall(f'candy_cane_giant_{c}', f'Bastón Gigante {es}', f'Giant {en} Candy Cane', cane(c),
+         shaped(f'navidadmod:candy_cane_giant_{c}', 1, ['SRS', 'RSR', 'SRS'], {'S': mc('sugar'), 'R': mc(dye)}))
+
+# --- Reno grande (arnes con tiro hacia atras para conectar al trineo), Santa y trineo grandes
+m = scaled(MODELS['reindeer'], 2.0)
+m.b(-0.2, 7.8, 10, 16.2, 19.2, 11.5, 'red'); m.b(-0.2, 7.8, 13.5, 16.2, 19.2, 14.5, 'gold')
+m.b(6.6, 6.2, 10.4, 9.4, 8, 12.2, 'gold'); m.b(7.3, 5.4, 10.9, 8.7, 6.2, 11.7, 'yellow')
+m.b(6.8, 10, 18, 9.2, 12, 28, 'gold'); m.b(6.2, 9.6, 27, 9.8, 12.4, 28.6, 'gold')
+m.b(3.2, 19, -2.5, 12.8, 21.5, 5.5, 'red'); m.b(7.3, 17.5, -2.8, 8.7, 19, -1.6, 'gold')
+tall('reindeer_big', 'Reno Grande', 'Big Reindeer', m,
+     shaped('navidadmod:reindeer_big', 1, ['S S', 'BBB', 'BBB'], {'S': mc('stick'), 'B': mc('brown_wool')}))
+tall('santa_big', 'Santa Claus Grande', 'Big Santa Claus', scaled(MODELS['santa'], 2.0),
+     shaped('navidadmod:santa_big', 1, ['WWW', 'RRR', 'RLR'], {'W': mc('white_wool'), 'R': mc('red_wool'), 'L': mc('leather')}))
+m = scaled(MODELS['sleigh'], 2.0)
+m.b(1, 9, 3, 9, 15, 11, 'green'); m.b(3.5, 9, 2.5, 5, 15.5, 11.5, 'gold'); m.b(6, 8, 14, 12, 12, 19.5, 'blue'); m.b(8.3, 8, 13.8, 9.7, 12.4, 19.7, 'white')
+m.b(2, 6, 18, 3.4, 9, 19.5, 'gold'); m.b(12.6, 6, 18, 14, 9, 19.5, 'gold')
+tall('sleigh_big', 'Trineo Grande', 'Big Sleigh', m,
+     shaped('navidadmod:sleigh_big', 1, ['RRR', 'PPP', 'S S'], {'R': mc('red_wool'), 'P': mc('spruce_planks'), 'S': mc('stick')}))
+
+
+def clip_part(model, p):
+    n = M()
+    lo, hi = 16 * p, 16 * p + 16
+    for e in model.e:
+        assert not e['rot']
+        a, b = max(e['a'][1], lo), min(e['b'][1], hi)
+        if b - a <= 0.001:
+            continue
+        d = dict(e)
+        d['a'] = (e['a'][0], a - lo, e['a'][2]); d['b'] = (e['b'][0], b - lo, e['b'][2])
+        n.e.append(d)
+    return n
+
+
+def tall_info(model):
+    ymax = max(e['b'][1] for e in model.e)
+    parts = int(-(-ymax // 16))
+    tops, halfs = [], []
+    for p in range(parts):
+        c = clip_part(model, p)
+        tops.append(round(min(16.0, max(e['b'][1] for e in c.e)), 2))
+        h = max(max(abs(e['a'][0] - 8), abs(e['b'][0] - 8), abs(e['a'][2] - 8), abs(e['b'][2] - 8)) for e in c.e)
+        halfs.append(round(max(2.5, min(8.0, h)), 2))
+    return ymax, parts, tops, halfs
+
+
 def main():
     lang_es, lang_en = {}, {}
     both = lambda k, es, en: (lang_es.__setitem__(k, es), lang_en.__setitem__(k, en))
@@ -1206,6 +1387,36 @@ def main():
     wj(os.path.join(bs, 'stocking.json'), {'variants': {
         f'facing={f},hang={h}': {'model': f'{MOD}:block/stocking' + ('_hang' if h == 'true' else ''), 'y': y}
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)) for h in ('false', 'true')}})
+    # --- decoracion grande multibloque
+    for (name, es, en, model, recipe, light) in TALLS:
+        ymax, parts, tops, halfs = tall_info(model)
+        for p in range(parts):
+            wj(os.path.join(bm, f'{name}_{p}.json'), clip_part(model, p).js())
+        v = {}
+        for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+            for p in range(3):
+                e = {'model': f'{MOD}:block/{name}_{p}' if p < parts else f'{MOD}:block/empty'}
+                if y:
+                    e['y'] = y
+                v[f'facing={f},part={p}'] = e
+        wj(os.path.join(bs, f'{name}.json'), {'variants': v})
+        icon = scaled(model, 30.0 / ymax) if ymax > 32 else model
+        iy = max(e['b'][1] for e in icon.e)
+        full = icon.js()
+        cy = iy / 2
+        disp = {}
+        g = min(0.45, 14.0 / iy)
+        for ctx_, sc, rot in (('gui', g, [30, 225, 0]), ('ground', g * .55, [0, 0, 0]), ('fixed', g * .7, [0, 180, 0]),
+                              ('thirdperson_righthand', g * .6, [0, 0, 0]), ('firstperson_righthand', g * .6, [0, 0, 0])):
+            disp[ctx_] = {'rotation': rot, 'translation': [0, round(-(cy - 8) * sc, 2), 0], 'scale': [round(sc, 3)] * 3}
+        full['display'] = disp
+        wj(os.path.join(im, f'{name}.json'), full)
+        both(f'block.{MOD}.{name}', es, en)
+        wj(os.path.join(DATA, 'recipes', f'{name}.json'), recipe)
+    wj(os.path.join(im, 'santa_sleigh.json'), {'parent': f'{MOD}:item/sleigh_big'})
+    both('item.navidadmod.santa_sleigh', 'Trineo Volador de Santa (Staff)', 'Santa Flying Sleigh (Staff)')
+    both('entity.navidadmod.santa_sleigh', 'Trineo Volador de Santa', 'Santa Flying Sleigh')
+    both('message.navidadmod.staff_only', 'Solo el staff puede usar el trineo volador.', 'Only staff can use the flying sleigh.')
     # loot de bloques simples
     simple = ['christmas_star'] + [d[0] for d in DECOS]
     for name in simple:
@@ -1313,11 +1524,17 @@ def main():
     lines.append('    };')
     lines.append('    /** por tamaño: {altura visible del tronco, radio}. */')
     lines.append('    public static final int[][] TREE_TRUNK = {' + ', '.join('{%d, %d}' % PROFILES[z[0]][1] for z in SIZES) + '};')
+    lines.append('    public static final TallSpec[] TALLS = {')
+    for (name, es, en, model, recipe, light) in TALLS:
+        ymax, parts, tops, halfs = tall_info(model)
+        lines.append(f'        new TallSpec("{name}", {parts}, {light}, new double[]{{{", ".join(map(str, tops))}}}, '
+                     f'new double[]{{{", ".join(map(str, halfs))}}}),')
+    lines.append('    };')
     lines += ['}', '']
     os.makedirs(os.path.dirname(JAVA), exist_ok=True)
     open(JAVA, 'w', encoding='utf-8').write('\n'.join(lines))
     # tags: adornos
-    print('OK', len(USED), 'colores,', len(DECOS), 'decoraciones')
+    print('OK', len(USED), 'colores,', len(DECOS), 'decoraciones,', len(TALLS), 'grandes')
 
 
 main()

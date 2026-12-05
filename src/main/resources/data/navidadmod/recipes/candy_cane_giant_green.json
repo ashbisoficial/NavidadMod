@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SRS",
+  "RSR",
+  "SRS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:sugar"
+  },
+  "R": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:candy_cane_giant_green",
+  "count": 1
+ }
+}

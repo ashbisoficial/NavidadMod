@@ -15,6 +15,7 @@ public class NavidadMod {
     public NavidadMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(bus);
+        com.ashbis.navidadmod.registry.ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITIES.register(bus);
         ModCreativeTabs.TABS.register(bus);

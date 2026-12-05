@@ -30,3 +30,8 @@ Los assets se regeneran con `python3 tools/gen_assets.py` (requiere Pillow).
 ## Árboles
 3 tamaños (3x3x4, 5x5x7, 7x7x10) en 6 acabados: verde, nevado, blanco, rosa, celeste y negro.
 Las celdas vacías de las esquinas altas no se generan. Los adornos brillan y el árbol emite luz.
+
+## Decoración grande y trineo volador
+- Inflables (muñeco de nieve, Santa, pingüino, reno, árbol), faroles de 3 bloques (negro, verde, caramelo; emiten luz) y bastones gigantes (rojo, verde, azul).
+- Reno grande + trineo grande + Santa grande: ponlos en fila (reno delante del trineo, misma dirección) y la cuerda del reno entra al trineo.
+- **Trineo Volador de Santa (Staff)**: item sin receta (`/give @s navidadmod:santa_sleigh`). Click derecho en el suelo lo invoca (permiso nivel 2). Click derecho sobre él para subir; W acelera hacia donde miras (mirar arriba/abajo sube/baja), S frena, shift para bajar. Golpearlo (staff) lo recoge.

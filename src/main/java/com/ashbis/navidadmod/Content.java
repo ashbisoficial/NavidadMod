@@ -92,4 +92,20 @@ public final class Content {
     };
     /** por tamaño: {altura visible del tronco, radio}. */
     public static final int[][] TREE_TRUNK = {{6, 3}, {10, 5}, {15, 7}};
+    public static final TallSpec[] TALLS = {
+        new TallSpec("inflatable_snowman", 3, 0, new double[]{16.0, 16.0, 13.5}, new double[]{8.0, 8.0, 7.2}),
+        new TallSpec("inflatable_santa", 3, 0, new double[]{16.0, 16.0, 14}, new double[]{8.0, 8.0, 6.2}),
+        new TallSpec("inflatable_penguin", 3, 0, new double[]{16.0, 16.0, 8}, new double[]{8.0, 8.0, 3.8}),
+        new TallSpec("inflatable_reindeer", 3, 0, new double[]{16.0, 16.0, 6.5}, new double[]{8.0, 8.0, 6}),
+        new TallSpec("inflatable_tree", 3, 0, new double[]{16.0, 16.0, 4}, new double[]{8.0, 5.8, 2.7}),
+        new TallSpec("lamp_post_black", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
+        new TallSpec("lamp_post_green", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
+        new TallSpec("lamp_post_candy", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
+        new TallSpec("candy_cane_giant_red", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
+        new TallSpec("candy_cane_giant_green", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
+        new TallSpec("candy_cane_giant_blue", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
+        new TallSpec("reindeer_big", 2, 0, new double[]{16.0, 16.0}, new double[]{8.0, 8.0}),
+        new TallSpec("santa_big", 2, 0, new double[]{16.0, 16.0}, new double[]{8.0, 8.0}),
+        new TallSpec("sleigh_big", 2, 0, new double[]{16.0, 1.2}, new double[]{8.0, 8.0}),
+    };
 }
