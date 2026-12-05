@@ -35,6 +35,11 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        HatModels.registerLayers(event);
+    }
+
+    @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.TREE.get(), TreeRenderer::new);
         event.registerEntityRenderer(com.ashbis.navidadmod.registry.ModEntities.SANTA_SLEIGH.get(), SleighRenderer::new);

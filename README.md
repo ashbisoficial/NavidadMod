@@ -35,3 +35,7 @@ Las celdas vacías de las esquinas altas no se generan. Los adornos brillan y el
 - Inflables (muñeco de nieve, Santa, pingüino, reno, árbol), faroles de 3 bloques (negro, verde, caramelo; emiten luz) y bastones gigantes (rojo, verde, azul).
 - Reno grande + trineo grande + Santa grande: ponlos en fila (reno delante del trineo, misma dirección) y la cuerda del reno entra al trineo.
 - **Trineo Volador de Santa (Staff)**: item sin receta (`/give @s navidadmod:santa_sleigh`). Click derecho en el suelo lo invoca (permiso nivel 2). Click derecho sobre él para subir; W acelera hacia donde miras (mirar arriba/abajo sube/baja), S frena, shift para bajar. Golpearlo (staff) lo recoge.
+
+## Comida y gorros
+- Pan de Pascua (+ rebanadas), Cola de Mono (bebida: regeneración y velocidad, devuelve la botella) y Galletas de Jengibre.
+- Gorro de Santa, Gorro de Elfo y Cuernos de Reno: se equipan en la cabeza (click derecho) y se ven en 3D.

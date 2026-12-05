@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SAS",
+  "WHW",
+  "WEW"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:sugar"
+  },
+  "A": {
+   "item": "minecraft:apple"
+  },
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "H": {
+   "item": "minecraft:honey_bottle"
+  },
+  "E": {
+   "item": "minecraft:egg"
+  }
+ },
+ "result": {
+  "item": "navidadmod:pan_de_pascua",
+  "count": 1
+ }
+}

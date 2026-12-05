@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "navidadmod:pan_de_pascua"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:pan_de_pascua_slice",
+  "count": 4
+ }
+}

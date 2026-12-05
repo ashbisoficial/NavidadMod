@@ -1299,6 +1299,62 @@ def tall_info(model):
     return ymax, parts, tops, halfs
 
 
+# ================================================================= COMIDA Y GORROS
+FOODS = {}
+_F = lambda r, g, b: (r, g, b, 255)
+FOODS['pan_de_pascua'] = (sprite([
+    '....wwwwwwww....', '..wwwrwwwwgwww..', '.bwwwwwwwwwwwwb.', 'bbwgwwwrwwwwgwbb', 'bbwwwwwwgwwwwwbb',
+    'bbbbbbbbbbbbbbbb', '.dbbbbbbbbbbbbd.', '..dddddddddddd..'],
+    {'b': _F(176, 108, 52), 'w': _F(250, 246, 240), 'r': C('red'), 'g': C('green'), 'd': _F(110, 64, 28)}),
+    'Pan de Pascua', 'Christmas Fruit Bread')
+FOODS['pan_de_pascua_slice'] = (sprite([
+    '..wwwwwwww..', '.bwwrwwgwwb.', 'bbkkkkkkkkbb', 'bkrkgkykkgkb', 'bkkkykrkkkkb', 'bkgkkkgkykkb', 'bbbbbbbbbbbb'],
+    {'b': _F(176, 108, 52), 'w': _F(250, 246, 240), 'k': _F(104, 58, 26), 'r': C('red'), 'g': C('green'), 'y': C('yellow')}),
+    'Rebanada de Pan de Pascua', 'Slice of Christmas Fruit Bread')
+FOODS['cola_de_mono'] = (sprite([
+    '.........cc.', '..wwwwwwwcc.', '.gwwwwwwwgc.', '.gbbbbbbbbg.', '.gbbbbbbbbg.', '.gbbbbbbbbg.', '.gbbbbbbbbg.',
+    '..gbbbbbbg..', '..gbbbbbbg..', '...gggggg...'],
+    {'g': _F(200, 225, 240), 'w': _F(250, 246, 240), 'b': _F(214, 178, 132), 'c': _F(120, 72, 36)}),
+    'Cola de Mono', 'Cola de Mono')
+FOODS['galleta_jengibre'] = (sprite([
+    '....bbbb....', '...bbbbbb...', '...bkbbkb...', '...bbwwbb...', '....bbbb....', 'bbbbbrrbbbbb',
+    'bwbbbwwbbbwb', 'bbbbbrrbbbbb', '.bbbbbbbbbb.', '..bbb..bbb..', '.wbb....bbw.'],
+    {'b': _F(176, 100, 44), 'k': C('black'), 'w': C('white'), 'r': C('red')}),
+    'Galleta de Jengibre', 'Gingerbread Cookie')
+FOOD_RECIPES = {
+    'pan_de_pascua': shaped('navidadmod:pan_de_pascua', 1, ['SAS', 'WHW', 'WEW'],
+                            {'S': mc('sugar'), 'A': mc('apple'), 'W': mc('wheat'), 'H': mc('honey_bottle'), 'E': mc('egg')}),
+    'pan_de_pascua_slice': shapeless('navidadmod:pan_de_pascua_slice', 4, [mc('NONE')]),
+    'cola_de_mono': shapeless('navidadmod:cola_de_mono', 4, [mc('glass_bottle')] * 4 + [mc('milk_bucket'), mc('sugar'),
+                                                                                         mc('sugar'), mc('cocoa_beans'), mc('wheat')]),
+    'galleta_jengibre': shapeless('navidadmod:galleta_jengibre', 8, [mc('wheat'), mc('wheat'), mc('sugar'), mc('honey_bottle'),
+                                                                      mc('cocoa_beans')]),
+}
+FOOD_RECIPES['pan_de_pascua_slice'] = shapeless('navidadmod:pan_de_pascua_slice', 4, ['navidadmod:pan_de_pascua'])
+FOOD_RECIPES['pan_de_pascua_slice']['ingredients'] = [{'item': 'navidadmod:pan_de_pascua'}]
+
+# Gorros (modelo 3D de inventario; el modelo puesto en la cabeza esta en HatModels.java)
+HATS = {}
+m = M()
+m.b(2, 1, 2, 14, 4, 14, 'white'); m.b(3, 4, 3, 13, 8, 13, 'red'); m.b(4, 8, 4, 12, 11, 12, 'red')
+m.b(5.5, 11, 5.5, 10.5, 13, 10.5, 'red'); m.b(6.2, 13, 7, 9.8, 14.5, 10.5, 'red'); m.b(6, 12, 10, 10, 16, 14, 'white')
+HATS['hat_santa'] = (m, 'Gorro de Santa', "Santa Hat", ['RRR', 'RRR', 'WWW'], {'R': mc('red_wool'), 'W': mc('white_wool')})
+m = M()
+m.b(1.5, 1, 1.5, 14.5, 2.5, 14.5, 'leaf_dark'); m.b(2.5, 2.5, 2.5, 13.5, 4, 13.5, 'red'); m.b(3, 4, 3, 13, 8, 13, 'green')
+m.b(4, 8, 4, 12, 11, 12, 'green'); m.b(5.2, 11, 5.2, 10.8, 13.5, 10.8, 'green'); m.b(6.3, 13.5, 6.3, 9.7, 15.5, 9.7, 'green')
+m.b(7, 15.5, 7, 9, 17, 9, 'gold')
+HATS['hat_elf'] = (m, 'Gorro de Elfo', 'Elf Hat', ['GGG', 'GRG', 'N N'],
+                   {'G': mc('green_wool'), 'R': mc('red_wool'), 'N': mc('gold_nugget')})
+m = M()
+m.b(2, 1, 4, 14, 3, 12, 'brown')
+for (x1, x2) in ((3, 5), (11, 13)):
+    m.b(x1, 3, 7, x2, 11, 9, 'tan'); m.b(x1 - 1, 7, 7, x1 + 2, 8.5, 9, 'tan') if x1 == 3 else m.b(x1, 7, 7, x1 + 3, 8.5, 9, 'tan')
+    m.b(x1, 10, 7, x2, 14, 9, 'tan'); m.b(x1 - .5, 5, 4.5, x2 + .5, 6.4, 7, 'tan'); m.b(x1 - .5, 4.6, 3.6, x2 + .5, 6.6, 4.5, 'red')
+HATS['hat_antlers'] = (m, 'Cuernos de Reno', 'Reindeer Antlers', ['S S', 'SBS', 'LLL'],
+                       {'S': mc('stick'), 'B': mc('brown_wool'), 'L': mc('leather')})
+HAT_PALETTE = ['red', 'white', 'green', 'brown', 'gold', 'red_d', 'leaf_dark', 'tan', 'skin', 'black', 'pink', 'gray']
+
+
 def main():
     lang_es, lang_en = {}, {}
     both = lambda k, es, en: (lang_es.__setitem__(k, es), lang_en.__setitem__(k, en))
@@ -1417,6 +1473,25 @@ def main():
     both('item.navidadmod.santa_sleigh', 'Trineo Volador de Santa (Staff)', 'Santa Flying Sleigh (Staff)')
     both('entity.navidadmod.santa_sleigh', 'Trineo Volador de Santa', 'Santa Flying Sleigh')
     both('message.navidadmod.staff_only', 'Solo el staff puede usar el trineo volador.', 'Only staff can use the flying sleigh.')
+    # --- comida
+    for n, (img, es, en) in FOODS.items():
+        img.save(os.path.join(tdir, 'item', f'{n}.png'))
+        wj(os.path.join(im, f'{n}.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/{n}'}})
+        both(f'item.{MOD}.{n}', es, en)
+        wj(os.path.join(DATA, 'recipes', f'{n}.json'), FOOD_RECIPES[n])
+    # --- gorros
+    for n, (mdl, es, en, pat, key) in HATS.items():
+        wj(os.path.join(im, f'{n}.json'), mdl.js())
+        both(f'item.{MOD}.{n}', es, en)
+        wj(os.path.join(DATA, 'recipes', f'{n}.json'), shaped(f'{MOD}:{n}', 1, pat, key))
+    os.makedirs(os.path.join(tdir, 'models/armor'), exist_ok=True)
+    hat_img = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
+    for i, c in enumerate(HAT_PALETTE):
+        u, v = (i // 8) * 64, (i % 8) * 16
+        for xx in range(64):
+            for yy in range(16):
+                hat_img.putpixel((u + xx, v + yy), rgb(c))
+    hat_img.save(os.path.join(tdir, 'models/armor/hats.png'))
     # loot de bloques simples
     simple = ['christmas_star'] + [d[0] for d in DECOS]
     for name in simple:
