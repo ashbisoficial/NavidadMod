@@ -58,9 +58,33 @@ class M:
         s.e.append(dict(a=(x1, y1, z1), b=(x2, y2, z2), c=None, tex=tex, faces=faces, rot=None))
         return s
 
+    def fix_zfight(s):
+        """Si dos cajas comparten un plano de cara (mismo lado) y se solapan, la posterior se
+        adelanta 0.02 para evitar el parpadeo (z-fighting)."""
+        els = [dict(e, a=list(e['a']), b=list(e['b'])) for e in s.e]
+        eps = 0.02
+        for j in range(len(els)):
+            ej = els[j]
+            if ej['rot']:
+                continue
+            for i in range(j):
+                ei = els[i]
+                if ei['rot']:
+                    continue
+                for ax in range(3):
+                    o = [k for k in range(3) if k != ax]
+                    ov = all(min(ei['b'][k], ej['b'][k]) - max(ei['a'][k], ej['a'][k]) > 0.01 for k in o)
+                    if not ov:
+                        continue
+                    if abs(ei['b'][ax] - ej['b'][ax]) < 0.011 and ei is not ej:
+                        ej['b'][ax] += eps
+                    if abs(ei['a'][ax] - ej['a'][ax]) < 0.011:
+                        ej['a'][ax] -= eps
+        return els
+
     def js(s, particle=None):
         tex, els = {}, []
-        for e in s.e:
+        for e in s.fix_zfight():
             if e['c'] is None:
                 k = 't_' + e['tex']
                 tex[k] = f'{MOD}:block/{e["tex"]}'
