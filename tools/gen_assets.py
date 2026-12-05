@@ -1267,7 +1267,7 @@ tall('reindeer_big', 'Reno Grande', 'Big Reindeer', m,
 tall('santa_big', 'Santa Claus Grande', 'Big Santa Claus', scaled(MODELS['santa'], 2.0),
      shaped('navidadmod:santa_big', 1, ['WWW', 'RRR', 'RLR'], {'W': mc('white_wool'), 'R': mc('red_wool'), 'L': mc('leather')}))
 m = scaled(MODELS['sleigh'], 2.0)
-m.b(1, 9, 3, 9, 15, 11, 'green'); m.b(3.5, 9, 2.5, 5, 15.5, 11.5, 'gold'); m.b(6, 8, 14, 12, 12, 19.5, 'blue'); m.b(8.3, 8, 13.8, 9.7, 12.4, 19.7, 'white')
+m.e = [e for e in m.e if not (e['c'] in ('green', 'blue', 'white') or (e['c'] == 'gold' and e['a'][1] >= 9.9))]  # sin regalos: ahi se sientan
 m.b(2, 6, 18, 3.4, 9, 19.5, 'gold'); m.b(12.6, 6, 18, 14, 9, 19.5, 'gold')
 tall('sleigh_big', 'Trineo Grande', 'Big Sleigh', m,
      shaped('navidadmod:sleigh_big', 1, ['RRR', 'PPP', 'S S'], {'R': mc('red_wool'), 'P': mc('spruce_planks'), 'S': mc('stick')}))

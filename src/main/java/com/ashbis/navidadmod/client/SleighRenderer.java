@@ -20,7 +20,6 @@ public class SleighRenderer extends EntityRenderer<SantaSleighEntity> {
     private final ItemRenderer items;
     private final ItemStack sleigh = new ItemStack(ModBlocks.TALLS.get("sleigh_big").get().asItem());
     private final ItemStack reindeer = new ItemStack(ModBlocks.TALLS.get("reindeer_big").get().asItem());
-    private final ItemStack santa = new ItemStack(ModBlocks.TALLS.get("santa_big").get().asItem());
 
     public SleighRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -43,9 +42,6 @@ public class SleighRenderer extends EntityRenderer<SantaSleighEntity> {
         ps.translate(0, Mth.sin(t * 0.12F) * 0.05F, 0);
 
         part(sleigh, 0, 0, 0, 1.0F, e, ps, buf, light);
-        if (e.getPassengers().size() < 2) {
-            part(santa, 0, 0.3, 0.45, 0.45F, e, ps, buf, light);
-        }
         for (int row = 0; row < 2; row++) {
             for (int side = -1; side <= 1; side += 2) {
                 double flap = Mth.sin(t * 0.3F + row * 1.3F + side) * 0.1;

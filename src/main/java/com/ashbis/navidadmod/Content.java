@@ -106,6 +106,6 @@ public final class Content {
         new TallSpec("candy_cane_giant_blue", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
         new TallSpec("reindeer_big", 2, 0, new double[]{16.0, 16.0}, new double[]{8.0, 8.0}),
         new TallSpec("santa_big", 2, 0, new double[]{16.0, 16.0}, new double[]{8.0, 8.0}),
-        new TallSpec("sleigh_big", 2, 0, new double[]{16.0, 1.2}, new double[]{8.0, 8.0}),
+        new TallSpec("sleigh_big", 2, 0, new double[]{16.0, 1.0}, new double[]{8.0, 8.0}),
     };
 }

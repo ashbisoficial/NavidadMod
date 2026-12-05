@@ -164,6 +164,6 @@ public class SantaSleighEntity extends Entity {
         float yaw = getYRot() * ((float) Math.PI / 180F);
         double dx = -Mth.sin(yaw) * fwd;
         double dz = Mth.cos(yaw) * fwd;
-        f.accept(passenger, getX() + dx, getY() + 0.95 + passenger.getMyRidingOffset(), getZ() + dz);
+        f.accept(passenger, getX() + dx, getY() + 0.37 + passenger.getMyRidingOffset(), getZ() + dz);
     }
 }
