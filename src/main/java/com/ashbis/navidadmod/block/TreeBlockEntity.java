@@ -81,6 +81,13 @@ public class TreeBlockEntity extends BlockEntity {
 
     private void sync() {
         setChanged();
+        if (level != null && !level.isClientSide) {
+            BlockState st = getBlockState();
+            boolean lit = !ornaments.isEmpty();
+            if (st.hasProperty(ChristmasTreeBlock.LIT) && st.getValue(ChristmasTreeBlock.LIT) != lit) {
+                level.setBlock(worldPosition, st.setValue(ChristmasTreeBlock.LIT, lit), Block.UPDATE_ALL);
+            }
+        }
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }

@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
@@ -38,6 +39,8 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
     public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, 9);
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 6);
     public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 6);
+    /** true cuando la celda tiene adornos colgados: entonces emite luz. */
+    public static final BooleanProperty LIT = BooleanProperty.create("lit");
 
     private static boolean suppressItemDrop = false;
 
@@ -80,7 +83,7 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
                 }
             }
         }
-        registerDefaultState(stateDefinition.any().setValue(LAYER, 0).setValue(DX, c).setValue(DZ, c));
+        registerDefaultState(stateDefinition.any().setValue(LAYER, 0).setValue(DX, c).setValue(DZ, c).setValue(LIT, false));
     }
 
     public int treeWidth() {
@@ -101,7 +104,7 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LAYER, DX, DZ);
+        builder.add(LAYER, DX, DZ, LIT);
     }
 
     public BlockPos originOf(BlockPos pos, BlockState s) {

@@ -46,7 +46,7 @@ public final class ModBlocks {
                 RegistryObject<Block> ro = BLOCKS.register(name,
                         () -> new ChristmasTreeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
                                 .strength(1.0F).sound(SoundType.GRASS).noOcclusion()
-                                .lightLevel(s -> (s.getValue(ChristmasTreeBlock.DX) == center
+                                .lightLevel(s -> s.getValue(ChristmasTreeBlock.LIT) ? 14 : (s.getValue(ChristmasTreeBlock.DX) == center
                                         && s.getValue(ChristmasTreeBlock.DZ) == center) ? 10 : 0)
                                 .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false), size));
                 TREES.put(name, ro);
