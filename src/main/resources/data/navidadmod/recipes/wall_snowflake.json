@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S S",
+  " Q ",
+  "S S"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:snowball"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  }
+ },
+ "result": {
+  "item": "navidadmod:wall_snowflake",
+  "count": 1
+ }
+}

@@ -148,6 +148,21 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:gingerbread_house",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:lantern",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:mistletoe",
+     "weight": 3
     }
    ]
   }

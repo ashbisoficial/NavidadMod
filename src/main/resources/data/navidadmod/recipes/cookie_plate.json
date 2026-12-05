@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "QQQ"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:cookie"
+  },
+  "Q": {
+   "item": "minecraft:quartz_slab"
+  }
+ },
+ "result": {
+  "item": "navidadmod:cookie_plate",
+  "count": 1
+ }
+}

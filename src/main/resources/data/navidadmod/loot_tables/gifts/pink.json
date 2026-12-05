@@ -123,6 +123,31 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:elf",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:toy_train",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:gift_stack",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:candy_cane_big",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wall_snowflake",
+     "weight": 3
     }
    ]
   }

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CSC",
+  "C C"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:cookie"
+  },
+  "S": {
+   "item": "minecraft:sugar"
+  }
+ },
+ "result": {
+  "item": "navidadmod:gingerbread_house",
+  "count": 1
+ }
+}

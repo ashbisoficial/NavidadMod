@@ -143,6 +143,26 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:sleigh",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:penguin",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:polar_bear",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:angel",
+     "weight": 2
     }
    ]
   }

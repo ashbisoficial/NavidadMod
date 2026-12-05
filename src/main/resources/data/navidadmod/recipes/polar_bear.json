@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "W W",
+  "WWW",
+  " K "
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "K": {
+   "item": "minecraft:coal"
+  }
+ },
+ "result": {
+  "item": "navidadmod:polar_bear",
+  "count": 1
+ }
+}

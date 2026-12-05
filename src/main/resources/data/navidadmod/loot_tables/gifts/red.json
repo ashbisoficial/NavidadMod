@@ -173,6 +173,21 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:cocoa_mug",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:cookie_plate",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:bells_wall",
+     "weight": 2
     }
    ]
   }
