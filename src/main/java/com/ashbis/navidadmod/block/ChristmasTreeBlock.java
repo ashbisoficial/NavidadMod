@@ -141,23 +141,29 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        // Agachado y con la mano vacia: quitar el adorno mas cercano
-        if (held.isEmpty() && player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
-            if (level.getBlockEntity(pos) instanceof TreeBlockEntity tree) {
+        // Mano vacia: click derecho sobre un adorno lo quita (agachado: con mas tolerancia)
+        if (held.isEmpty() && hand == InteractionHand.MAIN_HAND
+                && level.getBlockEntity(pos) instanceof TreeBlockEntity tree) {
+            Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
+            double reach = player.isShiftKeyDown() ? 0.6 : 0.25;
+            if (tree.hasNear(local, reach)) {
                 if (!level.isClientSide) {
-                    Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
-                    ItemStack got = tree.removeNearest(local);
-                    if (!got.isEmpty()) {
-                        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
-                        if (!player.addItem(got)) {
-                            player.drop(got, false);
-                        }
-                    }
+                    giveBack(level, pos, player, tree.removeNearest(local, reach));
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
         }
         return InteractionResult.PASS;
+    }
+
+    public static void giveBack(Level level, BlockPos pos, Player player, ItemStack got) {
+        if (got.isEmpty()) {
+            return;
+        }
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
+        if (!player.addItem(got)) {
+            player.drop(got, false);
+        }
     }
 
     @Override

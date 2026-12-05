@@ -44,9 +44,19 @@ public class TreeBlockEntity extends BlockEntity {
         return true;
     }
 
-    public ItemStack removeNearest(Vec3 local) {
+    public boolean hasNear(Vec3 local, double maxDist) {
+        for (Ornament o : ornaments) {
+            if (local.distanceToSqr(o.x(), o.y(), o.z()) <= maxDist * maxDist) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Quita el adorno mas cercano a 'local' si esta a menos de maxDist bloques. */
+    public ItemStack removeNearest(Vec3 local, double maxDist) {
         Ornament best = null;
-        double bd = Double.MAX_VALUE;
+        double bd = maxDist * maxDist;
         for (Ornament o : ornaments) {
             double d = local.distanceToSqr(o.x(), o.y(), o.z());
             if (d < bd) {
