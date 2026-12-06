@@ -141,8 +141,8 @@ def profile(W, H):
 
 PROFILES = {sz[0]: profile(sz[1], sz[2]) for sz in SIZES}
 TREE_TEX = {
-    'v': {'leaves': 'minecraft:block/spruce_leaves'},
-    'vs': {'leaves': 'minecraft:block/spruce_leaves', 'snow': 'minecraft:block/snow'},
+    'v': {'leaves': 'navidadmod:block/tree_leaves_g'},
+    'vs': {'leaves': 'navidadmod:block/tree_leaves_g', 'snow': 'minecraft:block/snow'},
     'w': {'leaves': 'navidadmod:block/tree_leaves_w'},
 }
 for _k in TREE_TEX.values():

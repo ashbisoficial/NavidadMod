@@ -34,6 +34,29 @@ public final class ClientSetup {
         };
     }
 
+    /** Pasto, hojas y plantas vanilla usan texturas nevadas: sin tinte de bioma para que se vean blancas. */
+    @SubscribeEvent
+    public static void snowBlockTints(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) -> 0xFFFFFF,
+                net.minecraft.world.level.block.Blocks.GRASS_BLOCK, net.minecraft.world.level.block.Blocks.GRASS,
+                net.minecraft.world.level.block.Blocks.TALL_GRASS, net.minecraft.world.level.block.Blocks.FERN,
+                net.minecraft.world.level.block.Blocks.LARGE_FERN, net.minecraft.world.level.block.Blocks.VINE,
+                net.minecraft.world.level.block.Blocks.OAK_LEAVES, net.minecraft.world.level.block.Blocks.JUNGLE_LEAVES,
+                net.minecraft.world.level.block.Blocks.ACACIA_LEAVES, net.minecraft.world.level.block.Blocks.DARK_OAK_LEAVES,
+                net.minecraft.world.level.block.Blocks.MANGROVE_LEAVES);
+    }
+
+    @SubscribeEvent
+    public static void snowItemTints(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, index) -> 0xFFFFFF,
+                net.minecraft.world.item.Items.GRASS_BLOCK, net.minecraft.world.item.Items.GRASS,
+                net.minecraft.world.item.Items.TALL_GRASS, net.minecraft.world.item.Items.FERN,
+                net.minecraft.world.item.Items.LARGE_FERN, net.minecraft.world.item.Items.VINE,
+                net.minecraft.world.item.Items.OAK_LEAVES, net.minecraft.world.item.Items.JUNGLE_LEAVES,
+                net.minecraft.world.item.Items.ACACIA_LEAVES, net.minecraft.world.item.Items.DARK_OAK_LEAVES,
+                net.minecraft.world.item.Items.MANGROVE_LEAVES);
+    }
+
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         HatModels.registerLayers(event);

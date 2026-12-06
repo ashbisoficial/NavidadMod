@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout_mipped",
  "textures": {
-  "leaves": "minecraft:block/spruce_leaves",
+  "leaves": "navidadmod:block/tree_leaves_g",
   "log": "minecraft:block/spruce_log",
   "log_top": "minecraft:block/spruce_log_top",
   "particle": "minecraft:block/spruce_log"
