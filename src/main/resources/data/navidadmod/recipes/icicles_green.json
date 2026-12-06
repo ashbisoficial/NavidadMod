@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:glowstone_dust"
+  },
+  {
+   "item": "minecraft:glass_pane"
+  },
+  {
+   "item": "minecraft:green_dye"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:icicles_green",
+  "count": 2
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:spruce_leaves"
+  },
+  {
+   "item": "minecraft:spruce_leaves"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:red_dye"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:garland_block_classic",
+  "count": 2
+ }
+}

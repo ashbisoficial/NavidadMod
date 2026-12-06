@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "navidadmod:block/garland_block_multi",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "navidadmod:block/garland_block_multi",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "navidadmod:block/garland_block_multi",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "navidadmod:block/garland_block_multi",
+   "y": 270
+  }
+ }
+}

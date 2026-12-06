@@ -410,6 +410,40 @@ LIGHT_ORN = [('lights_warm', 'Luces para Árbol Cálidas', 'Warm Tree Lights', [
              ('lights_multi', 'Luces para Árbol de Colores', 'Multicolor Tree Lights', ['red', 'lime', 'light_blue', 'yellow', 'pink'],
               ['string', 'glowstone_dust', 'red_dye', 'green_dye', 'blue_dye'])]
 
+_LC = [('red', 'Rojas', 'Red', 'red', 'red_dye'), ('green', 'Verdes', 'Green', 'lime', 'green_dye'),
+       ('blue', 'Azules', 'Blue', 'blue', 'blue_dye'), ('purple', 'Moradas', 'Purple', 'purple', 'purple_dye'),
+       ('pink', 'Rosas', 'Pink', 'pink', 'pink_dye'), ('white', 'Blancas', 'White', 'white', 'white_dye')]
+for (k, es, en, col, dye) in _LC:
+    LIGHT_ORN.append((f'lights_{k}', f'Luces para Árbol {es}', f'{en} Tree Lights', [col] * 5,
+                      ['string', 'glowstone_dust', dye]))
+
+
+def garland_ornament(kind):
+    m = M()
+    pts = [(1, 12), (4, 9.5), (8, 8.2), (12, 9.5), (15, 12)]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        m.b(min(x1, x2), min(y1, y2) - 1, 7.2, max(x1, x2) + .6, max(y1, y2) + 1, 8.8, 'leaf_dark' if kind != 'tinsel' else 'silver')
+        m.b(min(x1, x2) + .3, min(y1, y2) - .6, 6.9, max(x1, x2) + .3, max(y1, y2) + .6, 7.2, 'leaf' if kind != 'tinsel' else 'white')
+    if kind == 'berries':
+        for (x, y) in ((3, 10.2), (6, 8.7), (10, 8.7), (13, 10.7)):
+            m.b(x - .6, y - .6, 6.2, x + .6, y + .6, 7, 'red')
+    elif kind == 'gold':
+        for (x, y) in ((3, 10.2), (6, 8.7), (10, 8.7), (13, 10.7)):
+            m.b(x - .7, y - .7, 6.2, x + .7, y + .7, 7, 'gold')
+    elif kind == 'snow':
+        for (x1, y1, x2, y2) in ((2, 11.3, 4.5, 12), (5, 9.6, 8, 10.2), (8.5, 9.4, 11.5, 10), (12, 10.8, 14.5, 11.5)):
+            m.b(x1, y1, 6.8, x2, y2, 9.2, 'white')
+    elif kind == 'tinsel':
+        for (x, y) in ((3, 10.2), (8, 8), (12.5, 10.2)):
+            m.b(x - .6, y - .6, 6.2, x + .6, y + .6, 7, 'red')
+    return m
+
+
+GARL_ORN = [('garland_berries', 'Guirnalda con Bayas', 'Berry Garland', 'berries', ['string', 'spruce_leaves', 'sweet_berries']),
+            ('garland_gold', 'Guirnalda Dorada', 'Golden Garland', 'gold', ['string', 'spruce_leaves', 'gold_nugget']),
+            ('garland_snow', 'Guirnalda Nevada', 'Snowy Garland', 'snow', ['string', 'spruce_leaves', 'snowball']),
+            ('garland_tinsel', 'Guirnalda Plateada', 'Tinsel Garland', 'tinsel', ['string', 'paper', 'iron_nugget'])]
+
 ORN_TRAD = [('candy_cane', 'Bastón de Caramelo', 'Candy Cane'), ('bell', 'Campanita', 'Little Bell'),
             ('snowflake', 'Copo de Nieve', 'Snowflake'), ('gingerbread', 'Galleta de Jengibre', 'Gingerbread Man'),
             ('holly', 'Acebo', 'Holly')]
@@ -837,6 +871,40 @@ lreg('icicles_warm', 'Luces Cascada Cálidas', 'Warm Icicle Lights', icicles(war
 lreg('icicles_cool', 'Luces Cascada Frías', 'Cool Icicle Lights', icicles(cool), 9, True, shapeless('navidadmod:icicles_cool', 2, [I, G, Sg, mc('light_blue_dye')]))
 lreg('icicles_tint', 'Luces Cascada Tintables', 'Dyeable Icicle Lights', icicles(tintc), 9, True,
      shapeless('navidadmod:icicles_tint', 2, [I, G, Sg, mc('white_dye')]), True)
+for (k, es, en, col, dye) in _LC:
+    cc = [col] * 5
+    lreg(f'lights_{k}', f'Luces {es}', f'{en} Lights', lights_wall(cc), 10, True,
+         shapeless(f'navidadmod:lights_{k}', 2, [I, G, mc(dye)]))
+    lreg(f'icicles_{k}', f'Luces Cascada {es}', f'{en} Icicle Lights', icicles(cc), 10, True,
+         shapeless(f'navidadmod:icicles_{k}', 2, [I, G, Sg, mc(dye)]))
+
+
+def garland_block(kind):
+    m = M()
+    m.b(1, 1, 1, 15, 15, 15, 'leaf_dark')
+    for (x, y, z) in ((0, 2, 3), (3, 0, 9), (12, 3, 0), (9, 12, 12), (0, 9, 11), (13, 9, 2), (5, 13, 0), (2, 12, 14), (12, 0, 13), (7, 5, 14), (14, 13, 8), (6, 0, 2)):
+        m.b(x, y, z, min(x + 4, 16), min(y + 3, 16), min(z + 3, 16), 'leaf')
+    cs = {'classic': ('red', 'gold'), 'snow': ('white', 'light_blue'), 'gold': ('gold', 'yellow'),
+          'multi': ('red', 'light_blue')}[kind]
+    # cinta alrededor
+    m.b(0, 7, 0, 16, 9, 16, cs[0]) if kind != 'multi' else None
+    for (x, y, z, c) in ((2, 11, 15.5, cs[1]), (8, 3, 15.5, cs[0]), (13, 12, 15.5, cs[1]), (15.5, 5, 4, cs[1]),
+                         (15.5, 13, 10, cs[0]), (4, 14, 15.5, cs[0]), (11, 6, 15.5, 'lime' if kind == 'multi' else cs[1])):
+        if x > 15:
+            m.b(15.2, y - .8, z - .8, 16, y + .8, z + .8, c)
+        else:
+            m.b(x - .8, y - .8, 15.2, x + .8, y + .8, 16, c)
+    return m
+
+
+GB = [('classic', 'Bloque de Guirnalda', 'Garland Block', ['spruce_leaves', 'spruce_leaves', 'string', 'red_dye']),
+      ('snow', 'Bloque de Guirnalda Nevado', 'Snowy Garland Block', ['spruce_leaves', 'string', 'snowball', 'snowball']),
+      ('gold', 'Bloque de Guirnalda Dorado', 'Golden Garland Block', ['spruce_leaves', 'string', 'gold_nugget', 'gold_nugget']),
+      ('multi', 'Bloque de Guirnalda con Luces', 'Lit Garland Block', ['spruce_leaves', 'string', 'glowstone_dust', 'sweet_berries'])]
+for (k, es, en, ings) in GB:
+    lreg(f'garland_block_{k}', es, en, garland_block(k), 8 if k == 'multi' else 0, False,
+         shapeless(f'navidadmod:garland_block_{k}', 2, [mc(i) for i in ings]))
+
 lreg('glow_orb', 'Esfera Luminosa Tintable', 'Dyeable Glow Orb', orb(), 15, False,
      shapeless('navidadmod:glow_orb', 1, [mc('glass'), G, mc('white_dye')]), True)
 lreg('glow_stake', 'Estaca Luminosa Tintable', 'Dyeable Glow Stake', stake(), 12, False,
@@ -1514,6 +1582,10 @@ def main():
         wj(os.path.join(im, f'ornament_{n}.json'), light_ornament(cols).js())
         both(f'item.{MOD}.ornament_{n}', es, en)
         wj(os.path.join(DATA, 'recipes', f'ornament_{n}.json'), shapeless(f'{MOD}:ornament_{n}', 2, [mc(i) for i in ings]))
+    for (n, es, en, kind, ings) in GARL_ORN:
+        wj(os.path.join(im, f'ornament_{n}.json'), garland_ornament(kind).js())
+        both(f'item.{MOD}.ornament_{n}', es, en)
+        wj(os.path.join(DATA, 'recipes', f'ornament_{n}.json'), shapeless(f'{MOD}:ornament_{n}', 2, [mc(i) for i in ings]))
     for (n, es, en) in ORN_TRAD + ORN_CARTOON:
         SPRITES[n].save(os.path.join(tdir, 'item', f'ornament_{n}.png'))
         wj(os.path.join(im, f'ornament_{n}.json'), {'parent': 'minecraft:item/generated',
@@ -1581,7 +1653,7 @@ def main():
              'public final class Content {', '    private Content() {}', '',
              '    public static final String[] GIFTS = {' + ', '.join(f'"{g[0]}"' for g in GIFTS) + '};',
              '    public static final String[] ORNAMENTS = {' +
-             ', '.join([f'"ball_{b[0]}"' for b in BALLS] + [f'"{o[0]}"' for o in LIGHT_ORN] + [f'"{o[0]}"' for o in ORN_TRAD + ORN_CARTOON]) + '};', '',
+             ', '.join([f'"ball_{b[0]}"' for b in BALLS] + [f'"{o[0]}"' for o in LIGHT_ORN] + [f'"{o[0]}"' for o in GARL_ORN] + [f'"{o[0]}"' for o in ORN_TRAD + ORN_CARTOON]) + '};', '',
              '    public static final DecoSpec[] DECOS = {']
     for (name, wall, light, es, en, model, recipe) in DECOS:
         b = model.bounds()

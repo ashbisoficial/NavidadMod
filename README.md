@@ -8,11 +8,11 @@ Mod de Navidad con árbol personalizable, regalos "blind box" y decoraciones.
   Agachado + mano vacía quita el adorno más cercano. Romper el árbol suelta todo.
 - **Estrella de Navidad**: item aparte; click derecho en el árbol la pone en la punta.
 - **Adornos**: 8 bolas de colores, bastón de caramelo, campanita, copo, galleta, acebo, personajes originales
-  (gatito, cápsula, murciélago, monstruito, robotito) y 3 adornos personalizados.
+  (gatito, cápsula, murciélago, monstruito, robotito) y .
 - **Regalos blind box** (6 colores): se abren con click derecho (la tapa salta, sale un premio sorpresa).
   *No tienen receta*: los reparte el staff (creativo / `/give`).
 - **Decoraciones**: muñeco de nieve, Santa, reno, cascanueces, corona, guirnalda, calcetín, luces, globo de nieve,
-  vela, peluches/figuras y 3 marcos personalizados.
+  vela, peluches/figuras y .
 
 ## Staff: qué sale de los regalos
 1. **Por color (global)**: datapack que sobreescriba `data/navidadmod/loot_tables/gifts/<color>.json`

@@ -6,7 +6,7 @@ public final class Content {
     private Content() {}
 
     public static final String[] GIFTS = {"red", "green", "blue", "gold", "purple", "pink"};
-    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot"};
+    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "lights_red", "lights_green", "lights_blue", "lights_purple", "lights_pink", "lights_white", "garland_berries", "garland_gold", "garland_snow", "garland_tinsel", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot"};
 
     public static final DecoSpec[] DECOS = {
         new DecoSpec("snowman", false, 0, false, 0.5, 0.0, 2.5, 15.5, 16.0, 13),
@@ -45,6 +45,22 @@ public final class Content {
         new DecoSpec("icicles_warm", true, 11, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
         new DecoSpec("icicles_cool", true, 9, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
         new DecoSpec("icicles_tint", true, 9, true, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_red", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_red", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_green", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_green", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_blue", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_blue", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_purple", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_purple", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_pink", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_pink", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_white", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_white", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("garland_block_classic", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
+        new DecoSpec("garland_block_snow", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
+        new DecoSpec("garland_block_gold", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
+        new DecoSpec("garland_block_multi", false, 8, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
         new DecoSpec("glow_orb", false, 15, true, 4, 0.0, 4, 12, 11, 12),
         new DecoSpec("glow_stake", false, 12, true, 5, 0.0, 6, 11, 14.8, 10),
         new DecoSpec("globe_santa", false, 4, false, 2.8, 0.0, 2.8, 13.2, 13.6, 13.2),
