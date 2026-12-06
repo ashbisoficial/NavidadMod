@@ -19,5 +19,7 @@ public class NavidadMod {
         ModItems.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITIES.register(bus);
         ModCreativeTabs.TABS.register(bus);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }
 }
