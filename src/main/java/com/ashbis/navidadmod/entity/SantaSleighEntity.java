@@ -63,7 +63,24 @@ public class SantaSleighEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().size() < 4;
+        if (getPassengers().size() >= 4) {
+            return false;
+        }
+        if (passenger instanceof Player p && p.hasPermissions(2)) {
+            return true;
+        }
+        // los demas jugadores solo suben si ya hay un staff al volante
+        return getDriver() != null;
+    }
+
+    /** Conductor: el primer pasajero que sea staff (nivel 2). */
+    private Player getDriver() {
+        for (Entity e : getPassengers()) {
+            if (e instanceof Player p && p.hasPermissions(2)) {
+                return p;
+            }
+        }
+        return null;
     }
 
     @Override
@@ -71,14 +88,14 @@ public class SantaSleighEntity extends Entity {
         if (player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
         }
-        if (!player.hasPermissions(2)) {
-            if (!level().isClientSide) {
-                player.displayClientMessage(Component.translatable("message.navidadmod.staff_only"), true);
-            }
-            return InteractionResult.sidedSuccess(level().isClientSide);
-        }
         if (!level().isClientSide) {
-            return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
+            if (player.startRiding(this)) {
+                return InteractionResult.CONSUME;
+            }
+            if (!player.hasPermissions(2) && getPassengers().size() < 4) {
+                player.displayClientMessage(Component.translatable("message.navidadmod.need_driver"), true);
+            }
+            return InteractionResult.PASS;
         }
         return InteractionResult.SUCCESS;
     }
@@ -126,8 +143,8 @@ public class SantaSleighEntity extends Entity {
             }
             return;
         }
-        Entity first = getFirstPassenger();
-        if (first instanceof Player driver) {
+        Player driver = getDriver();
+        if (driver != null) {
             float diff = Mth.wrapDegrees(driver.getYRot() - getYRot());
             setYRot(getYRot() + Mth.clamp(diff, -8.0F, 8.0F));
             setXRot(Mth.clamp(driver.getXRot() * 0.5F, -30.0F, 30.0F));
@@ -159,7 +176,24 @@ public class SantaSleighEntity extends Entity {
         if (!hasPassenger(passenger)) {
             return;
         }
-        int idx = getPassengers().indexOf(passenger);
+        Player drv = getDriver();
+        int idx;
+        if (passenger == drv) {
+            idx = 0;
+        } else {
+            idx = 1;
+            for (Entity e : getPassengers()) {
+                if (e == passenger) {
+                    break;
+                }
+                if (e != drv) {
+                    idx++;
+                }
+            }
+            if (drv == null) {
+                idx = Math.min(idx, 3);
+            }
+        }
         // 0 = conductor al frente; 1 y 2 = fila del medio; 3 = atras
         double[][] seats = {{0.0, 0.55}, {-0.42, -0.15}, {0.42, -0.15}, {0.0, -0.8}};
         double[] st = seats[Math.min(Math.max(idx, 0), 3)];

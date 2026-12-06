@@ -115,6 +115,7 @@
  "item.navidadmod.santa_sleigh": "Santa Flying Sleigh (Staff)",
  "entity.navidadmod.santa_sleigh": "Santa Flying Sleigh",
  "message.navidadmod.staff_only": "Only staff can use the flying sleigh.",
+ "message.navidadmod.need_driver": "You can only board when a staff member is driving.",
  "item.navidadmod.pan_de_pascua": "Christmas Fruit Bread",
  "item.navidadmod.pan_de_pascua_slice": "Slice of Christmas Fruit Bread",
  "item.navidadmod.cola_de_mono": "Cola de Mono",

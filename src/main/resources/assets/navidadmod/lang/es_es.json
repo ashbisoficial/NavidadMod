@@ -115,6 +115,7 @@
  "item.navidadmod.santa_sleigh": "Trineo Volador de Santa (Staff)",
  "entity.navidadmod.santa_sleigh": "Trineo Volador de Santa",
  "message.navidadmod.staff_only": "Solo el staff puede usar el trineo volador.",
+ "message.navidadmod.need_driver": "Solo puedes subir cuando un staff va al volante.",
  "item.navidadmod.pan_de_pascua": "Pan de Pascua",
  "item.navidadmod.pan_de_pascua_slice": "Rebanada de Pan de Pascua",
  "item.navidadmod.cola_de_mono": "Cola de Mono",

@@ -1473,6 +1473,7 @@ def main():
     both('item.navidadmod.santa_sleigh', 'Trineo Volador de Santa (Staff)', 'Santa Flying Sleigh (Staff)')
     both('entity.navidadmod.santa_sleigh', 'Trineo Volador de Santa', 'Santa Flying Sleigh')
     both('message.navidadmod.staff_only', 'Solo el staff puede usar el trineo volador.', 'Only staff can use the flying sleigh.')
+    both('message.navidadmod.need_driver', 'Solo puedes subir cuando un staff va al volante.', 'You can only board when a staff member is driving.')
     # --- comida
     for n, (img, es, en) in FOODS.items():
         img.save(os.path.join(tdir, 'item', f'{n}.png'))
