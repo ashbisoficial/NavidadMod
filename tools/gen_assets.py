@@ -1518,7 +1518,35 @@ for (x1, x2) in ((3, 5), (11, 13)):
     m.b(x1, 10, 7, x2, 14, 9, 'tan'); m.b(x1 - .5, 5, 4.5, x2 + .5, 6.4, 7, 'tan'); m.b(x1 - .5, 4.6, 3.6, x2 + .5, 6.6, 4.5, 'red')
 HATS['hat_antlers'] = (m, 'Cuernos de Reno', 'Reindeer Antlers', ['S S', 'SBS', 'LLL'],
                        {'S': mc('stick'), 'B': mc('brown_wool'), 'L': mc('leather')})
-HAT_PALETTE = ['red', 'white', 'green', 'brown', 'gold', 'red_d', 'leaf_dark', 'tan', 'skin', 'black', 'pink', 'gray']
+# --- Disfraz de muneco de nieve: cara (nariz de zanahoria + carbones), sombrero de copa y bufanda
+def sn_face(m):
+    m.b(5, 6, 2.5, 11, 12, 8, 'white')
+    m.b(7.2, 8.8, 0.5, 8.8, 10.2, 3, 'carrot')
+    m.b(5.8, 10.4, 2.2, 7, 11.6, 2.8, 'black'); m.b(9, 10.4, 2.2, 10.2, 11.6, 2.8, 'black')
+    for (x, y) in ((5.6, 7.6), (6.8, 6.9), (8, 6.7), (9.2, 6.9), (10.4, 7.6)):
+        m.b(x - .4, y, 2.2, x + .5, y + .9, 2.8, 'black')
+
+
+def sn_top(m, y0=0):
+    m.b(3.5, y0 + 9.5, 3.5, 12.5, y0 + 10.6, 12.5, 'black'); m.b(5, y0 + 10.6, 5, 11, y0 + 15.5, 11, 'black')
+    m.b(4.9, y0 + 10.6, 4.9, 11.1, y0 + 12, 11.1, 'red'); m.b(9.5, y0 + 10.8, 4.6, 11.2, y0 + 11.8, 5.1, 'leaf_dark')
+
+
+def sn_scarf(m, y0=0):
+    m.b(4, y0 + 4.6, 3.4, 12, y0 + 7.4, 12.6, 'red'); m.b(3.9, y0 + 5.5, 3.3, 12.1, y0 + 6.3, 12.7, 'white')
+    m.b(9, y0 + 0.5, 3.2, 11.2, y0 + 5.5, 4.4, 'red'); m.b(9, y0 + 2, 3.1, 11.2, y0 + 2.8, 4.5, 'white')
+
+
+m = M(); sn_face(m)
+HATS['hat_snowman_face'] = (m, 'Cara de Muñeco de Nieve', 'Snowman Face', None, [mc('carrot'), mc('coal'), mc('coal'), mc('snowball')])
+m = M(); sn_top(m, -8)
+HATS['hat_snowman_top'] = (m, 'Sombrero de Muñeco de Nieve', 'Snowman Top Hat', [' K ', 'KRK', 'KKK'], {'K': mc('black_wool'), 'R': mc('red_dye')})
+m = M(); sn_scarf(m)
+HATS['scarf_snowman'] = (m, 'Bufanda de Muñeco de Nieve', 'Snowman Scarf', ['RWR'], {'R': mc('red_wool'), 'W': mc('white_wool')})
+m = M(); sn_face(m); sn_top(m); sn_scarf(m)
+HATS['hat_snowman'] = (m, 'Disfraz de Muñeco de Nieve', 'Snowman Costume', None,
+                       ['navidadmod:hat_snowman_face', 'navidadmod:hat_snowman_top', 'navidadmod:scarf_snowman'])
+HAT_PALETTE = ['red', 'white', 'green', 'brown', 'gold', 'red_d', 'leaf_dark', 'tan', 'skin', 'black', 'pink', 'gray', 'carrot', 'blue']
 
 
 def main():
@@ -1671,7 +1699,7 @@ def main():
     for n, (mdl, es, en, pat, key) in HATS.items():
         wj(os.path.join(im, f'{n}.json'), mdl.js())
         both(f'item.{MOD}.{n}', es, en)
-        wj(os.path.join(DATA, 'recipes', f'{n}.json'), shaped(f'{MOD}:{n}', 1, pat, key))
+        wj(os.path.join(DATA, 'recipes', f'{n}.json'), shaped(f'{MOD}:{n}', 1, pat, key) if pat else shapeless(f'{MOD}:{n}', 1, key))
     os.makedirs(os.path.join(tdir, 'models/armor'), exist_ok=True)
     hat_img = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
     for i, c in enumerate(HAT_PALETTE):

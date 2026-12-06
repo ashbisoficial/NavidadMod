@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " K ",
+  "KRK",
+  "KKK"
+ ],
+ "key": {
+  "K": {
+   "item": "minecraft:black_wool"
+  },
+  "R": {
+   "item": "minecraft:red_dye"
+  }
+ },
+ "result": {
+  "item": "navidadmod:hat_snowman_top",
+  "count": 1
+ }
+}

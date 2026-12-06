@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "navidadmod:hat_snowman_face"
+  },
+  {
+   "item": "navidadmod:hat_snowman_top"
+  },
+  {
+   "item": "navidadmod:scarf_snowman"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:hat_snowman",
+  "count": 1
+ }
+}

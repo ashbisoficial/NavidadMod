@@ -21,13 +21,13 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class HatModels {
     // indices de color = HAT_PALETTE del generador
-    private static final int RED = 0, WHITE = 1, GREEN = 2, BROWN = 3, GOLD = 4, DARK_GREEN = 6, TAN = 7, SKIN = 8;
+    private static final int RED = 0, WHITE = 1, GREEN = 2, BROWN = 3, GOLD = 4, DARK_GREEN = 6, TAN = 7, SKIN = 8, BLACK = 9, CARROT = 12;
 
     public static final Map<String, ModelLayerLocation> LAYERS = new HashMap<>();
     private static final Map<String, HumanoidModel<LivingEntity>> CACHE = new HashMap<>();
 
     static {
-        for (String k : new String[]{"hat_santa", "hat_elf", "hat_antlers"}) {
+        for (String k : new String[]{"hat_santa", "hat_elf", "hat_antlers", "hat_snowman", "hat_snowman_face", "hat_snowman_top", "scarf_snowman"}) {
             LAYERS.put(k, new ModelLayerLocation(new ResourceLocation(NavidadMod.MODID, k), "main"));
         }
     }
@@ -92,10 +92,65 @@ public final class HatModels {
         return layer(b);
     }
 
+    private static void snowFace(CubeListBuilder b) {
+        box(b, CARROT, -0.8F, -3.9F, -7.6F, 1.6F, 1.5F, 3.8F);
+        box(b, BLACK, -3.0F, -5.9F, -4.35F, 1.4F, 1.4F, 0.5F);
+        box(b, BLACK, 1.6F, -5.9F, -4.35F, 1.4F, 1.4F, 0.5F);
+        float[][] mouth = {{-2.9F, -2.4F}, {-1.8F, -1.6F}, {-0.5F, -1.3F}, {0.8F, -1.6F}, {1.9F, -2.4F}};
+        for (float[] m : mouth) {
+            box(b, BLACK, m[0], m[1], -4.35F, 1.0F, 0.9F, 0.5F);
+        }
+    }
+
+    private static void snowTop(CubeListBuilder b) {
+        box(b, BLACK, -5.4F, -9.2F, -5.4F, 10.8F, 1.2F, 10.8F);
+        box(b, BLACK, -3.6F, -16.8F, -3.6F, 7.2F, 7.6F, 7.2F);
+        box(b, RED, -3.7F, -11.4F, -3.7F, 7.4F, 1.8F, 7.4F);
+        box(b, DARK_GREEN, 1.8F, -11.2F, -4.4F, 1.8F, 1.2F, 0.8F);
+        box(b, RED, 2.6F, -11.9F, -4.6F, 0.8F, 0.8F, 0.6F);
+    }
+
+    private static void snowScarf(CubeListBuilder b) {
+        box(b, RED, -4.5F, -0.4F, -3.0F, 9F, 3F, 6F);
+        box(b, WHITE, -4.6F, 0.7F, -3.1F, 9.2F, 0.9F, 6.2F);
+        box(b, RED, 1.4F, 2.4F, -3.6F, 2.2F, 5.6F, 1F);
+        box(b, WHITE, 1.4F, 4.2F, -3.7F, 2.2F, 0.9F, 1.2F);
+    }
+
+    public static LayerDefinition snowmanFace() {
+        CubeListBuilder b = CubeListBuilder.create();
+        snowFace(b);
+        return layer(b);
+    }
+
+    public static LayerDefinition snowmanTop() {
+        CubeListBuilder b = CubeListBuilder.create();
+        snowTop(b);
+        return layer(b);
+    }
+
+    public static LayerDefinition snowmanScarf() {
+        CubeListBuilder b = CubeListBuilder.create();
+        snowScarf(b);
+        return layer(b);
+    }
+
+    public static LayerDefinition snowmanCostume() {
+        CubeListBuilder b = CubeListBuilder.create();
+        snowFace(b);
+        snowTop(b);
+        snowScarf(b);
+        return layer(b);
+    }
+
     public static void registerLayers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(LAYERS.get("hat_santa"), HatModels::santa);
         e.registerLayerDefinition(LAYERS.get("hat_elf"), HatModels::elf);
         e.registerLayerDefinition(LAYERS.get("hat_antlers"), HatModels::antlers);
+        e.registerLayerDefinition(LAYERS.get("hat_snowman"), HatModels::snowmanCostume);
+        e.registerLayerDefinition(LAYERS.get("hat_snowman_face"), HatModels::snowmanFace);
+        e.registerLayerDefinition(LAYERS.get("hat_snowman_top"), HatModels::snowmanTop);
+        e.registerLayerDefinition(LAYERS.get("scarf_snowman"), HatModels::snowmanScarf);
     }
 
     public static HumanoidModel<?> get(String kind, HumanoidModel<?> original) {

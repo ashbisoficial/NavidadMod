@@ -49,7 +49,7 @@ public final class ClientSetup {
     /** Agua con aspecto helado: tinte azul hielo uniforme (el agua sigue siendo agua). */
     @SubscribeEvent
     public static void icyWaterTint(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, index) -> 0xF2F8FF, net.minecraft.world.level.block.Blocks.WATER);
+        event.register((state, level, pos, index) -> 0xDDEEFF, net.minecraft.world.level.block.Blocks.WATER);
     }
 
     @SubscribeEvent

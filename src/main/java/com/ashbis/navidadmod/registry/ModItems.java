@@ -48,7 +48,7 @@ public final class ModItems {
                 new FoodProperties.Builder().nutrition(4).saturationMod(0.4F).alwaysEat()
                         .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F)
                         .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), 1.0F).build())));
-        for (String hat : new String[]{"hat_santa", "hat_elf", "hat_antlers"}) {
+        for (String hat : new String[]{"hat_santa", "hat_elf", "hat_antlers", "hat_snowman", "hat_snowman_face", "hat_snowman_top", "scarf_snowman"}) {
             ITEMS.register(hat, () -> new HatItem(hat, new Item.Properties()));
         }
         ModBlocks.TREES.forEach((name, block) -> {

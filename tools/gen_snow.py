@@ -92,26 +92,17 @@ print('ok')
 
 
 def icy_water(name, size):
-    """Agua con aspecto helado (solo visual): azul claro translucido, con escarcha blanca en el borde de cada bloque
-    (asi, donde el agua toca tierra se forma una orilla blanca) y grietas blancas."""
+    """Agua con aspecto helado (solo visual): azul claro translucido con grietas blancas.
+    La orilla blanca (agua junto a tierra) se hace con el tinte, en ClientSetup/IcyWater."""
     im = Image.new('RGBA', (size, size))
     px = im.load()
-    rim = max(2, size // 8)
     for y in range(size):
         for x in range(size):
             n = h(name, x, y)
-            base = (168 + int(n * 20), 215 + int(n * 18), 247 + int(n * 8))
-            a = 195 + int(n * 25)
-            d = min(x, y, size - 1 - x, size - 1 - y)
-            if d < rim:
-                t = (rim - d) / rim            # 1 en el borde, 0 hacia dentro
-                if n < 0.35 + 0.6 * t:
-                    w = 238 + int(n * 17)
-                    base, a = (w - 4, w, 255), 245
-            elif (x * 3 + y * 2 + int(h(name + 'c', x // 4, y // 4) * 9)) % 17 == 0:
-                base, a = (240, 250, 255), 235
-            elif n > 0.8:
-                base, a = (225, 243, 255), 225
+            base = (150 + int(n * 22), 205 + int(n * 20), 245 + int(n * 8))
+            a = 190 + int(n * 25)
+            if (x * 3 + y * 2 + int(h(name + 'c', x // 4, y // 4) * 9)) % 17 == 0:
+                base, a = (235, 248, 255), 230
             px[x, y] = (*base, a)
     im.save(os.path.join(OUT, name + '.png'))
 
