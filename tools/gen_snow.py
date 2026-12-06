@@ -89,3 +89,24 @@ for n in ('spruce_leaves', 'birch_leaves', 'azalea_leaves', 'flowering_azalea_le
 for n in ('grass', 'fern', 'tall_grass_top', 'tall_grass_bottom', 'large_fern_top', 'large_fern_bottom', 'vine'):
     frost(n, 0.4)
 print('ok')
+
+
+def icy_water(name, size):
+    """Agua con aspecto helado (solo visual): azul claro translucido con grietas blancas."""
+    im = Image.new('RGBA', (size, size))
+    px = im.load()
+    for y in range(size):
+        for x in range(size):
+            n = h(name, x, y)
+            base = (150 + int(n * 22), 205 + int(n * 20), 245 + int(n * 8))
+            a = 190 + int(n * 25)
+            # grietas: lineas diagonales sueltas
+            if (x * 3 + y * 2 + int(h(name + 'c', x // 4, y // 4) * 9)) % 17 == 0:
+                base, a = (235, 248, 255), 230
+            px[x, y] = (*base, a)
+    im.save(os.path.join(OUT, name + '.png'))
+
+
+icy_water('water_still', 16)
+icy_water('water_flow', 32)
+print('water ok')

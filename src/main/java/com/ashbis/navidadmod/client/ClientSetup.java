@@ -46,6 +46,12 @@ public final class ClientSetup {
                 net.minecraft.world.level.block.Blocks.MANGROVE_LEAVES);
     }
 
+    /** Agua con aspecto helado: tinte azul hielo uniforme (el agua sigue siendo agua). */
+    @SubscribeEvent
+    public static void icyWaterTint(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) -> 0xDDEEFF, net.minecraft.world.level.block.Blocks.WATER);
+    }
+
     @SubscribeEvent
     public static void snowItemTints(RegisterColorHandlersEvent.Item event) {
         event.register((stack, index) -> 0xFFFFFF,
