@@ -1,0 +1,41 @@
+{
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "navidadmod:block/leaf_deco_light_blue",
+  "t": "navidadmod:block/leaf_deco_light_blue"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    2,
+    14
+   ],
+   "to": [
+    14,
+    14,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

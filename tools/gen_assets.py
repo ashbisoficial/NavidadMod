@@ -452,9 +452,12 @@ ORN_CARTOON = [('cat', 'Gatito Naranja', 'Orange Kitten'), ('capsule', 'Bola de 
                ('bat', 'Murciélago', 'Little Bat'), ('monster', 'Monstruito Verde', 'Green Monster'),
                ('robot', 'Robotito', 'Little Robot')]
 
-LEAF_DECO = [('leaf_deco_green', 'Bloque de Hojas Decorable', 'Decorable Leaf Block', 'leaf_deco_green', ['L', 'L'], 4),
-             ('leaf_deco_snow', 'Bloque de Hojas Nevadas Decorable', 'Snowy Decorable Leaf Block', 'leaf_deco_snow',
-              ['navidadmod:leaf_deco_green', 'snowball'], 1)]
+LEAF_DECO = [('leaf_deco_green', 'Hojas Decorables (Guirnalda de Bloque)', 'Decorable Leaves (Block Garland)', None, None, 4),
+             ('leaf_deco_snow', 'Hojas Decorables Nevadas', 'Snowy Decorable Leaves', None, 'snowball', 1),
+             ('leaf_deco_white', 'Hojas Decorables Blancas', 'White Decorable Leaves', (255, 255, 255), 'white_dye', 1),
+             ('leaf_deco_pink', 'Hojas Decorables Rosadas', 'Pink Decorable Leaves', (255, 168, 208), 'pink_dye', 1),
+             ('leaf_deco_light_blue', 'Hojas Decorables Celestes', 'Light Blue Decorable Leaves', (154, 219, 255), 'light_blue_dye', 1),
+             ('leaf_deco_black', 'Hojas Decorables Negras', 'Black Decorable Leaves', (43, 43, 48), 'black_dye', 1)]
 # (la receta verde es 2x2 de hojas de abeto; la nevada es sin forma: bloque verde + bola de nieve)
 
 # ----------------------------------------------------------------- decoraciones (bloques)
@@ -910,32 +913,6 @@ for (k, es, en, col, dye) in _LC:
          shapeless(f'navidadmod:icicles_{k}', 2, [I, G, Sg, mc(dye)]))
 
 
-def garland_block(kind):
-    m = M()
-    m.b(1, 1, 1, 15, 15, 15, 'leaf_dark')
-    for (x, y, z) in ((0, 2, 3), (3, 0, 9), (12, 3, 0), (9, 12, 12), (0, 9, 11), (13, 9, 2), (5, 13, 0), (2, 12, 14), (12, 0, 13), (7, 5, 14), (14, 13, 8), (6, 0, 2)):
-        m.b(x, y, z, min(x + 4, 16), min(y + 3, 16), min(z + 3, 16), 'leaf')
-    cs = {'classic': ('red', 'gold'), 'snow': ('white', 'light_blue'), 'gold': ('gold', 'yellow'),
-          'multi': ('red', 'light_blue')}[kind]
-    # cinta alrededor
-    m.b(0, 7, 0, 16, 9, 16, cs[0]) if kind != 'multi' else None
-    for (x, y, z, c) in ((2, 11, 15.5, cs[1]), (8, 3, 15.5, cs[0]), (13, 12, 15.5, cs[1]), (15.5, 5, 4, cs[1]),
-                         (15.5, 13, 10, cs[0]), (4, 14, 15.5, cs[0]), (11, 6, 15.5, 'lime' if kind == 'multi' else cs[1])):
-        if x > 15:
-            m.b(15.2, y - .8, z - .8, 16, y + .8, z + .8, c)
-        else:
-            m.b(x - .8, y - .8, 15.2, x + .8, y + .8, 16, c)
-    return m
-
-
-GB = [('classic', 'Bloque de Guirnalda', 'Garland Block', ['spruce_leaves', 'spruce_leaves', 'string', 'red_dye']),
-      ('snow', 'Bloque de Guirnalda Nevado', 'Snowy Garland Block', ['spruce_leaves', 'string', 'snowball', 'snowball']),
-      ('gold', 'Bloque de Guirnalda Dorado', 'Golden Garland Block', ['spruce_leaves', 'string', 'gold_nugget', 'gold_nugget']),
-      ('multi', 'Bloque de Guirnalda con Luces', 'Lit Garland Block', ['spruce_leaves', 'string', 'glowstone_dust', 'sweet_berries'])]
-for (k, es, en, ings) in GB:
-    lreg(f'garland_block_{k}', es, en, garland_block(k), 8 if k == 'multi' else 0, False,
-         shapeless(f'navidadmod:garland_block_{k}', 2, [mc(i) for i in ings]))
-
 lreg('glow_orb', 'Esfera Luminosa Tintable', 'Dyeable Glow Orb', orb(), 15, False,
      shapeless('navidadmod:glow_orb', 1, [mc('glass'), G, mc('white_dye')]), True)
 lreg('glow_stake', 'Estaca Luminosa Tintable', 'Dyeable Glow Stake', stake(), 12, False,
@@ -1373,23 +1350,51 @@ tall('lamp_post_candy', 'Farol Navideño de Caramelo', 'Candy Christmas Lamp Pos
      shaped('navidadmod:lamp_post_candy', 1, ['L', 'I', 'R'], {'L': mc('lantern'), 'I': mc('iron_ingot'), 'R': mc('red_dye')}), 15)
 
 
-# --- Luces cascada largas (3 bloques, colgadas de una pared): hilos con bolitas como gotas de lluvia
+# --- Luces cascada largas (3 bloques, colgadas de una pared): hilos de luces con animacion de ola/lluvia
 def cascade(beads):
     m = M()
-    m.b(0, 46.4, 13.4, 16, 48, 15.2, 'dark_gray')
-    cols = [(1.2, 44, 0), (3.4, 36, 2), (5.6, 42, 1), (7.8, 33, 3), (10, 45, 0), (12.2, 38, 2), (14.4, 41, 1)]
-    for (x, ln, off) in cols:
-        m.b(x + .45, 46.4 - ln, 14.1, x + .75, 46.4, 14.5, 'black')
-        y = 44.2
-        i = off
-        while y > 46.4 - ln + 1:
-            c = beads[i % len(beads)]
-            m.b(x - .35, y - 1.5, 13.7, x + 1.55, y + .4, 14.9, c)
-            y -= 3.7
-            i += 1
-        # gota final alargada
-        m.b(x - .05, 46.4 - ln - 1.2, 13.9, x + 1.25, 46.4 - ln + .8, 14.7, beads[(i + 1) % len(beads)])
+    m.b(0, 0, 13.3, 16, 48, 15.6, 'dark_gray')  # solo para calcular alto/partes; el modelo real es animado
     return m
+
+
+def cascade_frames(beads, nframes=12):
+    """Textura animada 16x48 por cuadro: 8 hilos con bombillitas alargadas (1x2 px) que se encienden en ola hacia abajo."""
+    def hexrgb(name):
+        r_, g_, b_ = rgb(name)[:3]
+        return (r_, g_, b_)
+    cols = [hexrgb(b_) for b_ in beads]
+    strand = [(1, 40), (3, 30), (5, 44), (7, 34), (9, 46), (11, 32), (13, 42), (15, 36)]
+    frames = []
+    for f in range(nframes):
+        img = Image.new('RGBA', (16, 48), (0, 0, 0, 0))
+        px = img.load()
+        for x in range(16):
+            for y in range(0, 2):
+                px[x, y] = (40, 40, 44, 255)
+        for (x, ln) in strand:
+            for y in range(2, ln):
+                px[x, y] = (24, 24, 26, 255)
+            bi = 0
+            y = 3 + (x * 3) % 5
+            while y + 1 < ln:
+                c = cols[(bi + x) % len(cols)]
+                w = ((y // 2) + (x // 2) - f) % 6
+                k = 1.0 if w == 0 else (0.8 if w in (1, 5) else 0.33)
+                body = tuple(int(v * k) for v in c)
+                px[x, y] = (*body, 255); px[x, y + 1] = (*body, 255)
+                if w == 0:
+                    px[x, y] = (255, 255, 235, 255)  # nucleo brillante
+                    for gx in (x - 1, x + 1):
+                        if 0 <= gx < 16:
+                            for gy in (y, y + 1):
+                                if px[gx, gy][3] == 0:
+                                    px[gx, gy] = (*c, 110)
+                y += 4
+                bi += 1
+            # punta del hilo
+            px[x, ln] = (24, 24, 26, 255) if ln < 48 else px[x, ln - 1]
+        frames.append(img)
+    return frames
 
 
 CASCADES = [('warm', 'Cálidas', 'Warm', ['flame', 'yellow', 'orange']), ('cool', 'Frías', 'Cool', ['white', 'light_blue', 'cyan']),
@@ -1607,8 +1612,15 @@ def main():
     # --- decoracion grande multibloque
     for (name, es, en, model, recipe, light) in TALLS:
         ymax, parts, tops, halfs = tall_info(model)
+        casc = name.startswith('cascade_')
         for p in range(parts):
-            wj(os.path.join(bm, f'{name}_{p}.json'), clip_part(model, p).js())
+            if casc:
+                v0, v1 = round((2 - p) * 16 / 3, 3), round((3 - p) * 16 / 3, 3)
+                fc = {f_: {'texture': '#t', 'uv': [0, v0, 16, v1]} for f_ in ('north', 'south')}
+                wj(os.path.join(bm, f'{name}_{p}.json'), {'render_type': 'minecraft:cutout', 'textures': {'particle': f'{MOD}:block/{name}', 't': f'{MOD}:block/{name}'},
+                   'elements': [{'from': [0, 0, 15.2], 'to': [16, 16, 15.4], 'faces': fc}]})
+            else:
+                wj(os.path.join(bm, f'{name}_{p}.json'), clip_part(model, p).js())
         v = {}
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             for p in range(3):
@@ -1617,6 +1629,20 @@ def main():
                     e['y'] = y
                 v[f'facing={f},part={p}'] = e
         wj(os.path.join(bs, f'{name}.json'), {'variants': v})
+        if casc:
+            bead = next(c_[3] for c_ in CASCADES if f'cascade_{c_[0]}' == name)
+            frs = cascade_frames(bead)
+            strip = Image.new('RGBA', (16, 48 * len(frs)), (0, 0, 0, 0))
+            for i_, fr in enumerate(frs):
+                strip.paste(fr, (0, 48 * i_))
+            strip.save(os.path.join(tdir, f'block/{name}.png'))
+            wj(os.path.join(tdir, f'block/{name}.png.mcmeta'), {'animation': {'width': 16, 'height': 48, 'frametime': 2}})
+            ic = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); ic.paste(frs[0].crop((0, 0, 16, 16)), (0, 0))
+            ic.save(os.path.join(tdir, f'item/{name}.png'))
+            wj(os.path.join(im, f'{name}.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/{name}'}})
+            both(f'block.{MOD}.{name}', es, en)
+            wj(os.path.join(DATA, 'recipes', f'{name}.json'), recipe)
+            continue
         icon = scaled(model, 30.0 / ymax) if ymax > 32 else model
         iy = max(e['b'][1] for e in icon.e)
         full = icon.js()
@@ -1654,27 +1680,43 @@ def main():
             for yy in range(16):
                 hat_img.putpixel((u + xx, v + yy), rgb(c))
     hat_img.save(os.path.join(tdir, 'models/armor/hats.png'))
-    # --- bloques de hojas decorables (como el arbol: se les cuelgan adornos, luces y guirnaldas)
+    # --- bloques de hojas decorables (conectables como una reja; se les cuelgan adornos, luces y guirnaldas)
     from PIL import Image as _I
-    sp = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vanilla_src/spruce_leaves.png')).convert('RGBA')
+    _root = os.path.dirname(os.path.abspath(__file__))
+    sp = _I.open(os.path.join(_root, 'vanilla_src/spruce_leaves.png')).convert('RGBA')
     px = sp.load()
     for yy in range(sp.height):
         for xx in range(sp.width):
             r, g, b, a = px[xx, yy]
             px[xx, yy] = (r * 0x61 // 255, g * 0x99 // 255, b * 0x99 // 255, a)
     sp.save(os.path.join(tdir, 'block/leaf_deco_green.png'))
-    _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/minecraft/textures/block/spruce_leaves.png')).save(os.path.join(tdir, 'block/leaf_deco_snow.png'))
-    for (n, es, en, tx, ings, cnt) in LEAF_DECO:
-        face = {'texture': '#t', 'uv': [2, 2, 14, 14]}
-        wj(os.path.join(bm, f'{n}.json'), {'render_type': 'minecraft:cutout', 'textures': {'particle': '#t', 't': f'{MOD}:block/{tx}'},
-           'elements': [{'from': [2, 2, 2], 'to': [14, 14, 14], 'faces': {f: face for f in ('down', 'up', 'north', 'south', 'west', 'east')}}]})
-        wj(os.path.join(bs, f'{n}.json'), {'variants': {'lit=false': {'model': f'{MOD}:block/{n}'}, 'lit=true': {'model': f'{MOD}:block/{n}'}}})
-        wj(os.path.join(im, f'{n}.json'), {'parent': f'{MOD}:block/{n}'})
+    _I.open(os.path.join(_root, '../src/main/resources/assets/minecraft/textures/block/spruce_leaves.png')).save(os.path.join(tdir, 'block/leaf_deco_snow.png'))
+    wl = _I.open(os.path.join(tdir, 'block/tree_leaves_w.png')).convert('RGBA')
+    for (n, es, en, tint, dye, cnt) in LEAF_DECO:
+        if tint:
+            t = wl.copy(); tp = t.load()
+            for yy in range(t.height):
+                for xx in range(t.width):
+                    r, g, b, a = tp[xx, yy]
+                    tp[xx, yy] = (r * tint[0] // 255, g * tint[1] // 255, b * tint[2] // 255, a)
+            t.save(os.path.join(tdir, f'block/{n}.png'))
+        ref = {'particle': f'{MOD}:block/{n}', 't': f'{MOD}:block/{n}'}
+        def lbox(a_, b_):
+            return {'from': a_, 'to': b_, 'faces': {f: {'texture': '#t'} for f in ('down', 'up', 'north', 'south', 'west', 'east')}}
+        wj(os.path.join(bm, f'{n}_post.json'), {'render_type': 'minecraft:cutout', 'textures': ref, 'elements': [lbox([2, 2, 2], [14, 14, 14])]})
+        arms = {'north': ([2, 2, 0], [14, 14, 2]), 'south': ([2, 2, 14], [14, 14, 16]), 'west': ([0, 2, 2], [2, 14, 14]),
+                'east': ([14, 2, 2], [16, 14, 14]), 'up': ([2, 14, 2], [14, 16, 14]), 'down': ([2, 0, 2], [14, 2, 14])}
+        parts = [{'apply': {'model': f'{MOD}:block/{n}_post'}}]
+        for d_, (a_, b_) in arms.items():
+            wj(os.path.join(bm, f'{n}_{d_}.json'), {'render_type': 'minecraft:cutout', 'textures': ref, 'elements': [lbox(a_, b_)]})
+            parts.append({'when': {d_: 'true'}, 'apply': {'model': f'{MOD}:block/{n}_{d_}'}})
+        wj(os.path.join(bs, f'{n}.json'), {'multipart': parts})
+        wj(os.path.join(im, f'{n}.json'), {'parent': f'{MOD}:block/{n}_post'})
         both(f'block.{MOD}.{n}', es, en)
         if n == 'leaf_deco_green':
             rec = shaped(f'{MOD}:{n}', cnt, ['LL', 'LL'], {'L': mc('spruce_leaves')})
         else:
-            rec = shapeless(f'{MOD}:{n}', cnt, ['navidadmod:leaf_deco_green', mc('snowball')])
+            rec = shapeless(f'{MOD}:{n}', cnt, ['navidadmod:leaf_deco_green', mc(dye)])
         wj(os.path.join(DATA, 'recipes', f'{n}.json'), rec)
     # loot de bloques simples
     simple = ['christmas_star'] + [d[0] for d in DECOS] + [n[0] for n in LEAF_DECO]

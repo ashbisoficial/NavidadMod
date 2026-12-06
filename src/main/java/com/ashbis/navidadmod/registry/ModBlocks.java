@@ -61,7 +61,7 @@ public final class ModBlocks {
     public static final Map<String, RegistryObject<Block>> LEAF_DECOS = new LinkedHashMap<>();
 
     static {
-        for (String n : new String[]{"leaf_deco_green", "leaf_deco_snow"}) {
+        for (String n : new String[]{"leaf_deco_green", "leaf_deco_snow", "leaf_deco_white", "leaf_deco_pink", "leaf_deco_light_blue", "leaf_deco_black"}) {
             LEAF_DECOS.put(n, BLOCKS.register(n, () -> new com.ashbis.navidadmod.block.LeafDecoBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.3F).sound(SoundType.GRASS)
                             .noOcclusion().lightLevel(s -> s.getValue(ChristmasTreeBlock.LIT) ? 12 : 0)
