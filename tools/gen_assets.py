@@ -451,6 +451,11 @@ ORN_CARTOON = [('cat', 'Gatito Naranja', 'Orange Kitten'), ('capsule', 'Bola de 
                ('bat', 'Murciélago', 'Little Bat'), ('monster', 'Monstruito Verde', 'Green Monster'),
                ('robot', 'Robotito', 'Little Robot')]
 
+LEAF_DECO = [('leaf_deco_green', 'Bloque de Hojas Decorable', 'Decorable Leaf Block', 'leaf_deco_green', ['L', 'L'], 4),
+             ('leaf_deco_snow', 'Bloque de Hojas Nevadas Decorable', 'Snowy Decorable Leaf Block', 'leaf_deco_snow',
+              ['navidadmod:leaf_deco_green', 'snowball'], 1)]
+# (la receta verde es 2x2 de hojas de abeto; la nevada es sin forma: bloque verde + bola de nieve)
+
 # ----------------------------------------------------------------- decoraciones (bloques)
 DECOS = []  # (name, wall, light, es, en, model, recipe)
 
@@ -1561,8 +1566,30 @@ def main():
             for yy in range(16):
                 hat_img.putpixel((u + xx, v + yy), rgb(c))
     hat_img.save(os.path.join(tdir, 'models/armor/hats.png'))
+    # --- bloques de hojas decorables (como el arbol: se les cuelgan adornos, luces y guirnaldas)
+    from PIL import Image as _I
+    sp = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vanilla_src/spruce_leaves.png')).convert('RGBA')
+    px = sp.load()
+    for yy in range(sp.height):
+        for xx in range(sp.width):
+            r, g, b, a = px[xx, yy]
+            px[xx, yy] = (r * 0x61 // 255, g * 0x99 // 255, b * 0x99 // 255, a)
+    sp.save(os.path.join(tdir, 'block/leaf_deco_green.png'))
+    _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/minecraft/textures/block/spruce_leaves.png')).save(os.path.join(tdir, 'block/leaf_deco_snow.png'))
+    for (n, es, en, tx, ings, cnt) in LEAF_DECO:
+        face = {'texture': '#t', 'uv': [2, 2, 14, 14]}
+        wj(os.path.join(bm, f'{n}.json'), {'render_type': 'minecraft:cutout', 'textures': {'particle': '#t', 't': f'{MOD}:block/{tx}'},
+           'elements': [{'from': [2, 2, 2], 'to': [14, 14, 14], 'faces': {f: face for f in ('down', 'up', 'north', 'south', 'west', 'east')}}]})
+        wj(os.path.join(bs, f'{n}.json'), {'variants': {'lit=false': {'model': f'{MOD}:block/{n}'}, 'lit=true': {'model': f'{MOD}:block/{n}'}}})
+        wj(os.path.join(im, f'{n}.json'), {'parent': f'{MOD}:block/{n}'})
+        both(f'block.{MOD}.{n}', es, en)
+        if n == 'leaf_deco_green':
+            rec = shaped(f'{MOD}:{n}', cnt, ['LL', 'LL'], {'L': mc('spruce_leaves')})
+        else:
+            rec = shapeless(f'{MOD}:{n}', cnt, ['navidadmod:leaf_deco_green', mc('snowball')])
+        wj(os.path.join(DATA, 'recipes', f'{n}.json'), rec)
     # loot de bloques simples
-    simple = ['christmas_star'] + [d[0] for d in DECOS]
+    simple = ['christmas_star'] + [d[0] for d in DECOS] + [n[0] for n in LEAF_DECO]
     for name in simple:
         entry = {"type": "minecraft:item", "name": f'{MOD}:{name}'}
         if name in TINTS:

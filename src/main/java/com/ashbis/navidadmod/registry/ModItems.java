@@ -54,6 +54,7 @@ public final class ModItems {
                 TREE = ro;
             }
         });
+        ModBlocks.LEAF_DECOS.forEach((name, block) -> ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         for (String name : Content.ORNAMENTS) {
             ITEMS.register("ornament_" + name, () -> new OrnamentItem(new Item.Properties()));
         }

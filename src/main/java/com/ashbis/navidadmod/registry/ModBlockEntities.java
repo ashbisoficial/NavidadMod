@@ -16,7 +16,8 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<TreeBlockEntity>> TREE = BLOCK_ENTITIES.register("tree",
             () -> BlockEntityType.Builder.of(TreeBlockEntity::new,
-                    ModBlocks.TREES.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+                    java.util.stream.Stream.concat(ModBlocks.TREES.values().stream(), ModBlocks.LEAF_DECOS.values().stream())
+                            .map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
     public static final RegistryObject<BlockEntityType<GiftBlockEntity>> GIFT = BLOCK_ENTITIES.register("gift",
             () -> BlockEntityType.Builder.of(GiftBlockEntity::new,

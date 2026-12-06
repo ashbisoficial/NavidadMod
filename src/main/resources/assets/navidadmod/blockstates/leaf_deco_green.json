@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "navidadmod:block/leaf_deco_green"
+  },
+  "lit=true": {
+   "model": "navidadmod:block/leaf_deco_green"
+  }
+ }
+}

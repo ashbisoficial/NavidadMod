@@ -57,6 +57,18 @@ public final class ModBlocks {
         }
     }
 
+    /** Bloques de hojas decorables (verde y nevado). */
+    public static final Map<String, RegistryObject<Block>> LEAF_DECOS = new LinkedHashMap<>();
+
+    static {
+        for (String n : new String[]{"leaf_deco_green", "leaf_deco_snow"}) {
+            LEAF_DECOS.put(n, BLOCKS.register(n, () -> new com.ashbis.navidadmod.block.LeafDecoBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.3F).sound(SoundType.GRASS)
+                            .noOcclusion().lightLevel(s -> s.getValue(ChristmasTreeBlock.LIT) ? 12 : 0)
+                            .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+        }
+    }
+
     public static final RegistryObject<Block> STAR = BLOCKS.register("christmas_star",
             () -> new StarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD)
                     .strength(0.5F).sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 12)));

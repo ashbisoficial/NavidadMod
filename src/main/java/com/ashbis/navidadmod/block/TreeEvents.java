@@ -21,7 +21,8 @@ public final class TreeEvents {
         Player player = event.getEntity();
         Level level = player.level();
         BlockPos pos = event.getPos();
-        if (!(level.getBlockState(pos).getBlock() instanceof ChristmasTreeBlock)
+        if (!(level.getBlockState(pos).getBlock() instanceof ChristmasTreeBlock
+                || level.getBlockState(pos).getBlock() instanceof LeafDecoBlock)
                 || !(level.getBlockEntity(pos) instanceof TreeBlockEntity tree)) {
             return;
         }
