@@ -412,7 +412,8 @@ LIGHT_ORN = [('lights_warm', 'Luces para Árbol Cálidas', 'Warm Tree Lights', [
 
 _LC = [('red', 'Rojas', 'Red', 'red', 'red_dye'), ('green', 'Verdes', 'Green', 'lime', 'green_dye'),
        ('blue', 'Azules', 'Blue', 'blue', 'blue_dye'), ('purple', 'Moradas', 'Purple', 'purple', 'purple_dye'),
-       ('pink', 'Rosas', 'Pink', 'pink', 'pink_dye'), ('white', 'Blancas', 'White', 'white', 'white_dye')]
+       ('pink', 'Rosas', 'Pink', 'pink', 'pink_dye'), ('white', 'Blancas', 'White', 'white', 'white_dye'),
+       ('orange', 'Naranjas', 'Orange', 'orange', 'orange_dye')]
 for (k, es, en, col, dye) in _LC:
     LIGHT_ORN.append((f'lights_{k}', f'Luces para Árbol {es}', f'{en} Tree Lights', [col] * 5,
                       ['string', 'glowstone_dust', dye]))
@@ -524,20 +525,41 @@ m.b(6.2, 12.8, 5.4, 7.1, 13.5, 5.5, 'black'); m.b(8.9, 12.8, 5.4, 9.8, 13.5, 5.5
 m.b(5, 14, 5, 11, 16, 11, 'black'); m.b(4.9, 14, 4.9, 11.1, 14.8, 11.1, 'gold')
 deco('nutcracker', False, 0, 'Cascanueces', 'Nutcracker', m,
      shaped('navidadmod:nutcracker', 1, ['B', 'R', 'N'], {'B': mc('black_wool'), 'R': mc('red_wool'), 'N': mc('gold_nugget')}))
-# --- Wreath (pared)
-m = M()
-for (a, b2) in (((4, 12, 13), (12, 14, 16)), ((4, 2, 13), (12, 4, 16)), ((2, 4, 13), (4, 12, 16)), ((12, 4, 13), (14, 12, 16)),
-                ((3, 3, 13), (4, 4, 16)), ((12, 3, 13), (13, 4, 16)), ((3, 12, 13), (4, 13, 16)), ((12, 12, 13), (13, 13, 16))):
-    m.b(*a, *b2, 'leaf_dark')
-for (a, b2) in (((4.5, 11.5, 12.6), (11.5, 13.5, 13)), ((4.5, 2.5, 12.6), (11.5, 4.5, 13)),
-                ((2.5, 4.5, 12.6), (4.5, 11.5, 13)), ((11.5, 4.5, 12.6), (13.5, 11.5, 13))):
-    m.b(*a, *b2, 'leaf')
-for (x, y) in ((3, 8), (13, 7), (8, 13), (6, 12.8)):
-    m.b(x - .5, y - .5, 12.2, x + .5, y + .5, 12.6, 'red')
-m.b(5.5, 1, 12, 8, 3.5, 12.6, 'red'); m.b(8, 1, 12, 10.5, 3.5, 12.6, 'red'); m.b(7.3, 1.7, 11.8, 8.7, 3, 12.2, 'red_d')
-m.b(6, 0, 12.2, 7, 1.5, 12.6, 'red_d'); m.b(9, 0, 12.2, 10, 1.5, 12.6, 'red_d')
-deco('wreath', True, 0, 'Corona Navideña', 'Christmas Wreath', m,
-     shaped('navidadmod:wreath', 1, ['LLL', 'LBL', 'LLL'], {'L': mc('spruce_leaves'), 'B': mc('sweet_berries')}))
+# --- Wreath (pared) en 6 acabados: normal, nevado, blanco, rosado, celeste, negro
+WREATH_PAL = [
+    ('wreath', 'Corona Navideña', 'Christmas Wreath', ('leaf_dark', 'leaf', 'red', 'red', 'red_d'), False, None),
+    ('wreath_snow', 'Corona Navideña Nevada', 'Snowy Christmas Wreath', ('leaf_dark', 'leaf', 'red', 'red', 'red_d'), True, 'snowball'),
+    ('wreath_white', 'Corona Navideña Blanca', 'White Christmas Wreath', ('silver', 'white', 'red', 'red', 'red_d'), False, 'white_dye'),
+    ('wreath_pink', 'Corona Navideña Rosada', 'Pink Christmas Wreath', ('pink_d', 'pink', 'white', 'white', 'silver'), False, 'pink_dye'),
+    ('wreath_light_blue', 'Corona Navideña Celeste', 'Light Blue Christmas Wreath', ('light_blue_d', 'light_blue', 'white', 'white', 'silver'), False, 'light_blue_dye'),
+    ('wreath_black', 'Corona Navideña Negra', 'Black Christmas Wreath', ('dark_gray', 'black', 'gold', 'gold', 'gold_d'), False, 'black_dye'),
+]
+
+
+def wreath_wall(pal, snowy):
+    dk, lf, bry, bow, bowd = pal
+    m = M()
+    for (a, b2) in (((4, 12, 13), (12, 14, 16)), ((4, 2, 13), (12, 4, 16)), ((2, 4, 13), (4, 12, 16)), ((12, 4, 13), (14, 12, 16)),
+                    ((3, 3, 13), (4, 4, 16)), ((12, 3, 13), (13, 4, 16)), ((3, 12, 13), (4, 13, 16)), ((12, 12, 13), (13, 13, 16))):
+        m.b(*a, *b2, dk)
+    for (a, b2) in (((4.5, 11.5, 12.6), (11.5, 13.5, 13)), ((4.5, 2.5, 12.6), (11.5, 4.5, 13)),
+                    ((2.5, 4.5, 12.6), (4.5, 11.5, 13)), ((11.5, 4.5, 12.6), (13.5, 11.5, 13))):
+        m.b(*a, *b2, lf)
+    if snowy:
+        for (a, b2) in (((4.5, 13.3, 12.4), (8, 14.2, 13)), ((9, 13.3, 12.4), (12, 14.2, 13)), ((2.3, 10, 12.4), (3.2, 12, 13)),
+                        ((12.8, 9, 12.4), (13.7, 11, 13)), ((5, 4.2, 12.4), (7, 4.8, 13))):
+            m.b(*a, *b2, 'white')
+    for (x, y) in ((3, 8), (13, 7), (8, 13), (6, 12.8)):
+        m.b(x - .5, y - .5, 12.2, x + .5, y + .5, 12.6, bry)
+    m.b(5.5, 1, 12, 8, 3.5, 12.6, bow); m.b(8, 1, 12, 10.5, 3.5, 12.6, bow); m.b(7.3, 1.7, 11.8, 8.7, 3, 12.2, bowd)
+    m.b(6, 0, 12.2, 7, 1.5, 12.6, bowd); m.b(9, 0, 12.2, 10, 1.5, 12.6, bowd)
+    return m
+
+
+for (wn, wes, wen, wpal, wsn, wdye) in WREATH_PAL:
+    deco(wn, True, 0, wes, wen, wreath_wall(wpal, wsn),
+         shaped('navidadmod:wreath', 1, ['LLL', 'LBL', 'LLL'], {'L': mc('spruce_leaves'), 'B': mc('sweet_berries')}) if wdye is None else
+         shapeless(f'navidadmod:{wn}', 1, ['navidadmod:wreath', mc(wdye)]))
 # --- Garland (pared)
 m = M()
 for (x1, y1, x2, y2) in ((0, 12, 3, 14), (3, 10.5, 6, 12.5), (6, 9, 10, 11), (10, 10.5, 13, 12.5), (13, 12, 16, 14)):
@@ -798,8 +820,9 @@ DOOR_EN = dict(oak='Oak', spruce='Spruce', birch='Birch', jungle='Jungle', acaci
                mangrove='Mangrove', cherry='Cherry', bamboo='Bamboo', crimson='Crimson', warped='Warped', iron='Iron')
 
 
-def wreath_door_model():
+def wreath_door_model(pal=('leaf_dark', 'leaf', 'red', 'red', 'red_d'), snowy=False):
     """Corona a ambos lados del panel de la puerta (panel base en x 0..3; se rota con la misma 'y' que la puerta)."""
+    dk, lf, bry, bow_c, bowd = pal
     m = M()
     for side in ('in', 'out'):
         if side == 'in':
@@ -808,14 +831,17 @@ def wreath_door_model():
             base = (-1.0, 0.0); over = (-1.4, -1.0); berry = (-1.9, -1.4); bow = (-2.0, -1.4)
         rects = ((4, 12, 12, 14), (4, 2, 12, 4), (2, 4, 4, 12), (12, 4, 14, 12), (3, 3, 4, 4), (12, 3, 13, 4), (3, 12, 4, 13), (12, 12, 13, 13))
         for (z1, y1, z2, y2) in rects:
-            m.b(base[0], y1, z1, base[1], y2, z2, 'leaf_dark')
+            m.b(base[0], y1, z1, base[1], y2, z2, dk)
         for (z1, y1, z2, y2) in ((4.5, 11.5, 11.5, 13.5), (4.5, 2.5, 11.5, 4.5), (2.5, 4.5, 4.5, 11.5), (11.5, 4.5, 13.5, 11.5)):
-            m.b(over[0], y1, z1, over[1], y2, z2, 'leaf')
+            m.b(over[0], y1, z1, over[1], y2, z2, lf)
         for (z, y) in ((3, 8), (13, 7), (8, 13), (6, 12.8), (10.5, 3.2), (4.5, 3.8)):
-            m.b(berry[0], y - .5, z - .5, berry[1], y + .5, z + .5, 'red')
-        m.b(bow[0], 0.8, 5.5, bow[1], 3.4, 8, 'red'); m.b(bow[0], 0.8, 8, bow[1], 3.4, 10.5, 'red')
-        m.b(bow[0], 1.5, 7.3, bow[1], 2.8, 8.7, 'red_d')
-        m.b(bow[0], 0, 6, bow[1], 1.2, 7, 'red_d'); m.b(bow[0], 0, 9, bow[1], 1.2, 10, 'red_d')
+            m.b(berry[0], y - .5, z - .5, berry[1], y + .5, z + .5, bry)
+        m.b(bow[0], 0.8, 5.5, bow[1], 3.4, 8, bow_c); m.b(bow[0], 0.8, 8, bow[1], 3.4, 10.5, bow_c)
+        m.b(bow[0], 1.5, 7.3, bow[1], 2.8, 8.7, bowd)
+        m.b(bow[0], 0, 6, bow[1], 1.2, 7, bowd); m.b(bow[0], 0, 9, bow[1], 1.2, 10, bowd)
+        if snowy:
+            for (z1, y1, z2, y2) in ((4.5, 13.3, 8, 14.2), (9, 13.3, 12, 14.2), (2.3, 10, 3.2, 12), (12.8, 9, 13.7, 11)):
+                m.b(over[0] - .1 if side == 'out' else over[0], y1, z1, over[1] + .1 if side == 'in' else over[1], y2, z2, 'white')
     return m
 
 
@@ -1119,6 +1145,39 @@ KITTENS = [('black', 'Negro', 'Black', kitten('black', 'dark_gray', 'dark_gray',
 for (k, es, en, mod, wools) in KITTENS:
     deco(f'kitten_{k}', False, 0, f'Gatito {es}', f'{en} Kitten', mod,
          shapeless(f'navidadmod:kitten_{k}', 1, [mc(wools[0]), mc(wools[1]), mc('string'), mc('cod')]))
+def dog(body, belly, ear, spots=None, hat=False, scarf=None, collar='red'):
+    m = M()
+    m.b(4, 0, 4.5, 12, 7, 11.5, body); m.b(5.5, 0, 4.3, 10.5, 5.5, 4.5, belly)
+    m.b(3.5, 6, 2.5, 12.5, 13, 9.5, body)
+    m.b(5.5, 6.3, 1, 10.5, 9.8, 2.5, belly); m.b(7, 8.8, 0.7, 9, 9.9, 1, 'black'); m.b(7.3, 6.4, 0.9, 8.7, 7.2, 1.1, 'pink')
+    m.b(2, 6.5, 3.2, 3.6, 12.8, 6.8, ear); m.b(12.4, 6.5, 3.2, 14, 12.8, 6.8, ear)
+    m.b(4.8, 10, 2.4, 6.2, 11.6, 2.5, 'black'); m.b(9.8, 10, 2.4, 11.2, 11.6, 2.5, 'black')
+    m.b(5.2, 10.9, 2.3, 5.7, 11.4, 2.4, 'white'); m.b(10.2, 10.9, 2.3, 10.7, 11.4, 2.4, 'white')
+    m.b(1.5, 7.3, 2.4, 4.5, 7.7, 2.5, 'black'); m.b(11.5, 7.3, 2.4, 14.5, 7.7, 2.5, 'black')
+    m.b(11.3, 0.5, 10, 13.2, 9.5, 12, body); m.b(11.3, 8.5, 10, 13.2, 9.8, 12, belly)
+    m.b(5, 0, 3.5, 7, 1.5, 4.8, belly); m.b(9, 0, 3.5, 11, 1.5, 4.8, belly)
+    if collar:
+        m.b(3.7, 5.6, 2.7, 12.3, 6.4, 9.3, collar); m.b(7.4, 4.6, 2.6, 8.6, 5.8, 3.0, 'gold')
+    if spots:
+        for (x1, y1, z1, x2, y2, z2) in ((4.5, 3, 4.4, 6.5, 5, 4.6), (9, 1.5, 4.4, 11, 3.5, 4.6), (4.3, 4.5, 11.4, 6.3, 6.5, 11.6),
+                                         (10.3, 11.4, 5, 12.4, 12.6, 8), (4.2, 11.4, 5, 6.2, 12.6, 7.5), (7, 11.5, 2.4, 8.4, 12.9, 2.5)):
+            m.b(x1, y1, z1, x2, y2, z2, spots)
+    if scarf:
+        m.b(3.4, 5.5, 3.6, 12.6, 7, 10.6, scarf); m.b(9.5, 2.5, 3.5, 11.2, 6, 5, scarf)
+    if hat:
+        m.b(4, 13, 3, 12, 15, 9, 'red'); m.b(3.8, 12.7, 2.8, 12.2, 13.6, 9.2, 'white'); m.b(10.5, 14.5, 4.5, 13.5, 16, 7.5, 'red'); m.b(12.5, 14.6, 5.5, 14, 16, 7, 'white')
+    return m
+
+
+DOGS = [('golden', 'Dorado', 'Golden', dog('tan', 'white', 'tabby'), ['yellow_wool', 'white_wool']),
+        ('brown', 'Café', 'Brown', dog('brown', 'tan', 'wood_dark'), ['brown_wool', 'white_wool']),
+        ('white', 'Blanco', 'White', dog('white', 'snow', 'silver', collar='blue'), ['white_wool', 'white_wool']),
+        ('black', 'Negro', 'Black', dog('black', 'dark_gray', 'dark_gray', collar='gold'), ['black_wool', 'black_wool']),
+        ('dalmatian', 'Dálmata', 'Dalmatian', dog('white', 'white', 'black', spots='black', collar='red'), ['white_wool', 'black_wool']),
+        ('santa', 'Navideño', 'Christmas', dog('tan', 'white', 'tabby', hat=True, scarf='green', collar=None), ['yellow_wool', 'red_wool'])]
+for (k, es, en, mod, wools) in DOGS:
+    deco(f'dog_{k}', False, 0, f'Perrito {es}', f'{en} Puppy', mod,
+         shapeless(f'navidadmod:dog_{k}', 1, [mc(wools[0]), mc(wools[1]), mc('string'), mc('bone')]))
 PLUSH = [('sheep', animal_sheep(), 'Oveja', 'Sheep', 'white_wool', 'mutton'), ('cow', animal_cow(), 'Vaca', 'Cow', 'white_wool', 'leather'),
          ('pig', animal_pig(), 'Cerdito', 'Piggy', 'pink_wool', 'porkchop'), ('chicken', animal_chicken(), 'Gallina', 'Chicken', 'white_wool', 'feather'),
          ('wolf', animal_wolf(), 'Lobito', 'Wolf Pup', 'gray_wool', 'bone'), ('panda', animal_panda(), 'Panda', 'Panda', 'white_wool', 'bamboo'),
@@ -1130,7 +1189,7 @@ for (n, mod, es, en, wool, extra) in PLUSH:
     deco(f'{n}_plush', False, 0, f'Peluche {es}', f'{en} Plush', mod,
          shapeless(f'navidadmod:{n}_plush', 1, [mc(wool), mc(wool), mc('string'), mc(extra)]))
 EXTRA_PRIZES = {
-    'pink': [f'kitten_{k[0]}' for k in KITTENS] + [f'{p[0]}_plush' for p in PLUSH if p[0] not in ('penguin', 'polar_bear')],
+    'pink': [f'dog_{k[0]}' for k in DOGS] + [f'kitten_{k[0]}' for k in KITTENS] + [f'{p[0]}_plush' for p in PLUSH if p[0] not in ('penguin', 'polar_bear')],
     'purple': ['kitten_black', 'kitten_siamese', 'fox_plush', 'panda_plush', 'globe_santa', 'globe_reindeer', 'globe_tree'],
     'blue': ['globe_penguin', 'globe_polar_bear', 'globe_snowman', 'globe_wolf', 'lights_cool', 'glow_orb'],
     'green': ['globe_sheep', 'globe_pig', 'globe_cow', 'globe_chicken', 'kitten_gray', 'sheep_plush'],
@@ -1312,6 +1371,35 @@ tall('lamp_post_green', 'Farol Navideño Verde', 'Green Christmas Lamp Post', la
      shaped('navidadmod:lamp_post_green', 1, ['L', 'I', 'G'], {'L': mc('lantern'), 'I': mc('iron_ingot'), 'G': mc('green_dye')}), 15)
 tall('lamp_post_candy', 'Farol Navideño de Caramelo', 'Candy Christmas Lamp Post', lamp('red', 'red_d', 'white'),
      shaped('navidadmod:lamp_post_candy', 1, ['L', 'I', 'R'], {'L': mc('lantern'), 'I': mc('iron_ingot'), 'R': mc('red_dye')}), 15)
+
+
+# --- Luces cascada largas (3 bloques, colgadas de una pared): hilos con bolitas como gotas de lluvia
+def cascade(beads):
+    m = M()
+    m.b(0, 46.4, 13.4, 16, 48, 15.2, 'dark_gray')
+    cols = [(1.2, 44, 0), (3.4, 36, 2), (5.6, 42, 1), (7.8, 33, 3), (10, 45, 0), (12.2, 38, 2), (14.4, 41, 1)]
+    for (x, ln, off) in cols:
+        m.b(x + .45, 46.4 - ln, 14.1, x + .75, 46.4, 14.5, 'black')
+        y = 44.2
+        i = off
+        while y > 46.4 - ln + 1:
+            c = beads[i % len(beads)]
+            m.b(x - .35, y - 1.5, 13.7, x + 1.55, y + .4, 14.9, c)
+            y -= 3.7
+            i += 1
+        # gota final alargada
+        m.b(x - .05, 46.4 - ln - 1.2, 13.9, x + 1.25, 46.4 - ln + .8, 14.7, beads[(i + 1) % len(beads)])
+    return m
+
+
+CASCADES = [('warm', 'Cálidas', 'Warm', ['flame', 'yellow', 'orange']), ('cool', 'Frías', 'Cool', ['white', 'light_blue', 'cyan']),
+            ('red', 'Rojas', 'Red', ['red', 'red_d', 'white']), ('green', 'Verdes', 'Green', ['lime', 'green', 'white']),
+            ('blue', 'Azules', 'Blue', ['blue', 'light_blue', 'white']), ('purple', 'Moradas', 'Purple', ['purple', 'pink', 'white']),
+            ('pink', 'Rosas', 'Pink', ['pink', 'white', 'pink_d']), ('white', 'Blancas', 'White', ['white', 'silver', 'white']),
+            ('orange', 'Naranjas', 'Orange', ['orange', 'flame', 'yellow'])]
+for (k, es, en, beads) in CASCADES:
+    tall(f'cascade_{k}', f'Cascada de Luces {es}', f'{en} Light Cascade', cascade(beads),
+         shapeless(f'navidadmod:cascade_{k}', 1, [f'navidadmod:icicles_{k}', f'navidadmod:icicles_{k}', mc('string'), mc('glowstone_dust')]), 10)
 
 
 # --- Bastones gigantes de 3 bloques
@@ -1632,7 +1720,8 @@ def main():
     wj(os.path.join(DATA, 'recipes', 'christmas_star.json'),
        shaped(f'{MOD}:christmas_star', 1, [' N ', 'NGN', ' N '], {'N': mc('gold_nugget'), 'G': mc('glowstone_dust')}))
     # --- puertas con corona
-    wj(os.path.join(bm, 'wreath_door.json'), wreath_door_model().js())
+    for i, (wn, _es, _en, wpal, wsn, _d) in enumerate(WREATH_PAL):
+        wj(os.path.join(bm, f'wreath_door_{i}.json'), wreath_door_model(wpal, wsn).js())
     import copy
     oak = json.load(open(os.path.join(ROOT, 'tools/oak_door_blockstate.json'), encoding='utf-8'))['variants']
     for d in DOORS:
@@ -1644,9 +1733,10 @@ def main():
             if var.get('y'): apply['y'] = var['y']
             parts.append({'when': when, 'apply': apply})
             if when['half'] == 'upper':
-                ap = {'model': f'{MOD}:block/wreath_door'}
-                if var.get('y'): ap['y'] = var['y']
-                parts.append({'when': when, 'apply': ap})
+                for i in range(len(WREATH_PAL)):
+                    ap = {'model': f'{MOD}:block/wreath_door_{i}'}
+                    if var.get('y'): ap['y'] = var['y']
+                    parts.append({'when': dict(when, variant=str(i)), 'apply': ap})
         wj(os.path.join(bs, f'wreath_{d}_door.json'), {'multipart': parts})
         both(f'block.{MOD}.wreath_{d}_door', f'Puerta de {DOOR_ES[d]} con Corona', f'{DOOR_EN[d]} Door with Wreath')
         item = 'minecraft:iron_door' if d == 'iron' else f'minecraft:{d}_door'
@@ -1655,7 +1745,9 @@ def main():
             {"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
              "entries": [{"type": "minecraft:item", "conditions": [lower], "name": item}]},
             {"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
-             "entries": [{"type": "minecraft:item", "conditions": [lower], "name": f'{MOD}:wreath'}]}]})
+             "entries": [{"type": "minecraft:item", "name": f'{MOD}:{wn_}',
+                          "conditions": [{"condition": "minecraft:block_state_property", "block": f'{MOD}:wreath_{d}_door',
+                                          "properties": {"half": "lower", "variant": str(i_)}}]} for i_, (wn_, *_r) in enumerate(WREATH_PAL)]}]})
     allv = [f'{MOD}:wreath_{d}_door' for d in DOORS]
     tg = os.path.join(RES, 'data/minecraft/tags/blocks')
     wj(os.path.join(tg, 'doors.json'), {"replace": False, "values": allv})

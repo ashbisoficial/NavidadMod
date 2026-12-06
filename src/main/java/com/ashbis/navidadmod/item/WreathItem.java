@@ -17,8 +17,11 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Corona: en una puerta se cuelga de ella (y sigue su movimiento); en una pared se coloca como decoracion. */
 public class WreathItem extends BlockItem {
-    public WreathItem(Block block, Properties props) {
+    private final int variant;
+
+    public WreathItem(Block block, Properties props, int variant) {
         super(block, props);
+        this.variant = variant;
     }
 
     @Override
@@ -35,7 +38,7 @@ public class WreathItem extends BlockItem {
             if (!level.getBlockState(lower.above()).is(st.getBlock()) || !level.getBlockState(lower).is(st.getBlock())) {
                 return InteractionResult.PASS;
             }
-            WreathDoorBlock.swap(level, lower, wreathDoor);
+            WreathDoorBlock.swap(level, lower, wreathDoor, variant);
             level.playSound(null, lower, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (ctx.getPlayer() == null || !ctx.getPlayer().getAbilities().instabuild) {
                 stack.shrink(1);

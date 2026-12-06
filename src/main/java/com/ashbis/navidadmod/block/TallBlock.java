@@ -42,6 +42,11 @@ public class TallBlock extends Block {
         return spec.parts();
     }
 
+    /** Cascadas de luces: se cuelgan de una pared desde el bloque clickeado hacia abajo y no tienen colision. */
+    public boolean isCascade() {
+        return spec.name().startsWith("cascade_");
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, PART);
@@ -49,6 +54,14 @@ public class TallBlock extends Block {
 
     @Override
     public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) {
+        if (isCascade()) {
+            return switch (s.getValue(FACING)) {
+                case EAST -> Block.box(0, 0, 0, 3, 16, 16);
+                case SOUTH -> Block.box(0, 0, 0, 16, 16, 3);
+                case WEST -> Block.box(13, 0, 0, 16, 16, 16);
+                default -> Block.box(0, 0, 13, 16, 16, 16);
+            };
+        }
         VoxelShape sh = shapes[Math.min(s.getValue(PART), 2)];
         return sh == null ? Block.box(4, 0, 4, 12, 16, 12) : sh;
     }

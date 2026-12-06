@@ -13,6 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
@@ -23,6 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
  * Agachado + mano vacia: quita la corona y devuelve la puerta normal.
  */
 public class WreathDoorBlock extends DoorBlock {
+    /** Acabado de la corona: 0 normal, 1 nevada, 2 blanca, 3 rosada, 4 celeste, 5 negra. */
+    public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 5);
+
     private final Block vanilla;
 
     public WreathDoorBlock(Properties props, Block vanilla, BlockSetType type) {
@@ -30,12 +35,18 @@ public class WreathDoorBlock extends DoorBlock {
         this.vanilla = vanilla;
     }
 
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(VARIANT);
+    }
+
     public Block vanilla() {
         return vanilla;
     }
 
     /** Cambia las dos mitades de una puerta por 'target' conservando facing/open/hinge/powered. */
-    public static void swap(Level level, BlockPos lower, Block target) {
+    public static void swap(Level level, BlockPos lower, Block target, int variant) {
         for (int i = 0; i < 2; i++) {
             BlockPos p = lower.above(i);
             BlockState old = level.getBlockState(p);
@@ -45,6 +56,9 @@ public class WreathDoorBlock extends DoorBlock {
                     .setValue(DoorBlock.HINGE, old.getValue(DoorBlock.HINGE))
                     .setValue(DoorBlock.POWERED, old.getValue(DoorBlock.POWERED))
                     .setValue(DoorBlock.HALF, old.getValue(DoorBlock.HALF));
+            if (st.hasProperty(VARIANT)) {
+                st = st.setValue(VARIANT, variant);
+            }
             level.setBlock(p, st, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
     }
@@ -55,8 +69,9 @@ public class WreathDoorBlock extends DoorBlock {
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
             if (!level.isClientSide) {
                 BlockPos lower = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
-                swap(level, lower, vanilla);
-                Block.popResource(level, lower, new ItemStack(ModItems.WREATH.get()));
+                int variant = state.getValue(VARIANT);
+                swap(level, lower, vanilla, 0);
+                Block.popResource(level, lower, new ItemStack(ModItems.WREATH_ITEMS.get(variant).get()));
                 level.playSound(null, lower, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);

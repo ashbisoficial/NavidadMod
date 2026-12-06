@@ -24,9 +24,11 @@ public class TallItem extends BlockItem {
         if (!ctx.canPlace()) {
             return InteractionResult.FAIL;
         }
+        // las cascadas cuelgan hacia abajo desde el bloque clickeado; el resto crece hacia arriba
+        BlockPos origin = tall.isCascade() ? pos.below(tall.parts() - 1) : pos;
         for (int i = 0; i < tall.parts(); i++) {
-            BlockPos p = pos.above(i);
-            if (level.isOutsideBuildHeight(p) || (i > 0 && !level.getBlockState(p).canBeReplaced())) {
+            BlockPos p = origin.above(i);
+            if (level.isOutsideBuildHeight(p) || (!p.equals(pos) && !level.getBlockState(p).canBeReplaced())) {
                 return InteractionResult.FAIL;
             }
         }
@@ -36,7 +38,7 @@ public class TallItem extends BlockItem {
         }
         if (!level.isClientSide) {
             for (int i = 0; i < tall.parts(); i++) {
-                level.setBlock(pos.above(i), base.setValue(TallBlock.PART, i), Block.UPDATE_ALL);
+                level.setBlock(origin.above(i), base.setValue(TallBlock.PART, i), Block.UPDATE_ALL);
             }
             level.playSound(null, pos, base.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.9F);
             if (ctx.getPlayer() == null || !ctx.getPlayer().getAbilities().instabuild) {

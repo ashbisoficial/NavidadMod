@@ -34,16 +34,87 @@
    "entries": [
     {
      "type": "minecraft:item",
+     "name": "navidadmod:wreath",
      "conditions": [
       {
        "condition": "minecraft:block_state_property",
        "block": "navidadmod:wreath_iron_door",
        "properties": {
-        "half": "lower"
+        "half": "lower",
+        "variant": "0"
        }
       }
-     ],
-     "name": "navidadmod:wreath"
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_snow",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_iron_door",
+       "properties": {
+        "half": "lower",
+        "variant": "1"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_white",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_iron_door",
+       "properties": {
+        "half": "lower",
+        "variant": "2"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_pink",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_iron_door",
+       "properties": {
+        "half": "lower",
+        "variant": "3"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_light_blue",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_iron_door",
+       "properties": {
+        "half": "lower",
+        "variant": "4"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_black",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_iron_door",
+       "properties": {
+        "half": "lower",
+        "variant": "5"
+       }
+      }
+     ]
     }
    ]
   }

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "navidadmod:wreath"
+  },
+  {
+   "item": "minecraft:pink_dye"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:wreath_pink",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:glowstone_dust"
+  },
+  {
+   "item": "minecraft:orange_dye"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:lights_orange",
+  "count": 2
+ }
+}

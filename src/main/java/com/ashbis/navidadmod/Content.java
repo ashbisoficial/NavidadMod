@@ -6,7 +6,7 @@ public final class Content {
     private Content() {}
 
     public static final String[] GIFTS = {"red", "green", "blue", "gold", "purple", "pink"};
-    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "lights_red", "lights_green", "lights_blue", "lights_purple", "lights_pink", "lights_white", "garland_berries", "garland_gold", "garland_snow", "garland_tinsel", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot"};
+    public static final String[] ORNAMENTS = {"ball_red", "ball_blue", "ball_green", "ball_purple", "ball_pink", "ball_white", "ball_gold", "ball_silver", "lights_warm", "lights_cool", "lights_multi", "lights_red", "lights_green", "lights_blue", "lights_purple", "lights_pink", "lights_white", "lights_orange", "garland_berries", "garland_gold", "garland_snow", "garland_tinsel", "candy_cane", "bell", "snowflake", "gingerbread", "holly", "cat", "capsule", "bat", "monster", "robot"};
 
     public static final DecoSpec[] DECOS = {
         new DecoSpec("snowman", false, 0, false, 0.5, 0.0, 2.5, 15.5, 16.0, 13),
@@ -14,6 +14,11 @@ public final class Content {
         new DecoSpec("reindeer", false, 0, false, 4, 0.0, 0.4, 12, 16.0, 14),
         new DecoSpec("nutcracker", false, 0, false, 3, 0.0, 4, 13, 16.0, 12),
         new DecoSpec("wreath", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
+        new DecoSpec("wreath_snow", true, 0, false, 2, 0.0, 11.8, 14, 14.2, 16.0),
+        new DecoSpec("wreath_white", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
+        new DecoSpec("wreath_pink", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
+        new DecoSpec("wreath_light_blue", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
+        new DecoSpec("wreath_black", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
         new DecoSpec("garland", true, 0, false, 0.0, 9, 12.1, 16.0, 14, 16.0),
         new DecoSpec("stocking", true, 0, false, 5.5, 3, 12.8, 12, 15.5, 15.2),
         new DecoSpec("fairy_lights", true, 9, false, 0.0, 9.8, 14.4, 16.0, 13.5, 16.0),
@@ -57,6 +62,8 @@ public final class Content {
         new DecoSpec("icicles_pink", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
         new DecoSpec("lights_white", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
         new DecoSpec("icicles_white", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
+        new DecoSpec("lights_orange", true, 10, false, 0.0, 9.8, 14.4, 16.0, 13.6, 16.0),
+        new DecoSpec("icicles_orange", true, 10, false, 0.0, 2.4, 14.8, 16.0, 15, 16.0),
         new DecoSpec("garland_block_classic", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
         new DecoSpec("garland_block_snow", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
         new DecoSpec("garland_block_gold", false, 0, false, 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
@@ -86,6 +93,12 @@ public final class Content {
         new DecoSpec("kitten_white", false, 0, false, 1.5, 0.0, 2.3, 14.5, 15.5, 12),
         new DecoSpec("kitten_siamese", false, 0, false, 1.5, 0.0, 2.3, 14.5, 15.5, 12),
         new DecoSpec("kitten_santa", false, 0, false, 1.5, 0.0, 2.3, 14.5, 16.0, 12),
+        new DecoSpec("dog_golden", false, 0, false, 1.5, 0.0, 0.7, 14.5, 13, 12),
+        new DecoSpec("dog_brown", false, 0, false, 1.5, 0.0, 0.7, 14.5, 13, 12),
+        new DecoSpec("dog_white", false, 0, false, 1.5, 0.0, 0.7, 14.5, 13, 12),
+        new DecoSpec("dog_black", false, 0, false, 1.5, 0.0, 0.7, 14.5, 13, 12),
+        new DecoSpec("dog_dalmatian", false, 0, false, 1.5, 0.0, 0.7, 14.5, 13, 12),
+        new DecoSpec("dog_santa", false, 0, false, 1.5, 0.0, 0.7, 14.5, 16.0, 12),
         new DecoSpec("sheep_plush", false, 0, false, 3.4, 0.0, 0.7, 12.6, 13, 13.0),
         new DecoSpec("cow_plush", false, 0, false, 3, 0.0, 0.0, 13.1, 13, 14.0),
         new DecoSpec("pig_plush", false, 0, false, 3, 0.0, 0.1, 13, 11.5, 13.0),
@@ -117,6 +130,15 @@ public final class Content {
         new TallSpec("lamp_post_black", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
         new TallSpec("lamp_post_green", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
         new TallSpec("lamp_post_candy", 3, 15, new double[]{16.0, 16.0, 15.5}, new double[]{4, 6.2, 6.2}),
+        new TallSpec("cascade_warm", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_cool", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_red", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_green", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_blue", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_purple", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_pink", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_white", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
+        new TallSpec("cascade_orange", 3, 10, new double[]{16.0, 16.0, 16.0}, new double[]{7.95, 7.95, 8.0}),
         new TallSpec("candy_cane_giant_red", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
         new TallSpec("candy_cane_giant_green", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),
         new TallSpec("candy_cane_giant_blue", 3, 0, new double[]{16.0, 16.0, 12}, new double[]{4, 4, 8.0}),

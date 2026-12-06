@@ -126,7 +126,7 @@ public final class ModBlocks {
         }
         for (TallSpec spec : Content.TALLS) {
             TALLS.put(spec.name(), BLOCKS.register(spec.name(),
-                    () -> new TallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                    () -> new TallBlock(tallProps(spec)
                             .strength(0.8F).sound(SoundType.WOOL).noOcclusion()
                             .lightLevel(s -> s.getValue(TallBlock.PART) == spec.parts() - 1 ? spec.light() : 0), spec)));
         }
@@ -134,6 +134,11 @@ public final class ModBlocks {
             WREATH_DOORS.put(d.vanilla(), BLOCKS.register("wreath_" + d.name() + "_door",
                     () -> new WreathDoorBlock(BlockBehaviour.Properties.copy(d.vanilla()), d.vanilla(), d.type())));
         }
+    }
+
+    private static BlockBehaviour.Properties tallProps(TallSpec spec) {
+        BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED);
+        return spec.name().startsWith("cascade_") ? p.noCollission() : p;
     }
 
     private ModBlocks() {

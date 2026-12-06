@@ -151,6 +151,36 @@
     },
     {
      "type": "minecraft:item",
+     "name": "navidadmod:dog_golden",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:dog_brown",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:dog_white",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:dog_black",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:dog_dalmatian",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:dog_santa",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
      "name": "navidadmod:kitten_black",
      "weight": 2
     },

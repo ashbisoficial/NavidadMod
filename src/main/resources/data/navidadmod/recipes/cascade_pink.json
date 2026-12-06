@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "navidadmod:icicles_pink"
+  },
+  {
+   "item": "navidadmod:icicles_pink"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:glowstone_dust"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:cascade_pink",
+  "count": 1
+ }
+}

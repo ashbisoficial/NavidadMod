@@ -26,6 +26,9 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.STAR.get(), new Item.Properties()));
 
     public static RegistryObject<Item> WREATH;
+    /** coronas en orden de variante: normal, nevada, blanca, rosada, celeste, negra */
+    public static final java.util.List<RegistryObject<Item>> WREATH_ITEMS = new java.util.ArrayList<>();
+    private static final java.util.List<String> WREATH_NAMES = java.util.List.of("wreath", "wreath_snow", "wreath_white", "wreath_pink", "wreath_light_blue", "wreath_black");
     public static final RegistryObject<Item> SANTA_SLEIGH = ITEMS.register("santa_sleigh",
             () -> new SantaSleighItem(new Item.Properties()));
 
@@ -59,8 +62,12 @@ public final class ModItems {
             ITEMS.register("ornament_" + name, () -> new OrnamentItem(new Item.Properties()));
         }
         ModBlocks.DECOS.forEach((name, block) -> {
-            if (name.equals("wreath")) {
-                WREATH = ITEMS.register(name, () -> new WreathItem(block.get(), new Item.Properties()));
+            if (WREATH_NAMES.contains(name)) {
+                RegistryObject<Item> wr = ITEMS.register(name, () -> new WreathItem(block.get(), new Item.Properties(), WREATH_NAMES.indexOf(name)));
+                WREATH_ITEMS.add(wr);
+                if (name.equals("wreath")) {
+                    WREATH = wr;
+                }
             } else {
                 ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
             }

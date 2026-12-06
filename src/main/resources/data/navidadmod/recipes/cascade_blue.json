@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "navidadmod:icicles_blue"
+  },
+  {
+   "item": "navidadmod:icicles_blue"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:glowstone_dust"
+  }
+ ],
+ "result": {
+  "item": "navidadmod:cascade_blue",
+  "count": 1
+ }
+}

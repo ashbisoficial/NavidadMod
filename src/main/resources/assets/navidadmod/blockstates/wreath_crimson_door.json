@@ -62,10 +62,71 @@
     "facing": "east",
     "half": "upper",
     "hinge": "left",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door"
+    "model": "navidadmod:block/wreath_door_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5"
    }
   },
   {
@@ -85,10 +146,76 @@
     "facing": "east",
     "half": "upper",
     "hinge": "left",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 90
    }
   },
@@ -108,10 +235,71 @@
     "facing": "east",
     "half": "upper",
     "hinge": "right",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door"
+    "model": "navidadmod:block/wreath_door_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5"
    }
   },
   {
@@ -131,10 +319,76 @@
     "facing": "east",
     "half": "upper",
     "hinge": "right",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 270
    }
   },
@@ -202,10 +456,76 @@
     "facing": "north",
     "half": "upper",
     "hinge": "left",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 270
    }
   },
@@ -225,10 +545,71 @@
     "facing": "north",
     "half": "upper",
     "hinge": "left",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door"
+    "model": "navidadmod:block/wreath_door_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5"
    }
   },
   {
@@ -248,10 +629,76 @@
     "facing": "north",
     "half": "upper",
     "hinge": "right",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 270
    }
   },
@@ -272,10 +719,76 @@
     "facing": "north",
     "half": "upper",
     "hinge": "right",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 180
    }
   },
@@ -343,10 +856,76 @@
     "facing": "south",
     "half": "upper",
     "hinge": "left",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 90
    }
   },
@@ -367,10 +946,76 @@
     "facing": "south",
     "half": "upper",
     "hinge": "left",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 180
    }
   },
@@ -391,10 +1036,76 @@
     "facing": "south",
     "half": "upper",
     "hinge": "right",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 90
    }
   },
@@ -414,10 +1125,71 @@
     "facing": "south",
     "half": "upper",
     "hinge": "right",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door"
+    "model": "navidadmod:block/wreath_door_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5"
    }
   },
   {
@@ -485,10 +1257,76 @@
     "facing": "west",
     "half": "upper",
     "hinge": "left",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 180
    }
   },
@@ -509,10 +1347,76 @@
     "facing": "west",
     "half": "upper",
     "hinge": "left",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "left",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 270
    }
   },
@@ -533,10 +1437,76 @@
     "facing": "west",
     "half": "upper",
     "hinge": "right",
-    "open": "false"
+    "open": "false",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 180
    }
   },
@@ -557,10 +1527,76 @@
     "facing": "west",
     "half": "upper",
     "hinge": "right",
-    "open": "true"
+    "open": "true",
+    "variant": "0"
    },
    "apply": {
-    "model": "navidadmod:block/wreath_door",
+    "model": "navidadmod:block/wreath_door_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "hinge": "right",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_door_5",
     "y": 90
    }
   }
