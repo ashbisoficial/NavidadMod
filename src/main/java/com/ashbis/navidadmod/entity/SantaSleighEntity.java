@@ -143,6 +143,10 @@ public class SantaSleighEntity extends Entity {
             }
             return;
         }
+        fallDistance = 0;
+        for (Entity rider : getPassengers()) {
+            rider.fallDistance = 0;
+        }
         Player driver = getDriver();
         if (driver != null) {
             float diff = Mth.wrapDegrees(driver.getYRot() - getYRot());
