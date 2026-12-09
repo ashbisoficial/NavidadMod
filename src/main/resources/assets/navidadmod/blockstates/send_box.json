@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "navidadmod:block/send_box",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "navidadmod:block/send_box",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "navidadmod:block/send_box",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "navidadmod:block/send_box",
+   "y": 270
+  }
+ }
+}

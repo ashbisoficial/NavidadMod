@@ -579,6 +579,14 @@ m.b(5, 9.5, 3.8, 11, 11.5, 4, 'black'); m.b(6, 11.5, 3.7, 10, 12.3, 4, 'white')
 m.b(13, 9, 5, 13.6, 14, 6, 'gold'); m.b(13, 12.5, 5, 15.5, 14, 6, 'gold')
 deco('mailbox', False, 0, 'Buzón Navideño', 'Christmas Mailbox', m,
      shaped('navidadmod:mailbox', 1, ['RRR', 'I I', 'III'], {'R': mc('red_wool'), 'I': mc('iron_ingot')}))
+# --- Buzon de envio (suelo): caja de paquetes con flecha
+m = M()
+m.b(2, 0, 3, 14, 9, 13, 'wood'); m.b(2, 9, 3, 14, 10.5, 13, 'wood_dark')
+m.b(7.2, 0, 2.8, 8.8, 10.5, 3, 'gold'); m.b(2, 4.2, 2.8, 14, 5.4, 3, 'gold')
+m.b(5, 10.5, 5, 11, 11.5, 11, 'white'); m.b(7.4, 11.5, 6.5, 8.6, 12, 9.5, 'red')
+m.b(6.5, 11.5, 6.5, 9.5, 12, 7.2, 'red'); m.b(5.2, 11.5, 11, 10.8, 12, 11.2, 'gold')
+deco('send_box', False, 0, 'Buzón de Envío', 'Mail Sending Box', m,
+     shaped('navidadmod:send_box', 1, ['WWW', 'WCW', 'III'], {'W': mc('white_wool'), 'C': mc('chest'), 'I': mc('iron_ingot')}))
 # --- Stocking (pared)
 m = M()
 m.b(6, 6, 13, 10, 12, 15, 'red'); m.b(6, 3, 13, 12, 7, 15, 'red'); m.b(10, 3, 13, 12, 6, 15, 'white')

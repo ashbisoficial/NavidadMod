@@ -117,6 +117,9 @@ public final class ModBlocks {
                         if (spec.name().equals("stocking")) {
                             return new StockingBlock(props, spec);
                         }
+                        if (spec.name().equals("send_box")) {
+                            return new com.ashbis.navidadmod.mail.SendBoxBlock(props, spec);
+                        }
                         if (spec.name().equals("mailbox")) {
                             return new com.ashbis.navidadmod.mail.MailboxBlock(props, spec);
                         }

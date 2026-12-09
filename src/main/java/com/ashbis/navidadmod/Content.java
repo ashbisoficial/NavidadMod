@@ -21,6 +21,7 @@ public final class Content {
         new DecoSpec("wreath_black", true, 0, false, 2, 0.0, 11.8, 14, 14, 16.0),
         new DecoSpec("garland", true, 0, false, 0.0, 9, 12.1, 16.0, 14, 16.0),
         new DecoSpec("mailbox", false, 0, false, 3, 0.0, 3.7, 15.5, 14.5, 12),
+        new DecoSpec("send_box", false, 0, false, 2, 0.0, 2.8, 14, 12, 13),
         new DecoSpec("stocking", true, 0, false, 5.5, 3, 12.8, 12, 15.5, 15.2),
         new DecoSpec("fairy_lights", true, 9, false, 0.0, 9.8, 14.4, 16.0, 13.5, 16.0),
         new DecoSpec("snow_globe", false, 0, false, 2.8, 0.0, 2.8, 13.2, 13.6, 13.2),
