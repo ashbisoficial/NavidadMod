@@ -29,7 +29,19 @@ public final class ServerEvents {
                             c.getSource().sendSuccess(() -> Component.literal(
                                     "Nieve del servidor: " + (on ? "activada" : "desactivada")), false);
                             return 1;
-                        })));
+                        }))
+                .then(Commands.literal("tormenta")
+                        .then(Commands.literal("on").executes(c -> storm(c.getSource(), true)))
+                        .then(Commands.literal("off").executes(c -> storm(c.getSource(), false)))));
+    }
+
+    private static int storm(net.minecraft.commands.CommandSourceStack src, boolean on) {
+        ServerConfig.STORM_ENABLED.set(on);
+        ServerConfig.STORM_ENABLED.save();
+        ModNet.sendToAll();
+        src.sendSuccess(() -> Component.literal("Tormenta de nieve " + (on ? "activada" : "desactivada")
+                + " para todos." + (on && !ServerConfig.SNOW_ENABLED.get() ? " (la nieve esta apagada: usa /navidad nieve on)" : "")), true);
+        return 1;
     }
 
     private static int set(net.minecraft.commands.CommandSourceStack src, boolean on) {

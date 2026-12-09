@@ -49,18 +49,40 @@ public final class ChristmasAmbience {
         LocalPlayer player = mc.player;
         RandomSource r = level.random;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < density; i++) {
-            double x = player.getX() + (r.nextDouble() - 0.5) * 36.0;
-            double z = player.getZ() + (r.nextDouble() - 0.5) * 36.0;
-            double y = player.getY() + 4.0 + r.nextDouble() * 10.0;
+        boolean storm = com.ashbis.navidadmod.net.SnowState.serverStorm;
+        int count = storm ? Math.min(40, density * 4 + 8) : density;
+        double span = storm ? 28.0 : 36.0;
+        // viento de la tormenta: rafagas que cambian lentamente
+        double t = level.getGameTime() * 0.02;
+        double windX = storm ? 0.22 + 0.10 * Math.sin(t) : 0.0;
+        double windZ = storm ? 0.05 * Math.cos(t * 1.3) : 0.0;
+        for (int i = 0; i < count; i++) {
+            double x = player.getX() + (r.nextDouble() - 0.5) * span;
+            double z = player.getZ() + (r.nextDouble() - 0.5) * span;
+            double y = player.getY() + (storm ? 1.0 : 4.0) + r.nextDouble() * (storm ? 9.0 : 10.0);
             pos.set(x, y, z);
             // solo donde el cielo esta despejado sobre el copo (no dentro de cuevas ni techos)
             if (!level.canSeeSky(pos)) {
                 continue;
             }
             level.addParticle(ParticleTypes.SNOWFLAKE, x, y, z,
-                    (r.nextDouble() - 0.5) * 0.02, -0.04 - r.nextDouble() * 0.03, (r.nextDouble() - 0.5) * 0.02);
+                    windX + (r.nextDouble() - 0.5) * 0.02, (storm ? -0.08 : -0.04) - r.nextDouble() * 0.03,
+                    windZ + (r.nextDouble() - 0.5) * 0.02);
         }
+    }
+
+    @SubscribeEvent
+    public static void onFogDensity(ViewportEvent.RenderFog event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!com.ashbis.navidadmod.net.SnowState.serverStorm || !active(mc) || !ClientConfig.SOFT_FOG.get()
+                || event.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN
+                || !mc.level.canSeeSky(mc.player.blockPosition().above())) {
+            return;
+        }
+        // ventisca: se ve poco a lo lejos
+        event.setNearPlaneDistance(0.0F);
+        event.setFarPlaneDistance(Math.min(event.getFarPlaneDistance(), 40.0F));
+        event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -70,7 +92,7 @@ public final class ChristmasAmbience {
             return;
         }
         if (mc.level.canSeeSky(mc.player.blockPosition().above())) {
-            float t = 0.22F;
+            float t = com.ashbis.navidadmod.net.SnowState.serverStorm ? 0.6F : 0.22F;
             event.setRed(event.getRed() + (0.80F - event.getRed()) * t);
             event.setGreen(event.getGreen() + (0.90F - event.getGreen()) * t);
             event.setBlue(event.getBlue() + (1.00F - event.getBlue()) * t);
