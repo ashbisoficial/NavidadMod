@@ -132,12 +132,6 @@ public final class ModBlocks {
                         if (spec.name().equals("stocking")) {
                             return new StockingBlock(props, spec);
                         }
-                        if (spec.name().equals("send_box")) {
-                            return new com.ashbis.navidadmod.mail.SendBoxBlock(props, spec);
-                        }
-                        if (spec.name().equals("mailbox")) {
-                            return new com.ashbis.navidadmod.mail.MailboxBlock(props, spec);
-                        }
                         return spec.tint() ? new TintDecoBlock(props, spec) : new DecoBlock(props, spec);
                     });
             DECOS.put(spec.name(), ro);
@@ -147,9 +141,18 @@ public final class ModBlocks {
         }
         for (TallSpec spec : Content.TALLS) {
             TALLS.put(spec.name(), BLOCKS.register(spec.name(),
-                    () -> new TallBlock(tallProps(spec)
-                            .strength(0.8F).sound(SoundType.WOOL).noOcclusion()
-                            .lightLevel(s -> s.getValue(TallBlock.PART) == spec.parts() - 1 ? spec.light() : 0), spec)));
+                    () -> {
+                        BlockBehaviour.Properties tp = tallProps(spec)
+                                .strength(0.8F).sound(SoundType.WOOL).noOcclusion()
+                                .lightLevel(s -> s.getValue(TallBlock.PART) == spec.parts() - 1 ? spec.light() : 0);
+                        if (spec.name().equals("mailbox")) {
+                            return new com.ashbis.navidadmod.mail.MailboxBlock(tp, spec);
+                        }
+                        if (spec.name().equals("send_box")) {
+                            return new com.ashbis.navidadmod.mail.SendBoxBlock(tp, spec);
+                        }
+                        return new TallBlock(tp, spec);
+                    }));
         }
         for (DoorDef d : DOOR_DEFS) {
             WREATH_DOORS.put(d.vanilla(), BLOCKS.register("wreath_" + d.name() + "_door",

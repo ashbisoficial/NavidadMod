@@ -1,8 +1,8 @@
 package com.ashbis.navidadmod.mail;
 
-import com.ashbis.navidadmod.DecoSpec;
+import com.ashbis.navidadmod.TallSpec;
 import com.ashbis.navidadmod.NavidadMod;
-import com.ashbis.navidadmod.block.DecoBlock;
+import com.ashbis.navidadmod.block.TallBlock;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -24,8 +24,8 @@ import java.util.List;
 
 /** Buzon de envio: click derecho abre la pantalla (elige buzon, pon el objeto, Enviar). */
 @Mod.EventBusSubscriber(modid = NavidadMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class SendBoxBlock extends DecoBlock {
-    public SendBoxBlock(Properties props, DecoSpec spec) {
+public class SendBoxBlock extends TallBlock {
+    public SendBoxBlock(Properties props, TallSpec spec) {
         super(props, spec);
     }
 

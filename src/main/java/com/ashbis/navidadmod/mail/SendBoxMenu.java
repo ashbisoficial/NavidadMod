@@ -97,7 +97,7 @@ public class SendBoxMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(access, player, ModBlocks.DECOS.get("send_box").get());
+        return stillValid(access, player, ModBlocks.TALLS.get("send_box").get());
     }
 
     @Override

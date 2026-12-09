@@ -571,22 +571,6 @@ for (x, y, c) in ((2, 12.7, 'red'), (5, 11.2, 'gold'), (8, 9.7, 'red'), (11.5, 1
     m.b(x - .6, y - .6, 12.1, x + .6, y + .6, 12.7, c)
 deco('garland', True, 0, 'Guirnalda', 'Garland', m,
      shaped('navidadmod:garland', 2, ['SSS', 'LLL'], {'S': mc('string'), 'L': mc('spruce_leaves')}))
-# --- Buzon (suelo)
-m = M()
-m.b(7, 0, 7, 9, 8, 9, 'wood_dark')
-m.b(3, 8, 4, 13, 13, 12, 'red'); m.b(4, 13, 4.5, 12, 14.5, 11.5, 'red'); m.b(3, 8, 4, 13, 9, 12, 'red_d')
-m.b(5, 9.5, 3.8, 11, 11.5, 4, 'black'); m.b(6, 11.5, 3.7, 10, 12.3, 4, 'white')
-m.b(13, 9, 5, 13.6, 14, 6, 'gold'); m.b(13, 12.5, 5, 15.5, 14, 6, 'gold')
-deco('mailbox', False, 0, 'Buzón Navideño', 'Christmas Mailbox', m,
-     shaped('navidadmod:mailbox', 1, ['RRR', 'I I', 'III'], {'R': mc('red_wool'), 'I': mc('iron_ingot')}))
-# --- Buzon de envio (suelo): caja de paquetes con flecha
-m = M()
-m.b(2, 0, 3, 14, 9, 13, 'wood'); m.b(2, 9, 3, 14, 10.5, 13, 'wood_dark')
-m.b(7.2, 0, 2.8, 8.8, 10.5, 3, 'gold'); m.b(2, 4.2, 2.8, 14, 5.4, 3, 'gold')
-m.b(5, 10.5, 5, 11, 11.5, 11, 'white'); m.b(7.4, 11.5, 6.5, 8.6, 12, 9.5, 'red')
-m.b(6.5, 11.5, 6.5, 9.5, 12, 7.2, 'red'); m.b(5.2, 11.5, 11, 10.8, 12, 11.2, 'gold')
-deco('send_box', False, 0, 'Buzón de Envío', 'Mail Sending Box', m,
-     shaped('navidadmod:send_box', 1, ['WWW', 'WCW', 'III'], {'W': mc('white_wool'), 'C': mc('chest'), 'I': mc('iron_ingot')}))
 # --- Stocking (pared)
 m = M()
 m.b(6, 6, 13, 10, 12, 15, 'red'); m.b(6, 3, 13, 12, 7, 15, 'red'); m.b(10, 3, 13, 12, 6, 15, 'white')
@@ -1490,6 +1474,26 @@ def clip_part(model, p):
         n.e.append(d)
     return n
 
+
+# --- Buzon y buzon de envio (2 bloques de alto)
+m = M()
+m.b(3, 0, 4, 13, 3, 12, 'gray'); m.b(6.5, 3, 7, 9.5, 8, 9, 'gray')
+m.b(2, 8, 3, 14, 26, 13, 'red'); m.b(2, 8, 3, 14, 10, 13, 'red_d')
+m.b(3, 26, 4, 13, 28.5, 12, 'red'); m.b(4.5, 28.5, 5, 11.5, 30.2, 11, 'red'); m.b(6.5, 30.2, 6, 9.5, 31.2, 10, 'red_d')
+m.b(4, 19.5, 2.8, 12, 22.5, 3, 'black'); m.b(5, 22.5, 2.7, 11, 24, 3, 'white')
+m.b(5, 12, 2.8, 11, 16, 3, 'gold'); m.b(6.2, 13, 2.7, 9.8, 15, 2.8, 'red_d')
+m.b(14, 18, 5, 14.8, 28, 6.2, 'gold'); m.b(14, 25, 5, 18, 28, 6.2, 'gold')
+tall('mailbox', 'Buzón Navideño', 'Christmas Mailbox', m,
+     shaped('navidadmod:mailbox', 1, ['RRR', 'I I', 'III'], {'R': mc('red_wool'), 'I': mc('iron_ingot')}))
+m = M()
+m.b(1.5, 0, 2.5, 14.5, 18, 13.5, 'wood'); m.b(1, 18, 2, 15, 20.5, 14, 'wood_dark')
+m.b(1.4, 5, 2.4, 14.6, 7, 13.6, 'gold'); m.b(7, 0, 2.3, 9, 18, 2.5, 'gold')
+m.b(7.4, 20.5, 7.2, 8.6, 25, 8.8, 'wood_dark')
+m.b(2.5, 25, 7, 13.5, 32, 9, 'white'); m.b(2.2, 24.8, 6.8, 13.8, 25.4, 9.2, 'wood_dark'); m.b(2.2, 31.4, 6.8, 13.8, 32, 9.2, 'wood_dark')
+m.b(7.2, 26, 6.8, 8.8, 31, 7, 'red'); m.b(5.2, 28.4, 6.8, 10.8, 29.8, 7, 'red'); m.b(6, 29.8, 6.8, 10, 30.6, 7, 'red')
+m.b(4, 20.5, 5, 12, 21.2, 11, 'white')
+tall('send_box', 'Buzón de Envío', 'Mail Sending Box', m,
+     shaped('navidadmod:send_box', 1, ['WWW', 'WCW', 'III'], {'W': mc('white_wool'), 'C': mc('chest'), 'I': mc('iron_ingot')}))
 
 def tall_info(model):
     ymax = max(e['b'][1] for e in model.e)

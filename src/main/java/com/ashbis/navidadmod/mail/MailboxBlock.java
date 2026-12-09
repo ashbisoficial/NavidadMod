@@ -1,7 +1,7 @@
 package com.ashbis.navidadmod.mail;
 
-import com.ashbis.navidadmod.DecoSpec;
-import com.ashbis.navidadmod.block.DecoBlock;
+import com.ashbis.navidadmod.TallSpec;
+import com.ashbis.navidadmod.block.TallBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -23,8 +23,8 @@ import java.util.List;
  * Buzon con nombre. Ponle nombre con una etiqueta (name tag) renombrada, o renombrando el bloque en un
  * yunque antes de colocarlo. Click derecho: recoge lo que le enviaron (cualquier jugador).
  */
-public class MailboxBlock extends DecoBlock {
-    public MailboxBlock(Properties props, DecoSpec spec) {
+public class MailboxBlock extends TallBlock {
+    public MailboxBlock(Properties props, TallSpec spec) {
         super(props, spec);
     }
 
@@ -47,11 +47,10 @@ public class MailboxBlock extends DecoBlock {
         return "Buzón nombrado: " + name;
     }
 
-    @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        super.setPlacedBy(level, pos, state, placer, stack);
+    /** Lo llama TallItem al colocar: si el item tiene nombre (yunque), nombra el buzon. */
+    public void named(Level level, BlockPos base, ItemStack stack, LivingEntity placer) {
         if (level instanceof ServerLevel sl && stack.hasCustomHoverName()) {
-            String msg = tryName(sl, pos, stack.getHoverName().getString());
+            String msg = tryName(sl, base, stack.getHoverName().getString());
             if (placer instanceof ServerPlayer sp) {
                 sp.displayClientMessage(Component.literal(msg), true);
             }
@@ -64,6 +63,7 @@ public class MailboxBlock extends DecoBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        pos = pos.below(state.getValue(PART));
         if (!(player instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) {
             return InteractionResult.PASS;
         }
@@ -100,7 +100,8 @@ public class MailboxBlock extends DecoBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!level.isClientSide && !state.is(newState.getBlock())) {
-            for (ItemStack st : MailStore.get(((ServerLevel) level).getServer()).removeBox(dim(level), pos.asLong())) {
+            BlockPos base = pos.below(state.getValue(PART));
+            for (ItemStack st : MailStore.get(((ServerLevel) level).getServer()).removeBox(dim(level), base.asLong())) {
                 Block.popResource(level, pos, st);
             }
         }

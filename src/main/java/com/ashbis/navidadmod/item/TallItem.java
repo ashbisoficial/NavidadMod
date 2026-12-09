@@ -40,6 +40,9 @@ public class TallItem extends BlockItem {
             for (int i = 0; i < tall.parts(); i++) {
                 level.setBlock(origin.above(i), base.setValue(TallBlock.PART, i), Block.UPDATE_ALL);
             }
+            if (tall instanceof com.ashbis.navidadmod.mail.MailboxBlock mb) {
+                mb.named(level, origin, ctx.getItemInHand(), ctx.getPlayer());
+            }
             level.playSound(null, pos, base.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.9F);
             if (ctx.getPlayer() == null || !ctx.getPlayer().getAbilities().instabuild) {
                 ctx.getItemInHand().shrink(1);

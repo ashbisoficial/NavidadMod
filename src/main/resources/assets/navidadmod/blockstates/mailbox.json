@@ -1,19 +1,48 @@
 {
  "variants": {
-  "facing=north": {
-   "model": "navidadmod:block/mailbox",
-   "y": 0
+  "facing=north,part=0": {
+   "model": "navidadmod:block/mailbox_0"
   },
-  "facing=east": {
-   "model": "navidadmod:block/mailbox",
+  "facing=north,part=1": {
+   "model": "navidadmod:block/mailbox_1"
+  },
+  "facing=north,part=2": {
+   "model": "navidadmod:block/empty"
+  },
+  "facing=east,part=0": {
+   "model": "navidadmod:block/mailbox_0",
    "y": 90
   },
-  "facing=south": {
-   "model": "navidadmod:block/mailbox",
+  "facing=east,part=1": {
+   "model": "navidadmod:block/mailbox_1",
+   "y": 90
+  },
+  "facing=east,part=2": {
+   "model": "navidadmod:block/empty",
+   "y": 90
+  },
+  "facing=south,part=0": {
+   "model": "navidadmod:block/mailbox_0",
    "y": 180
   },
-  "facing=west": {
-   "model": "navidadmod:block/mailbox",
+  "facing=south,part=1": {
+   "model": "navidadmod:block/mailbox_1",
+   "y": 180
+  },
+  "facing=south,part=2": {
+   "model": "navidadmod:block/empty",
+   "y": 180
+  },
+  "facing=west,part=0": {
+   "model": "navidadmod:block/mailbox_0",
+   "y": 270
+  },
+  "facing=west,part=1": {
+   "model": "navidadmod:block/mailbox_1",
+   "y": 270
+  },
+  "facing=west,part=2": {
+   "model": "navidadmod:block/empty",
    "y": 270
   }
  }
