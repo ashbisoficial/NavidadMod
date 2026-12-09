@@ -80,6 +80,14 @@ public final class ModBlocks {
     /** puerta vanilla -> puerta con corona */
     public static final Map<Block, RegistryObject<Block>> WREATH_DOORS = new LinkedHashMap<>();
 
+    private static final Map<String, Block> TRAPDOORS = Map.ofEntries(
+            Map.entry("oak", Blocks.OAK_TRAPDOOR), Map.entry("spruce", Blocks.SPRUCE_TRAPDOOR),
+            Map.entry("birch", Blocks.BIRCH_TRAPDOOR), Map.entry("jungle", Blocks.JUNGLE_TRAPDOOR),
+            Map.entry("acacia", Blocks.ACACIA_TRAPDOOR), Map.entry("dark_oak", Blocks.DARK_OAK_TRAPDOOR),
+            Map.entry("mangrove", Blocks.MANGROVE_TRAPDOOR), Map.entry("cherry", Blocks.CHERRY_TRAPDOOR),
+            Map.entry("bamboo", Blocks.BAMBOO_TRAPDOOR), Map.entry("crimson", Blocks.CRIMSON_TRAPDOOR),
+            Map.entry("warped", Blocks.WARPED_TRAPDOOR), Map.entry("iron", Blocks.IRON_TRAPDOOR));
+
     private record DoorDef(String name, Block vanilla, BlockSetType type) {
     }
 
@@ -97,6 +105,13 @@ public final class ModBlocks {
             new DoorDef("warped", Blocks.WARPED_DOOR, BlockSetType.WARPED),
             new DoorDef("iron", Blocks.IRON_DOOR, BlockSetType.IRON),
     };
+
+    public static final Map<Block, RegistryObject<Block>> WREATH_TRAPDOORS = new LinkedHashMap<>();
+
+    public static Block wreathTrapdoorFor(Block vanilla) {
+        RegistryObject<Block> r = WREATH_TRAPDOORS.get(vanilla);
+        return r == null ? null : r.get();
+    }
 
     public static Block wreathDoorFor(Block vanilla) {
         RegistryObject<Block> r = WREATH_DOORS.get(vanilla);
@@ -139,6 +154,9 @@ public final class ModBlocks {
         for (DoorDef d : DOOR_DEFS) {
             WREATH_DOORS.put(d.vanilla(), BLOCKS.register("wreath_" + d.name() + "_door",
                     () -> new WreathDoorBlock(BlockBehaviour.Properties.copy(d.vanilla()), d.vanilla(), d.type())));
+            Block vt = TRAPDOORS.get(d.name());
+            WREATH_TRAPDOORS.put(vt, BLOCKS.register("wreath_" + d.name() + "_trapdoor",
+                    () -> new com.ashbis.navidadmod.block.WreathTrapdoorBlock(BlockBehaviour.Properties.copy(vt), vt, d.type())));
         }
     }
 

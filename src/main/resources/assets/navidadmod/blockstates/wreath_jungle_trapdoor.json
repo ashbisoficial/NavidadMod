@@ -1,0 +1,1332 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "bottom",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "top",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "bottom",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "top",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "bottom",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "top",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_bottom_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "bottom",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "false",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_top_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/jungle_trapdoor_open",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "0"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_0",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "1"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_1",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "2"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_2",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "3"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_3",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "4"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_4",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "top",
+    "open": "true",
+    "variant": "5"
+   },
+   "apply": {
+    "model": "navidadmod:block/wreath_trap_open_5",
+    "x": 180,
+    "y": 90
+   }
+  }
+ ]
+}

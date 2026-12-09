@@ -865,6 +865,28 @@ def wreath_door_model(pal=('leaf_dark', 'leaf', 'red', 'red', 'red_d'), snowy=Fa
 
 
 
+
+
+def wreath_trap_model(pal, snowy, kind):
+    """Corona para trampilla: se deriva del modelo de puerta (panel x 0..3). kind: open | bottom | top."""
+    src = wreath_door_model(pal, snowy)
+    m = M()
+    for e in src.e:
+        (x1, y1, z1), (x2, y2, z2) = e['a'], e['b']
+        is_in = min(x1, x2) >= 3.0
+        if kind == 'open':
+            if not is_in:
+                continue
+            na = (z1, y1, 16 - x1); nb = (z2, y2, 16 - x2)
+        elif kind == 'bottom':
+            na = (z1, x1, y1); nb = (z2, x2, y2)
+        else:
+            na = (z1, 16 - x1, y1); nb = (z2, 16 - x2, y2)
+        a = tuple(min(na[i], nb[i]) for i in range(3)); b = tuple(max(na[i], nb[i]) for i in range(3))
+        m.b(*a, *b, e['c'])
+    return m
+
+
 # ================================================================= LUCES (calidas, frias, tintables)
 TINTS = set()
 warm = ['flame', 'yellow', 'flame', 'yellow', 'orange']
@@ -1838,9 +1860,51 @@ def main():
     tg = os.path.join(RES, 'data/minecraft/tags/blocks')
     wj(os.path.join(tg, 'doors.json'), {"replace": False, "values": allv})
     wj(os.path.join(tg, 'wooden_doors.json'), {"replace": False, "values": [v for v in allv if 'iron' not in v]})
-    wj(os.path.join(tg, 'mineable/axe.json'), {"replace": False, "values": [v for v in allv if 'iron' not in v]})
-    wj(os.path.join(tg, 'mineable/pickaxe.json'), {"replace": False, "values": [f'{MOD}:wreath_iron_door']})
-    wj(os.path.join(tg, 'needs_stone_tool.json'), {"replace": False, "values": [f'{MOD}:wreath_iron_door']})
+    wj(os.path.join(tg, 'mineable/axe.json'), {"replace": False, "values": [v for v in allv + [f'{MOD}:wreath_{d}_trapdoor' for d in DOORS] if 'iron' not in v]})
+    wj(os.path.join(tg, 'mineable/pickaxe.json'), {"replace": False, "values": [f'{MOD}:wreath_iron_door', f'{MOD}:wreath_iron_trapdoor']})
+    wj(os.path.join(tg, 'needs_stone_tool.json'), {"replace": False, "values": [f'{MOD}:wreath_iron_door', f'{MOD}:wreath_iron_trapdoor']})
+
+    # --- trampillas con corona
+    for i, (wn, _es, _en, wpal, wsn, _d) in enumerate(WREATH_PAL):
+        for kind in ('open', 'bottom', 'top'):
+            wj(os.path.join(bm, f'wreath_trap_{kind}_{i}.json'), wreath_trap_model(wpal, wsn, kind).js())
+    YR = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    OPEN_TOP = {'north': (180, 180), 'east': (180, 270), 'south': (180, 0), 'west': (180, 90)}
+    for d in DOORS:
+        tname = f'{d}_trapdoor'
+        parts = []
+        for f, yr in YR.items():
+            for half in ('bottom', 'top'):
+                for op in ('false', 'true'):
+                    when = {'facing': f, 'half': half, 'open': op}
+                    if op == 'false':
+                        model = f'minecraft:block/{tname}_{half}'; rx, ry = 0, yr
+                        kind = half
+                    else:
+                        model = f'minecraft:block/{tname}_open'
+                        rx, ry = (0, yr) if half == 'bottom' else OPEN_TOP[f]
+                        kind = 'open'
+                    ap = {'model': model}
+                    if rx: ap['x'] = rx
+                    if ry: ap['y'] = ry
+                    parts.append({'when': when, 'apply': ap})
+                    for i in range(len(WREATH_PAL)):
+                        ap2 = {'model': f'{MOD}:block/wreath_trap_{kind}_{i}'}
+                        if rx: ap2['x'] = rx
+                        if ry: ap2['y'] = ry
+                        parts.append({'when': dict(when, variant=str(i)), 'apply': ap2})
+        wj(os.path.join(bs, f'wreath_{d}_trapdoor.json'), {'multipart': parts})
+        both(f'block.{MOD}.wreath_{d}_trapdoor', f'Trampilla de {DOOR_ES[d]} con Corona', f'{DOOR_EN[d]} Trapdoor with Wreath')
+        wj(os.path.join(DATA, 'loot_tables/blocks', f'wreath_{d}_trapdoor.json'), {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
+             "entries": [{"type": "minecraft:item", "name": f'minecraft:{tname}'}]},
+            {"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
+             "entries": [{"type": "minecraft:item", "name": f'{MOD}:{wn_}',
+                          "conditions": [{"condition": "minecraft:block_state_property", "block": f'{MOD}:wreath_{d}_trapdoor',
+                                          "properties": {"variant": str(i_)}}]} for i_, (wn_, *_r) in enumerate(WREATH_PAL)]}]})
+    alltd = [f'{MOD}:wreath_{d}_trapdoor' for d in DOORS]
+    wj(os.path.join(tg, 'trapdoors.json'), {"replace": False, "values": alltd})
+    wj(os.path.join(tg, 'wooden_trapdoors.json'), {"replace": False, "values": [v for v in alltd if 'iron' not in v]})
     both('message.navidadmod.wreath_removed', 'Corona quitada de la puerta.', 'Wreath removed from the door.')
 
     # colores (al final: ya se registraron todos los usados)

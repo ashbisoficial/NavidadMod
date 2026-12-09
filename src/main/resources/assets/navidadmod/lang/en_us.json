@@ -213,5 +213,17 @@
  "block.navidadmod.wreath_crimson_door": "Crimson Door with Wreath",
  "block.navidadmod.wreath_warped_door": "Warped Door with Wreath",
  "block.navidadmod.wreath_iron_door": "Iron Door with Wreath",
+ "block.navidadmod.wreath_oak_trapdoor": "Oak Trapdoor with Wreath",
+ "block.navidadmod.wreath_spruce_trapdoor": "Spruce Trapdoor with Wreath",
+ "block.navidadmod.wreath_birch_trapdoor": "Birch Trapdoor with Wreath",
+ "block.navidadmod.wreath_jungle_trapdoor": "Jungle Trapdoor with Wreath",
+ "block.navidadmod.wreath_acacia_trapdoor": "Acacia Trapdoor with Wreath",
+ "block.navidadmod.wreath_dark_oak_trapdoor": "Dark Oak Trapdoor with Wreath",
+ "block.navidadmod.wreath_mangrove_trapdoor": "Mangrove Trapdoor with Wreath",
+ "block.navidadmod.wreath_cherry_trapdoor": "Cherry Trapdoor with Wreath",
+ "block.navidadmod.wreath_bamboo_trapdoor": "Bamboo Trapdoor with Wreath",
+ "block.navidadmod.wreath_crimson_trapdoor": "Crimson Trapdoor with Wreath",
+ "block.navidadmod.wreath_warped_trapdoor": "Warped Trapdoor with Wreath",
+ "block.navidadmod.wreath_iron_trapdoor": "Iron Trapdoor with Wreath",
  "message.navidadmod.wreath_removed": "Wreath removed from the door."
 }

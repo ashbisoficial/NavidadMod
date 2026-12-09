@@ -29,6 +29,17 @@ public class WreathItem extends BlockItem {
         Level level = ctx.getLevel();
         BlockPos pos = ctx.getClickedPos();
         BlockState st = level.getBlockState(pos);
+        Block wreathTrap = ModBlocks.wreathTrapdoorFor(st.getBlock());
+        if (wreathTrap != null) {
+            if (!level.isClientSide) {
+                com.ashbis.navidadmod.block.WreathTrapdoorBlock.swap(level, pos, wreathTrap, variant);
+                level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                if (ctx.getPlayer() == null || !ctx.getPlayer().getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         Block wreathDoor = ModBlocks.wreathDoorFor(st.getBlock());
         if (wreathDoor == null) {
             return InteractionResult.PASS;

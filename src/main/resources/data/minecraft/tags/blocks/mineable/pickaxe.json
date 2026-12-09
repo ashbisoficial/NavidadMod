@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "navidadmod:wreath_iron_door"
+  "navidadmod:wreath_iron_door",
+  "navidadmod:wreath_iron_trapdoor"
  ]
 }

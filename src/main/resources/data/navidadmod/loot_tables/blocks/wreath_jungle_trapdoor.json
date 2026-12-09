@@ -1,0 +1,107 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:jungle_trapdoor"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "0"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_snow",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "1"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_white",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "2"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_pink",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "3"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_light_blue",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "4"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "navidadmod:wreath_black",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "navidadmod:wreath_jungle_trapdoor",
+       "properties": {
+        "variant": "5"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

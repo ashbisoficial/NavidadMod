@@ -213,5 +213,17 @@
  "block.navidadmod.wreath_crimson_door": "Puerta de Carmesí con Corona",
  "block.navidadmod.wreath_warped_door": "Puerta de Distorsionada con Corona",
  "block.navidadmod.wreath_iron_door": "Puerta de Hierro con Corona",
+ "block.navidadmod.wreath_oak_trapdoor": "Trampilla de Roble con Corona",
+ "block.navidadmod.wreath_spruce_trapdoor": "Trampilla de Abeto con Corona",
+ "block.navidadmod.wreath_birch_trapdoor": "Trampilla de Abedul con Corona",
+ "block.navidadmod.wreath_jungle_trapdoor": "Trampilla de Jungla con Corona",
+ "block.navidadmod.wreath_acacia_trapdoor": "Trampilla de Acacia con Corona",
+ "block.navidadmod.wreath_dark_oak_trapdoor": "Trampilla de Roble Oscuro con Corona",
+ "block.navidadmod.wreath_mangrove_trapdoor": "Trampilla de Manglar con Corona",
+ "block.navidadmod.wreath_cherry_trapdoor": "Trampilla de Cerezo con Corona",
+ "block.navidadmod.wreath_bamboo_trapdoor": "Trampilla de Bambú con Corona",
+ "block.navidadmod.wreath_crimson_trapdoor": "Trampilla de Carmesí con Corona",
+ "block.navidadmod.wreath_warped_trapdoor": "Trampilla de Distorsionada con Corona",
+ "block.navidadmod.wreath_iron_trapdoor": "Trampilla de Hierro con Corona",
  "message.navidadmod.wreath_removed": "Corona quitada de la puerta."
 }
