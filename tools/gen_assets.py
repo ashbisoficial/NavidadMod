@@ -571,6 +571,14 @@ for (x, y, c) in ((2, 12.7, 'red'), (5, 11.2, 'gold'), (8, 9.7, 'red'), (11.5, 1
     m.b(x - .6, y - .6, 12.1, x + .6, y + .6, 12.7, c)
 deco('garland', True, 0, 'Guirnalda', 'Garland', m,
      shaped('navidadmod:garland', 2, ['SSS', 'LLL'], {'S': mc('string'), 'L': mc('spruce_leaves')}))
+# --- Buzon (suelo)
+m = M()
+m.b(7, 0, 7, 9, 8, 9, 'wood_dark')
+m.b(3, 8, 4, 13, 13, 12, 'red'); m.b(4, 13, 4.5, 12, 14.5, 11.5, 'red'); m.b(3, 8, 4, 13, 9, 12, 'red_d')
+m.b(5, 9.5, 3.8, 11, 11.5, 4, 'black'); m.b(6, 11.5, 3.7, 10, 12.3, 4, 'white')
+m.b(13, 9, 5, 13.6, 14, 6, 'gold'); m.b(13, 12.5, 5, 15.5, 14, 6, 'gold')
+deco('mailbox', False, 0, 'Buzón Navideño', 'Christmas Mailbox', m,
+     shaped('navidadmod:mailbox', 1, ['RRR', 'I I', 'III'], {'R': mc('red_wool'), 'I': mc('iron_ingot')}))
 # --- Stocking (pared)
 m = M()
 m.b(6, 6, 13, 10, 12, 15, 'red'); m.b(6, 3, 13, 12, 7, 15, 'red'); m.b(10, 3, 13, 12, 6, 15, 'white')

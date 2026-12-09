@@ -117,6 +117,9 @@ public final class ModBlocks {
                         if (spec.name().equals("stocking")) {
                             return new StockingBlock(props, spec);
                         }
+                        if (spec.name().equals("mailbox")) {
+                            return new com.ashbis.navidadmod.mail.MailboxBlock(props, spec);
+                        }
                         return spec.tint() ? new TintDecoBlock(props, spec) : new DecoBlock(props, spec);
                     });
             DECOS.put(spec.name(), ro);

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "I I",
+  "III"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:red_wool"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "navidadmod:mailbox",
+  "count": 1
+ }
+}
