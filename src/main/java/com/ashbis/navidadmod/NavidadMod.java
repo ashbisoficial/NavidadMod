@@ -18,6 +18,7 @@ public class NavidadMod {
         com.ashbis.navidadmod.registry.ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITIES.register(bus);
+        com.ashbis.navidadmod.registry.ModMenus.MENUS.register(bus);
         ModCreativeTabs.TABS.register(bus);
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
                 net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ClientConfig.SPEC);
