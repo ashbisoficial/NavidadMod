@@ -25,7 +25,7 @@ public final class ChristmasAmbience {
     }
 
     private static boolean active(Minecraft mc) {
-        return ClientConfig.CHRISTMAS_MODE.get() && mc.level != null && mc.player != null
+        return com.ashbis.navidadmod.net.SnowState.serverSnow && ClientConfig.CHRISTMAS_MODE.get() && mc.level != null && mc.player != null
                 && mc.level.dimension() == Level.OVERWORLD;
     }
 
@@ -39,8 +39,11 @@ public final class ChristmasAmbience {
             return;
         }
         int density = ClientConfig.SNOW_DENSITY.get();
-        if (density <= 0) {
+        if (density <= 0 || mc.options.particles().get() == net.minecraft.client.ParticleStatus.MINIMAL) {
             return;
+        }
+        if (mc.options.particles().get() == net.minecraft.client.ParticleStatus.DECREASED) {
+            density = (density + 1) / 2;
         }
         ClientLevel level = mc.level;
         LocalPlayer player = mc.player;

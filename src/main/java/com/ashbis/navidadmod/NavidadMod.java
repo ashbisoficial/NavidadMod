@@ -21,5 +21,8 @@ public class NavidadMod {
         ModCreativeTabs.TABS.register(bus);
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
                 net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.COMMON, ServerConfig.SPEC);
+        com.ashbis.navidadmod.net.ModNet.init();
     }
 }

@@ -15,10 +15,17 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Dibuja los adornos que el jugador colgo en cada celda del arbol. */
 public class TreeRenderer implements BlockEntityRenderer<TreeBlockEntity> {
+    private static final java.util.Map<net.minecraft.world.item.Item, Boolean> LIGHTS =
+            new java.util.concurrent.ConcurrentHashMap<>();
     private final ItemRenderer itemRenderer;
 
     public TreeRenderer(BlockEntityRendererProvider.Context ctx) {
         this.itemRenderer = ctx.getItemRenderer();
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 40;
     }
 
     @Override
@@ -32,8 +39,10 @@ public class TreeRenderer implements BlockEntityRenderer<TreeBlockEntity> {
         for (TreeBlockEntity.Ornament o : be.getOrnaments()) {
             // parpadeo: cada adorno tiene su propia fase; las luces alternan fuerte, el resto titila suave
             float phase = ((Float.floatToIntBits(o.x() * 31.0F + o.y() * 17.0F + o.z() * 13.0F) & 1023) / 1023.0F);
-            var key = ForgeRegistries.ITEMS.getKey(o.stack().getItem());
-            boolean lights = key != null && key.getPath().startsWith("ornament_lights");
+            boolean lights = LIGHTS.computeIfAbsent(o.stack().getItem(), it -> {
+                var key = ForgeRegistries.ITEMS.getKey(it);
+                return key != null && key.getPath().startsWith("ornament_lights");
+            });
             int bulb = LightTexture.FULL_BRIGHT;
             if (lights) {
                 if (((int) ((t + phase * 20.0F) / 8.0F)) % 2 == 1) {
